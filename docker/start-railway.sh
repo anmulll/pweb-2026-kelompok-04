@@ -7,8 +7,10 @@ PORT="${PORT:-8080}"
 sed -ri "s/Listen 80/Listen ${PORT}/g" /etc/apache2/ports.conf
 sed -ri "s/:80>/:${PORT}>/g" /etc/apache2/sites-available/000-default.conf
 
-# Ensure storage symlink exists
+# Ensure storage symlink exists and sync bundled catalog product photos
 php artisan storage:link || true
+mkdir -p storage/app/public/products
+cp -f database/seeders/assets/products/* storage/app/public/products/ || true
 
 # Run database migrations safely
 php artisan migrate --force
