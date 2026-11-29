@@ -30,13 +30,6 @@ class OrderController extends Controller
             ->paginate(10)
             ->withQueryString();
 
-        // Auto-sync pending DOKU orders when buyer returns to Orders page
-        if (! empty(config('doku.client_id')) && ! app()->runningUnitTests()) {
-            foreach ($orders as $order) {
-                $this->autoSyncIfPendingDoku($order);
-            }
-        }
-
         if ($request->wantsJson()) {
             return response()->json($orders);
         }
@@ -54,11 +47,6 @@ class OrderController extends Controller
 
         $order->loadMissing(['items.product', 'payment', 'user']);
 
-        // Auto-sync immediately when buyer returns from DOKU Checkout / Simulator
-        if (! empty(config('doku.client_id')) && ! app()->runningUnitTests()) {
-            $this->autoSyncIfPendingDoku($order);
-        }
-
         if ($request->wantsJson()) {
             return response()->json($order);
         }
@@ -68,26 +56,6 @@ class OrderController extends Controller
         }
 
         return response()->json($order);
-    }
-
-    protected function autoSyncIfPendingDoku(Order $order): void
-    {
-        $payment = $order->payment;
-
-        if (
-            $order->status === OrderStatus::PENDING_PAYMENT
-            && $payment
-            && $payment->provider !== 'midtrans_sandbox'
-            && $payment->status === PaymentStatus::PENDING
-        ) {
-            try {
-                $this->syncService->syncPaymentStatus($order);
-                $order->refresh();
-                $order->load(['items.product', 'payment']);
-            } catch (\Throwable) {
-                // Keep page rendering smoothly even if gateway is temporarily unreachable
-            }
-        }
     }
 
     public function cancel(Request $request, Order $order)

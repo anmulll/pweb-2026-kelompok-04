@@ -393,6 +393,8 @@
                 }
             }
 
+            setTimeout(checkStatus, 400);
+
             window.addEventListener('focus', function () {
                 checkStatus();
             });

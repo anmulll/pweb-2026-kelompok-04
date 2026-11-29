@@ -269,6 +269,7 @@
                 }
             }
 
+            setTimeout(pollPendingOrders, 400);
             setInterval(pollPendingOrders, 5000);
             window.addEventListener('focus', pollPendingOrders);
             document.addEventListener('visibilitychange', function () {
