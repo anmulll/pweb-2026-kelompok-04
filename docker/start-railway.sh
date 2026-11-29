@@ -11,6 +11,7 @@ sed -ri "s/:80>/:${PORT}>/g" /etc/apache2/sites-available/000-default.conf
 php artisan storage:link || true
 mkdir -p storage/app/public/products
 cp -f database/seeders/assets/products/* storage/app/public/products/ || true
+chown -R www-data:www-data storage/app/public/products || true
 
 # Run database migrations safely
 php artisan migrate --force

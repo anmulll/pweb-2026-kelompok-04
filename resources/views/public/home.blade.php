@@ -26,12 +26,13 @@
             ];
         });
 
+        $media = app(\App\Services\MediaStorageService::class);
         $categoryThumbnails = [
-            'iphone' => asset('storage/products/iphone-15-pro-max.jpg'),
-            'macbook' => asset('storage/products/macbook-pro-14.jpg'),
-            'ipad' => asset('storage/products/ipad-air-m2.jpg'),
-            'apple-watch' => asset('storage/products/apple-watch-s9.jpg'),
-            'airpods' => asset('storage/products/airpods-pro-2.jpg'),
+            'iphone' => $media->url('products/iphone-15-pro-max.jpg') ?? asset('storage/products/iphone-15-pro-max.jpg'),
+            'macbook' => $media->url('products/macbook-pro-14.jpg') ?? asset('storage/products/macbook-pro-14.jpg'),
+            'ipad' => $media->url('products/ipad-air-m2.jpg') ?? asset('storage/products/ipad-air-m2.jpg'),
+            'apple-watch' => $media->url('products/apple-watch-s9.jpg') ?? asset('storage/products/apple-watch-s9.jpg'),
+            'airpods' => $media->url('products/airpods-pro-2.jpg') ?? asset('storage/products/airpods-pro-2.jpg'),
         ];
     @endphp
 

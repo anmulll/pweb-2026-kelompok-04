@@ -63,7 +63,9 @@ class MediaStorageService
                 return null;
             }
 
-            return asset('storage/' . ltrim($path, '/'));
+            $version = Storage::disk($this->disk)->lastModified($path);
+
+            return asset('storage/' . ltrim($path, '/')) . '?v=' . $version;
         }
 
         // Object storage (S3 / R2): return direct URL without making remote HTTP HEAD request
