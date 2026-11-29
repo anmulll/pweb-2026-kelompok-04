@@ -1,13 +1,13 @@
 {{-- Unified Monochrome Navbar (Shared across Public, Auth, and Buyer layouts) --}}
 <header class="sticky top-0 z-50 w-full border-b border-white/10 bg-black/80 backdrop-blur-md">
-    <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6">
+    <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 md:grid md:grid-cols-3">
         {{-- Left: Brand (Klik logo/tulisan iStore untuk ke Beranda) --}}
-        <a href="{{ route('home') }}" class="flex shrink-0 items-center transition-opacity hover:opacity-90" title="Beranda iStore">
+        <a href="{{ route('home') }}" class="flex shrink-0 items-center justify-self-start transition-opacity hover:opacity-90" title="Beranda iStore">
             <x-brand-logo size="sm" />
         </a>
 
-        {{-- Center: Storefront Links --}}
-        <div class="hidden min-w-0 items-center justify-center gap-6 lg:gap-8 md:flex">
+        {{-- Center: Storefront Links (Mathematically Centered via 3-Column Grid) --}}
+        <div class="hidden items-center justify-center justify-self-center gap-6 lg:gap-8 md:flex">
             <a href="{{ route('catalog.index') }}" class="inline-flex shrink-0 whitespace-nowrap items-center gap-1.5 text-sm {{ request()->routeIs('catalog.index') && request('condition') !== 'used' ? 'font-medium text-white' : 'text-white/60 hover:text-white' }} transition-colors">
                 <x-ui.icon name="grid" class="h-3.5 w-3.5 opacity-75" />
                 <span>Katalog</span>
@@ -19,7 +19,7 @@
         </div>
 
         {{-- Right: Consistent Auth / Buyer / Seller Actions --}}
-        <div class="hidden shrink-0 items-center gap-2 md:flex">
+        <div class="hidden shrink-0 items-center justify-self-end gap-2 md:flex">
             <button
                 id="quick-search-trigger"
                 type="button"
