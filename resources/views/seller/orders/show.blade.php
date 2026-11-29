@@ -97,18 +97,14 @@
         <div class="glass-surface rounded-xl p-4 sm:p-5">
             <div class="text-xs text-white/55">Status Pesanan</div>
             <div class="mt-2 flex items-center gap-2">
-                <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium border {{ $orderBadgeClass }}">
-                    {{ $orderLabel }}
-                </span>
+                <x-seller.status-badge :status="$orderStatus" :label="$orderLabel" class="px-3 py-1" />
             </div>
         </div>
 
         <div class="glass-surface rounded-xl p-4 sm:p-5">
             <div class="text-xs text-white/55">Status Pembayaran Gateway DOKU</div>
             <div class="mt-2 flex items-center gap-2">
-                <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium border {{ $paymentBadgeClass }}">
-                    {{ strtoupper($paymentStatus) }}
-                </span>
+                <x-seller.status-badge :status="$paymentStatus" :label="strtoupper($paymentStatus)" class="px-3 py-1" />
                 <span class="text-xs text-white/55">Terkonfirmasi</span>
             </div>
         </div>

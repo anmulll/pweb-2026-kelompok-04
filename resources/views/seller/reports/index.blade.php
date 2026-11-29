@@ -159,9 +159,7 @@
                                 </td>
 
                                 <td class="py-3.5 px-4 whitespace-nowrap">
-                                    <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                                        {{ strtoupper($statusLabel) }}
-                                    </span>
+                                    <x-seller.status-badge :status="$statusLabel" :label="strtoupper($statusLabel)" />
                                 </td>
 
                                 <td class="py-3.5 px-4 sm:px-6 whitespace-nowrap text-right font-medium text-white">

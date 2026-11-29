@@ -74,13 +74,9 @@
 
                                 <td class="py-3.5 px-4">
                                     @if ($isActive)
-                                        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
-                                            Aktif
-                                        </span>
+                                        <x-seller.status-badge status="active" label="Aktif" />
                                     @else
-                                        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium bg-zinc-800 text-white/55 border border-white/10">
-                                            Nonaktif
-                                        </span>
+                                        <x-seller.status-badge status="inactive" label="Nonaktif" />
                                     @endif
                                 </td>
 

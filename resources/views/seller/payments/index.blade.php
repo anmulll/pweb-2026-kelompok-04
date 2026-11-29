@@ -52,9 +52,7 @@
                                 </td>
 
                                 <td class="py-3.5 px-4 whitespace-nowrap">
-                                    <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium border {{ $isPaid ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' : 'bg-zinc-800 text-white/85 border-white/15' }}">
-                                        {{ $statusRaw }}
-                                    </span>
+                                    <x-seller.status-badge :status="$statusLower" :label="strtoupper($statusRaw)" />
                                     @if (!empty($payment->updated_at))
                                         <div class="text-[11px] text-white/45 mt-1">
                                             Update: {{ \Illuminate\Support\Carbon::parse($payment->updated_at)->format('d M Y H:i') }}

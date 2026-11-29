@@ -136,15 +136,11 @@
                                 </td>
 
                                 <td class="py-3.5 px-4 whitespace-nowrap">
-                                    <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium border {{ $paymentBadgeClass }}">
-                                        {{ $paymentLabel }}
-                                    </span>
+                                    <x-seller.status-badge :status="$paymentStatus" :label="$paymentLabel" />
                                 </td>
 
                                 <td class="py-3.5 px-4 whitespace-nowrap">
-                                    <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium border {{ $orderBadgeClass }}">
-                                        {{ $orderLabel }}
-                                    </span>
+                                    <x-seller.status-badge :status="$orderStatus" :label="$orderLabel" />
                                 </td>
 
                                 <td class="py-3.5 px-4 whitespace-nowrap font-medium text-white">

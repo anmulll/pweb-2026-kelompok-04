@@ -152,11 +152,11 @@
                                 </div>
                             </div>
                             <div class="flex items-center gap-3 shrink-0">
-                                <div class="text-right">
+                                <div class="flex flex-col items-end gap-1">
                                     <div class="text-xs font-bold text-white">Rp {{ number_format((float) $order->total_amount, 0, ',', '.') }}</div>
-                                    <div class="text-[10px] uppercase tracking-wide text-white/55">{{ str_replace('_', ' ', $statusVal) }}</div>
+                                    <x-seller.status-badge :status="$statusVal" class="text-[10px] py-0.5 px-2" />
                                 </div>
-                                <a href="{{ route('seller.orders.show', $order) }}" class="rounded-xl border border-white/10 bg-black px-3 py-1.5 text-xs font-medium text-white/85 hover:bg-white/10 hover:text-white transition">
+                                <a href="{{ route('seller.orders.show', $order) }}" class="rounded-md border border-white/15 bg-black px-3 py-1.5 text-xs font-medium text-white/85 hover:bg-white/10 hover:text-white transition">
                                     Detail
                                 </a>
                             </div>
