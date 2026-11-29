@@ -37,15 +37,15 @@
 
     <div class="bg-black text-white">
         {{-- 1. HERO SECTION (Monochrome Minimalist + Interactive Device Stage) --}}
-        <section class="relative mx-auto flex max-w-7xl flex-col items-center px-4 pt-16 pb-20 sm:px-6 md:pt-24 md:pb-24" style="animation: fadeIn 0.6s ease-out;">
+        <section class="relative mx-auto flex max-w-7xl flex-col items-center px-4 pt-10 pb-14 sm:px-6 md:pt-24 md:pb-24" style="animation: fadeIn 0.6s ease-out;">
             {{-- Minimalist Notification Pill --}}
-            <aside class="mb-8 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 backdrop-blur-sm">
-                <span class="text-xs text-white/60">
-                    Setiap unit second dilengkapi laporan inspeksi 32 titik
+            <aside class="mb-6 sm:mb-8 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-center backdrop-blur-sm">
+                <span class="text-[11px] sm:text-xs text-white/60">
+                    Setiap unit second dicek 32 titik
                 </span>
                 <a
                     href="{{ route('catalog.index', ['condition' => 'used']) }}"
-                    class="inline-flex items-center gap-1 text-xs font-medium text-white transition-opacity hover:opacity-80 active:scale-95"
+                    class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-medium text-white transition-opacity hover:opacity-80 active:scale-95"
                 >
                     Lihat unit
                     <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -56,27 +56,27 @@
             </aside>
 
             {{-- Architectural Monochrome Headline --}}
-            <h1 class="hero-headline mb-6 max-w-3xl text-center text-4xl font-medium leading-[1.12] sm:text-5xl lg:text-6xl">
+            <h1 class="hero-headline mb-4 sm:mb-6 max-w-3xl text-center text-[2rem] font-medium leading-[1.15] sm:text-5xl lg:text-6xl">
                 Perangkat Apple Baru &amp; Second,<br class="hidden sm:inline">
                 Jujur Soal Kondisi
             </h1>
 
             {{-- Restrained Subtitle --}}
-            <p class="mb-10 max-w-2xl text-center text-sm leading-relaxed text-white/60 md:text-base">
+            <p class="mb-8 sm:mb-10 max-w-2xl text-center text-xs leading-relaxed text-white/60 sm:text-sm md:text-base">
                 Toko independen untuk iPhone, MacBook, iPad, Apple Watch, dan AirPods. Pilih unit baru bergaransi atau unit second dengan laporan kondisi fisik dan kesehatan baterai yang jelas.
             </p>
 
             {{-- Primary & Secondary Actions --}}
-            <div class="mb-16 flex flex-wrap items-center justify-center gap-3.5">
+            <div class="mb-12 sm:mb-16 flex w-full flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3.5">
                 <a
                     href="{{ route('catalog.index') }}"
-                    class="btn-primary-gradient inline-flex h-12 items-center justify-center gap-2 rounded-lg px-8 text-sm font-medium text-black shadow-lg transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] sm:text-base"
+                    class="btn-primary-gradient inline-flex h-11 sm:h-12 items-center justify-center gap-2 rounded-lg px-7 sm:px-8 text-sm font-medium text-black shadow-lg transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] sm:text-base"
                 >
                     Jelajahi Katalog
                 </a>
                 <a
                     href="{{ route('catalog.index', ['condition' => 'used']) }}"
-                    class="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-6 text-sm font-medium text-white transition-all duration-200 hover:bg-white/10 hover:border-white/25 active:scale-[0.98] sm:text-base"
+                    class="inline-flex h-11 sm:h-12 items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-6 text-sm font-medium text-white transition-all duration-200 hover:bg-white/10 hover:border-white/25 active:scale-[0.98] sm:text-base"
                 >
                     Unit Second Terinspeksi
                 </a>
@@ -304,7 +304,7 @@
                     </div>
                 </div>
 
-                <div id="featured-product-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                <div id="featured-product-grid" class="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4">
                     @forelse ($productList as $product)
                         @php $isUsed = $product->isUsed(); @endphp
                         <article
@@ -318,53 +318,53 @@
                                     :alt="$product->name"
                                     class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
                                 />
-                                <div class="absolute left-3 top-3 flex flex-wrap gap-1.5">
+                                <div class="absolute left-2 top-2 sm:left-3 sm:top-3 flex flex-wrap gap-1">
                                     @if ($isUsed)
-                                        <span class="rounded-full border border-white/20 bg-black/80 px-2.5 py-0.5 text-[10px] font-medium text-white backdrop-blur-sm">
+                                        <span class="rounded-full border border-white/20 bg-black/80 px-2 py-0.5 text-[9px] sm:text-[10px] font-medium text-white backdrop-blur-sm">
                                             Second
                                         </span>
                                         @if ($product->condition_grade)
-                                            <span class="rounded-full border border-white/15 bg-black/80 px-2.5 py-0.5 text-[10px] font-medium text-white/80 backdrop-blur-sm">
+                                            <span class="hidden sm:inline-block rounded-full border border-white/15 bg-black/80 px-2 py-0.5 text-[10px] font-medium text-white/80 backdrop-blur-sm">
                                                 Grade {{ is_object($product->condition_grade) ? $product->condition_grade->value : $product->condition_grade }}
                                             </span>
                                         @endif
                                     @else
-                                        <span class="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-medium text-black">
+                                        <span class="rounded-full bg-white px-2 py-0.5 text-[9px] sm:text-[10px] font-medium text-black">
                                             Baru
                                         </span>
                                     @endif
                                 </div>
 
                                 @if ($isUsed && $product->battery_health)
-                                    <div class="absolute bottom-2.5 right-2.5 rounded-full border border-emerald-500/30 bg-black/80 px-2.5 py-0.5 text-[10px] font-medium text-emerald-300 backdrop-blur-sm">
+                                    <div class="absolute bottom-2 right-2 rounded-full border border-emerald-500/30 bg-black/80 px-2 py-0.5 text-[9px] sm:text-[10px] font-medium text-emerald-300 backdrop-blur-sm">
                                         BH {{ $product->battery_health }}%
                                     </div>
                                 @endif
                             </a>
 
-                            <div class="flex flex-grow flex-col justify-between space-y-3 p-4">
+                            <div class="flex flex-grow flex-col justify-between space-y-2.5 p-3 sm:space-y-3 sm:p-4">
                                 <div class="space-y-1">
-                                    <span class="block text-[10px] font-medium uppercase tracking-wider text-white/45">
+                                    <span class="block text-[9px] sm:text-[10px] font-medium uppercase tracking-wider text-white/45">
                                         {{ $product->category->name ?? 'Apple' }}
                                     </span>
                                     <a href="{{ route('products.show', $product->id) }}" class="block">
-                                        <h3 class="line-clamp-2 text-sm font-medium text-white transition-opacity group-hover:opacity-80">
+                                        <h3 class="line-clamp-2 text-xs sm:text-sm font-medium text-white transition-opacity group-hover:opacity-80">
                                             {{ $product->name }}
                                         </h3>
                                     </a>
-                                    <p class="line-clamp-1 text-xs text-white/50">
+                                    <p class="hidden sm:block line-clamp-1 text-xs text-white/50">
                                         {{ $product->model }}{{ $product->storage ? ' • ' . $product->storage : '' }}{{ $product->color ? ' • ' . $product->color : '' }}
                                     </p>
                                 </div>
 
-                                <div class="flex items-end justify-between border-t border-white/10 pt-3">
-                                    <div>
-                                        <span class="block text-[10px] text-white/45">Harga</span>
-                                        <span class="text-sm font-semibold text-white">
+                                <div class="flex flex-col gap-2 border-t border-white/10 pt-2.5 sm:flex-row sm:items-end sm:justify-between sm:pt-3">
+                                    <div class="min-w-0">
+                                        <span class="hidden sm:block text-[10px] text-white/45">Harga</span>
+                                        <span class="block truncate text-xs sm:text-sm font-semibold text-white">
                                             Rp {{ number_format($product->price, 0, ',', '.') }}
                                         </span>
                                     </div>
-                                    <a href="{{ route('products.show', $product->id) }}" class="inline-flex h-8 items-center justify-center rounded-md border border-white/15 bg-white/[0.04] px-3 text-xs font-medium text-white transition-colors hover:bg-white hover:text-black">
+                                    <a href="{{ route('products.show', $product->id) }}" class="inline-flex h-7 sm:h-8 w-full sm:w-auto items-center justify-center rounded-md border border-white/15 bg-white/[0.04] px-2.5 sm:px-3 text-[11px] sm:text-xs font-medium text-white transition-colors hover:bg-white hover:text-black">
                                         Detail
                                     </a>
                                 </div>

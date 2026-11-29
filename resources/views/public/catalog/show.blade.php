@@ -145,7 +145,7 @@
                         @else
                             @auth
                                 @if(auth()->user()->isBuyer())
-                                    <form method="POST" action="{{ route('buyer.cart.store') }}" class="flex w-full flex-col gap-3 sm:flex-row sm:items-center">
+                                    <form method="POST" action="{{ route('buyer.cart.store') }}" class="flex w-full flex-row items-center gap-2.5 sm:gap-3">
                                         @csrf
                                         <input type="hidden" name="product_id" value="{{ $product->id }}">
 

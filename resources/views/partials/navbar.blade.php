@@ -84,25 +84,56 @@
             @endauth
         </div>
 
-        {{-- Mobile Hamburger Toggle --}}
-        <button
-            id="mobile-menu-btn"
-            type="button"
-            class="md:hidden rounded-md p-1.5 text-white hover:bg-white/10 focus:outline-none"
-            aria-label="Buka menu navigasi"
-            aria-expanded="false"
-            aria-controls="mobile-menu"
-        >
-            <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="4" x2="20" y1="12" y2="12"></line>
-                <line x1="4" x2="20" y1="6" y2="6"></line>
-                <line x1="4" x2="20" y1="18" y2="18"></line>
-            </svg>
-            <svg id="close-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M18 6 6 18"></path>
-                <path d="m6 6 12 12"></path>
-            </svg>
-        </button>
+        {{-- Mobile Quick Actions + Hamburger Toggle --}}
+        <div class="flex items-center gap-1.5 md:hidden">
+            <button
+                type="button"
+                data-open-quick-search
+                class="inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-md border border-white/15 bg-white/[0.03] text-white/75 hover:bg-white/10 hover:text-white"
+                aria-label="Cari perangkat"
+            >
+                <x-ui.icon name="search" class="h-4 w-4" />
+            </button>
+
+            @auth
+                @if (auth()->user()->isBuyer())
+                    @php
+                        $mobileCartCount = auth()->user()->cart?->items()->sum('quantity') ?? 0;
+                    @endphp
+                    <a
+                        href="{{ route('buyer.cart.index') }}"
+                        aria-label="Keranjang Belanja"
+                        class="relative inline-flex h-9 w-9 items-center justify-center rounded-md border {{ request()->routeIs('buyer.cart.*') ? 'border-white bg-white text-black' : 'border-white/15 bg-white/[0.03] text-white/75 hover:bg-white/10 hover:text-white' }}"
+                    >
+                        <x-ui.icon name="shopping-cart" class="h-4 w-4" />
+                        @if ($mobileCartCount > 0)
+                            <span class="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-white px-1 text-[10px] font-semibold text-black ring-2 ring-black">
+                                {{ $mobileCartCount > 99 ? '99+' : $mobileCartCount }}
+                            </span>
+                        @endif
+                    </a>
+                @endif
+            @endauth
+
+            <button
+                id="mobile-menu-btn"
+                type="button"
+                class="inline-flex h-9 w-9 items-center justify-center rounded-md border border-white/15 bg-white/[0.03] text-white hover:bg-white/10 focus:outline-none"
+                aria-label="Buka menu navigasi"
+                aria-expanded="false"
+                aria-controls="mobile-menu"
+            >
+                <svg id="menu-icon" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="4" x2="20" y1="12" y2="12"></line>
+                    <line x1="4" x2="20" y1="6" y2="6"></line>
+                    <line x1="4" x2="20" y1="18" y2="18"></line>
+                </svg>
+                <svg id="close-icon" class="hidden" xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18"></path>
+                    <path d="m6 6 12 12"></path>
+                </svg>
+            </button>
+        </div>
     </nav>
 
     {{-- Interactive Mobile Dropdown Menu --}}

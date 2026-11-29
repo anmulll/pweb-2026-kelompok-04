@@ -10,10 +10,24 @@
             </div>
         </div>
 
-        <div class="grid grid-cols-1 gap-8 lg:grid-cols-4">
-            {{-- Filter Sidebar --}}
+        <div class="grid grid-cols-1 gap-6 lg:grid-cols-4 lg:gap-8">
+            {{-- Filter Sidebar (Collapsible on Mobile, Always Open on Desktop) --}}
             <aside class="lg:col-span-1">
-                <form id="catalog-filter-form" action="{{ route('catalog.index') }}" method="GET" class="sticky top-24 space-y-5 rounded-xl border border-white/10 bg-[#0a0a0a] p-5">
+                <button
+                    type="button"
+                    id="mobile-filter-toggle"
+                    aria-expanded="false"
+                    aria-controls="catalog-filter-form"
+                    class="mb-3 flex w-full cursor-pointer items-center justify-between rounded-xl border border-white/15 bg-[#0a0a0a] px-4 py-3 text-xs font-medium text-white lg:hidden"
+                >
+                    <span class="inline-flex items-center gap-2">
+                        <x-ui.icon name="sliders" class="h-4 w-4 text-white/75" />
+                        <span>Filter &amp; Urutkan</span>
+                    </span>
+                    <span id="mobile-filter-state" class="text-[11px] text-white/50">Tampilkan</span>
+                </button>
+
+                <form id="catalog-filter-form" action="{{ route('catalog.index') }}" method="GET" class="hidden lg:block sticky top-24 space-y-5 rounded-xl border border-white/10 bg-[#0a0a0a] p-5">
                     <div class="flex items-center gap-2 border-b border-white/10 pb-3 text-xs font-medium uppercase tracking-wider text-white/75">
                         <x-ui.icon name="sliders" class="h-3.5 w-3.5" />
                         <span>Filter Katalog</span>
@@ -107,9 +121,9 @@
                 </form>
             </aside>
 
-            {{-- Product Grid --}}
+            {{-- Product Grid (2 columns on mobile, 3 on md+) --}}
             <div class="lg:col-span-3 space-y-6">
-                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3">
+                <div class="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3">
                     @forelse($products as $product)
                         <article class="group glass-card flex flex-col justify-between overflow-hidden rounded-xl">
                             <a href="{{ route('products.show', $product->id) }}" class="relative block aspect-square overflow-hidden border-b border-white/10 bg-black">
@@ -142,25 +156,25 @@
                                 @endif
                             </a>
 
-                            <div class="flex flex-grow flex-col justify-between space-y-3 p-4">
+                            <div class="flex flex-grow flex-col justify-between space-y-2.5 p-3 sm:space-y-3 sm:p-4">
                                 <div class="space-y-1">
-                                    <span class="block text-[10px] font-medium uppercase tracking-wider text-white/45">{{ $product->category->name ?? 'Apple' }}</span>
+                                    <span class="block text-[9px] sm:text-[10px] font-medium uppercase tracking-wider text-white/45">{{ $product->category->name ?? 'Apple' }}</span>
                                     <a href="{{ route('products.show', $product->id) }}" class="block">
-                                        <h3 class="line-clamp-1 text-sm font-medium text-white transition-opacity group-hover:opacity-80">
+                                        <h3 class="line-clamp-2 sm:line-clamp-1 text-xs sm:text-sm font-medium text-white transition-opacity group-hover:opacity-80">
                                             {{ $product->name }}
                                         </h3>
                                     </a>
-                                    <p class="line-clamp-1 text-xs text-white/50">
+                                    <p class="hidden sm:block line-clamp-1 text-xs text-white/50">
                                         {{ $product->model }}{{ $product->storage ? ' • ' . $product->storage : '' }}
                                     </p>
                                 </div>
 
-                                <div class="flex items-end justify-between border-t border-white/10 pt-3">
-                                    <div>
-                                        <span class="block text-[10px] text-white/45">Harga</span>
-                                        <span class="text-sm font-semibold text-white">Rp {{ number_format($product->price, 0, ',', '.') }}</span>
+                                <div class="flex flex-col gap-2 border-t border-white/10 pt-2.5 sm:flex-row sm:items-end sm:justify-between sm:pt-3">
+                                    <div class="min-w-0">
+                                        <span class="hidden sm:block text-[10px] text-white/45">Harga</span>
+                                        <span class="block truncate text-xs sm:text-sm font-semibold text-white">Rp {{ number_format($product->price, 0, ',', '.') }}</span>
                                     </div>
-                                    <a href="{{ route('products.show', $product->id) }}" class="inline-flex h-8 items-center justify-center rounded-md border border-white/15 bg-white/[0.04] px-3 text-xs font-medium text-white transition-colors hover:bg-white hover:text-black">
+                                    <a href="{{ route('products.show', $product->id) }}" class="inline-flex h-7 sm:h-8 w-full sm:w-auto items-center justify-center rounded-md border border-white/15 bg-white/[0.04] px-2.5 sm:px-3 text-[11px] sm:text-xs font-medium text-white transition-colors hover:bg-white hover:text-black">
                                         Detail
                                     </a>
                                 </div>
@@ -189,6 +203,17 @@
     <script>
         (function () {
             const form = document.getElementById('catalog-filter-form');
+            const toggleBtn = document.getElementById('mobile-filter-toggle');
+            const stateLabel = document.getElementById('mobile-filter-state');
+
+            if (toggleBtn && form) {
+                toggleBtn.addEventListener('click', function () {
+                    const isHidden = form.classList.toggle('hidden');
+                    toggleBtn.setAttribute('aria-expanded', isHidden ? 'false' : 'true');
+                    if (stateLabel) stateLabel.textContent = isHidden ? 'Tampilkan' : 'Sembunyikan';
+                });
+            }
+
             if (!form) return;
             form.querySelectorAll('select').forEach(function (select) {
                 select.addEventListener('change', function () {

@@ -1,9 +1,9 @@
 {{-- Unified Monochrome Professional Footer (Shared across Public, Auth, and Buyer layouts) --}}
 <footer class="mt-24 border-t border-white/10 bg-[#050505] text-white/60">
     <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6">
-        <div class="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-12">
+        <div class="grid grid-cols-2 gap-8 lg:grid-cols-12 lg:gap-10">
             {{-- Brand & Summary --}}
-            <div class="space-y-4 lg:col-span-5">
+            <div class="col-span-2 space-y-4 lg:col-span-5">
                 <a href="{{ route('home') }}" class="inline-flex items-center transition-opacity hover:opacity-90">
                     <x-brand-logo size="sm" />
                 </a>
@@ -80,7 +80,7 @@
             </div>
 
             {{-- Layanan & Informasi --}}
-            <div class="space-y-3 lg:col-span-3">
+            <div class="col-span-2 space-y-3 lg:col-span-3">
                 <h3 class="text-xs font-medium uppercase tracking-wider text-white">Layanan Toko</h3>
                 <ul class="space-y-2.5 text-xs leading-relaxed text-white/55">
                     <li>Garansi tukar unit 1 bulan untuk setiap perangkat second terinspeksi.</li>
