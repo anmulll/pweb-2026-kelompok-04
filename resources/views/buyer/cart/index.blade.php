@@ -37,7 +37,7 @@
         {{-- Empty State --}}
         <div class="glass-surface rounded-2xl border border-white/10 p-12 text-center space-y-4">
             <div class="w-16 h-16 mx-auto rounded-2xl bg-zinc-800/60 flex items-center justify-center text-3xl">
-                🛍️
+                <svg class="h-7 w-7 text-white/50" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 1 0-7.5 0v4.5m11.356-1.993 1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 0 1-1.12-1.243l1.264-12A1.125 1.125 0 0 1 5.513 7.5h12.974c.576 0 1.059.435 1.119 1.007Z"/></svg>
             </div>
             <div>
                 <h2 class="text-base font-semibold text-white">Keranjang Anda Masih Kosong</h2>
@@ -86,7 +86,7 @@
                                                 Second {{ $product?->condition_grade?->value ?? $product?->condition_grade ?? '' }}
                                             </span>
                                         @else
-                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-blue-500/15 text-blue-300 border border-blue-500/30">
+                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-white text-black border border-white">
                                                 Baru
                                             </span>
                                         @endif
@@ -126,7 +126,7 @@
                                             value="{{ $item->quantity }}"
                                             min="1"
                                             max="{{ $maxQty }}"
-                                            class="w-16 px-2.5 py-1.5 rounded-lg bg-zinc-900 border border-zinc-700 text-white text-center text-xs sm:text-sm font-medium focus:outline-none focus:border-blue-500"
+                                            class="w-16 px-2.5 py-1.5 rounded-lg bg-black border border-white/15 text-white text-center text-xs sm:text-sm font-medium focus:outline-none focus:border-white/50"
                                             {{ $isUsed ? 'readonly' : '' }}
                                         >
                                     </div>
@@ -209,7 +209,7 @@
                 </div>
 
                 <div class="text-[11px] text-zinc-500 text-center leading-relaxed">
-                    Pembayaran aman didukung oleh DOKU Checkout Sandbox. Stok produk baru direservasi secara atomik saat pesanan dibuat.
+                    Pembayaran aman melalui DOKU. Stok unit akan langsung diamankan begitu Anda menyelesaikan checkout.
                 </div>
             </div>
 

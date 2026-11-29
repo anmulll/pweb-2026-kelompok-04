@@ -70,9 +70,7 @@ Route::prefix('buyer')
     ->name('buyer.')
     ->middleware(['auth', 'role:buyer'])
     ->group(function () {
-        Route::get('/dashboard', function () {
-            return view('buyer.dashboard');
-        })->name('dashboard');
+        Route::get('/dashboard', [BuyerProfileController::class, 'show'])->name('dashboard');
 
         // Profile
         Route::get('/profile', [BuyerProfileController::class, 'show'])->name('profile');

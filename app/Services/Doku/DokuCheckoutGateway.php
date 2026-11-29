@@ -38,21 +38,33 @@ class DokuCheckoutGateway implements PaymentGatewayInterface
         $requestId = 'REQ-' . $order->order_code . '-' . time();
         $timestamp = gmdate("Y-m-d\TH:i:s\Z");
 
+        $sanitizedName = trim((string) preg_replace('/[^a-zA-Z0-9\s]/', '', (string) $order->recipient_name));
+        $sanitizedName = mb_substr($sanitizedName !== '' ? $sanitizedName : 'Pelanggan iStore', 0, 64);
+
+        $sanitizedPhone = (string) preg_replace('/[^0-9]/', '', (string) $order->recipient_phone);
+        $sanitizedPhone = $sanitizedPhone !== '' ? mb_substr($sanitizedPhone, 0, 15) : '081234567890';
+
+        $sanitizedAddress = trim((string) preg_replace('/[^a-zA-Z0-9\s,.\-\/]/', '', (string) $order->shipping_address));
+        $sanitizedAddress = mb_substr($sanitizedAddress !== '' ? $sanitizedAddress : 'Indonesia', 0, 200);
+
         $body = [
             'order' => [
                 'invoice_number' => $order->order_code,
                 'amount' => (int) round($order->total_amount),
                 'callback_url' => route('buyer.orders.show', $order->id),
+                'callback_url_result' => route('buyer.orders.show', $order->id),
                 'auto_redirect' => true,
             ],
             'payment' => [
                 'payment_due_date' => 60, // 60 minutes expiry
             ],
             'customer' => [
-                'name' => $order->recipient_name,
+                'id' => 'CUST-' . ($order->user_id ?? $order->id),
+                'name' => $sanitizedName,
                 'email' => $order->user->email ?? 'buyer@istore.test',
-                'phone' => $order->recipient_phone,
-                'address' => $order->shipping_address,
+                'phone' => $sanitizedPhone,
+                'address' => $sanitizedAddress,
+                'country' => 'ID',
             ],
         ];
 
@@ -77,7 +89,8 @@ class DokuCheckoutGateway implements PaymentGatewayInterface
         try {
             $response = Http::withHeaders($headers)
                 ->timeout(15)
-                ->post($this->baseUrl . $endpoint, $body);
+                ->withBody($jsonBody, 'application/json')
+                ->post($this->baseUrl . $endpoint);
 
             $data = $response->json() ?? [];
 

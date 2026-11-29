@@ -32,7 +32,7 @@
                 <select
                     id="status"
                     name="status"
-                    class="w-full rounded-xl bg-[#18181B] border border-white/15 px-3.5 py-2 text-sm text-zinc-100 focus:outline-none focus:border-zinc-400 transition"
+                    class="w-full rounded-xl bg-black border border-white/15 px-3.5 py-2 text-sm text-zinc-100 focus:outline-none focus:border-zinc-400 transition"
                 >
                     @foreach ($statusOptions as $value => $label)
                         <option value="{{ $value }}" @selected((string) $currentStatus === (string) $value)>
@@ -53,7 +53,7 @@
                 @if ($currentStatus !== '')
                     <a
                         href="{{ Route::has('seller.orders.index') ? route('seller.orders.index') : url()->current() }}"
-                        class="inline-flex items-center justify-center rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium text-zinc-300 bg-[#18181B] hover:bg-zinc-800 border border-white/15 transition"
+                        class="inline-flex items-center justify-center rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium text-zinc-300 bg-black hover:bg-white/10 border border-white/15 transition"
                     >
                         Reset
                     </a>
@@ -68,7 +68,7 @@
             <div class="w-full overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="border-b border-white/10 bg-[#18181B]/70 text-xs font-medium text-zinc-400">
+                        <tr class="border-b border-white/10 bg-white/[0.03] text-xs font-medium text-zinc-400">
                             <th class="py-3.5 px-4 sm:px-6">Pesanan</th>
                             <th class="py-3.5 px-4">Pembeli</th>
                             <th class="py-3.5 px-4">Pembayaran</th>
@@ -90,7 +90,7 @@
                                 $orderBadgeClass = match ($orderStatus) {
                                     'paid' => 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
                                     'processing' => 'bg-sky-500/15 text-sky-300 border-sky-500/30',
-                                    'shipped' => 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+                                    'shipped' => 'bg-white/10 text-white border-white/25',
                                     'completed' => 'bg-emerald-500/20 text-emerald-200 border-emerald-500/40',
                                     'cancelled' => 'bg-rose-500/15 text-rose-300 border-rose-500/30',
                                     default => 'bg-amber-500/15 text-amber-300 border-amber-500/30',
@@ -119,7 +119,7 @@
                                     default => 'Pending',
                                 };
                             @endphp
-                            <tr class="hover:bg-zinc-900/60 transition">
+                            <tr class="hover:bg-black/60 transition">
                                 <td class="py-3.5 px-4 sm:px-6 whitespace-nowrap">
                                     <div class="font-mono text-xs font-medium text-zinc-100">
                                         {{ $order->order_number ?? ($order->order_code ?? ($order->code ?? ('#' . $order->id))) }}
@@ -155,7 +155,7 @@
                                     @if (Route::has('seller.orders.show'))
                                         <a
                                             href="{{ route('seller.orders.show', $order->id ?? $order) }}"
-                                            class="inline-flex items-center justify-center rounded-lg px-3 py-1.5 text-xs font-medium text-zinc-200 bg-[#18181B] hover:bg-zinc-800 border border-white/15 transition"
+                                            class="inline-flex items-center justify-center rounded-lg px-3 py-1.5 text-xs font-medium text-zinc-200 bg-black hover:bg-white/10 border border-white/15 transition"
                                         >
                                             Detail
                                         </a>

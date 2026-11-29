@@ -18,7 +18,7 @@
     $orderBadgeClass = match ($orderStatus) {
         'paid' => 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
         'processing' => 'bg-sky-500/15 text-sky-300 border-sky-500/30',
-        'shipped' => 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+        'shipped' => 'bg-white/10 text-white border-white/25',
         'completed' => 'bg-emerald-500/20 text-emerald-200 border-emerald-500/40',
         'cancelled' => 'bg-rose-500/15 text-rose-300 border-rose-500/30',
         default => 'bg-amber-500/15 text-amber-300 border-amber-500/30',
@@ -57,7 +57,7 @@
         <nav class="flex items-center gap-2 text-xs text-zinc-400 mb-2">
             <a href="{{ route('home') }}" class="hover:text-white transition">Beranda</a>
             <span>/</span>
-            <a href="{{ route('buyer.dashboard') }}" class="hover:text-white transition">Dashboard</a>
+            <a href="{{ route('buyer.profile') }}" class="hover:text-white transition">Profil</a>
             <span>/</span>
             <a href="{{ route('buyer.orders.index') }}" class="hover:text-white transition">Pesanan</a>
             <span>/</span>
@@ -109,7 +109,7 @@
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
                     <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-amber-500"></span>
                 </span>
-                <span>Memantau pembayaran Anda secara otomatis... Halaman akan memuat ulang seketika setelah pembayaran terverifikasi oleh server DOKU.</span>
+                <span>Menunggu konfirmasi pembayaran... Halaman ini akan diperbarui otomatis begitu pembayaran Anda diterima.</span>
             </div>
             <span id="polling-timer" class="text-xs text-amber-400/80 font-mono hidden sm:inline ml-3">5s</span>
         </div>
@@ -117,8 +117,8 @@
 
     {{-- Banner Arsip Historis Midtrans jika berlaku --}}
     @if ($isHistoricalArchive)
-        <div class="rounded-2xl glass-surface bg-zinc-900/60 border border-zinc-700/60 p-4 text-xs text-zinc-400">
-            ℹ️ <strong>Arsip Historis:</strong> Transaksi ini berasal dari payment gateway terdahulu (Midtrans Sandbox) dan disimpan secara read-only demi integritas data audit.
+        <div class="rounded-2xl glass-surface bg-black/60 border border-white/15/60 p-4 text-xs text-zinc-400">
+            <strong>Arsip Transaksi:</strong> Pesanan ini menggunakan metode pembayaran terdahulu dan disimpan sebagai riwayat pesanan.
         </div>
     @endif
 
@@ -146,23 +146,36 @@
 
                         <div class="p-5 space-y-3">
                             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                                <div>
-                                    <div class="flex items-center gap-2 flex-wrap">
-                                        <h3 class="text-sm font-semibold text-white">
-                                            {{ $item->product_name_snapshot }}
-                                        </h3>
-                                        @if($isUsed)
-                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                                                Second Grade {{ $item->condition_grade_snapshot ?? '-' }}
-                                            </span>
+                                <div class="flex items-center gap-3.5 min-w-0">
+                                    <div class="h-14 w-14 shrink-0 overflow-hidden rounded-lg border border-white/10 bg-black flex items-center justify-center">
+                                        @if ($item->product?->imageUrl())
+                                            <x-product-image
+                                                :src="$item->product->imageUrl()"
+                                                :alt="$item->product_name_snapshot ?? ($item->product?->name ?? 'Produk')"
+                                                class="h-full w-full object-cover"
+                                            />
                                         @else
-                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-blue-500/15 text-blue-300 border border-blue-500/30">
-                                                Baru
-                                            </span>
+                                            <span class="text-base text-white/40"></span>
                                         @endif
                                     </div>
-                                    <div class="text-xs text-zinc-400 font-mono mt-0.5">
-                                        SKU: {{ $item->sku_snapshot ?? '-' }} &bull; Kuantitas: {{ $item->quantity }} unit
+                                    <div class="min-w-0">
+                                        <div class="flex items-center gap-2 flex-wrap">
+                                            <h3 class="text-sm font-semibold text-white">
+                                                {{ $item->product_name_snapshot }}
+                                            </h3>
+                                            @if($isUsed)
+                                                <span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                                                    Second Grade {{ $item->condition_grade_snapshot ?? '-' }}
+                                                </span>
+                                            @else
+                                                <span class="px-2 py-0.5 rounded-full text-[10px] font-medium bg-white text-black border border-white">
+                                                    Baru
+                                                </span>
+                                            @endif
+                                        </div>
+                                        <div class="text-xs text-zinc-400 font-mono mt-0.5">
+                                            SKU: {{ $item->sku_snapshot ?? '-' }} &bull; Kuantitas: {{ $item->quantity }} unit
+                                        </div>
                                     </div>
                                 </div>
 
@@ -176,7 +189,7 @@
 
                             {{-- Panel Rincian Inspeksi Khusus Unit Second --}}
                             @if($isUsed)
-                                <div class="rounded-xl bg-[#111113]/80 border border-white/5 p-3.5 text-xs grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-zinc-300">
+                                <div class="rounded-xl bg-[#0a0a0a] border border-white/5 p-3.5 text-xs grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-zinc-300">
                                     <div>
                                         <span class="text-zinc-500 block text-[10px] uppercase">Kesehatan Baterai</span>
                                         <span class="font-semibold text-emerald-400">{{ $item->battery_health_snapshot ? $item->battery_health_snapshot . '%' : '-' }}</span>
@@ -224,7 +237,7 @@
                         <div class="text-zinc-400 text-xs">Status Pelacakan Resi</div>
                         @if($order->tracking_number)
                             <div class="mt-1">
-                                <span class="font-semibold text-blue-400 font-mono">{{ $order->courier_name ?? 'Kurir' }}: {{ $order->tracking_number }}</span>
+                                <span class="font-semibold text-white/75 font-mono">{{ $order->courier_name ?? 'Kurir' }}: {{ $order->tracking_number }}</span>
                             </div>
                         @else
                             <div class="text-zinc-500 mt-1 italic">
@@ -282,9 +295,9 @@
                 <div class="pt-4 border-t border-white/10 space-y-3">
                     {{-- Tombol Bayar Sekarang --}}
                     @if($isPendingPayment && $hasCheckoutUrl && !$isHistoricalArchive)
-                        <form action="{{ route('buyer.orders.payment.pay', $order) }}" method="POST">
+                        <form action="{{ route('buyer.orders.payment.pay', $order) }}" method="POST" target="_blank" rel="noopener">
                             @csrf
-                            <button type="submit" class="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm transition shadow-sm cursor-pointer text-center">
+                            <button type="submit" class="w-full py-3 px-4 rounded-xl bg-white hover:bg-neutral-200 text-black font-medium text-sm transition shadow-sm cursor-pointer text-center">
                                 Lanjutkan Pembayaran DOKU
                             </button>
                         </form>
@@ -315,7 +328,7 @@
             {{-- Keamanan & Jaminan --}}
             <div class="glass-surface rounded-2xl border border-white/10 p-4 text-xs text-zinc-400 space-y-2">
                 <div class="flex items-center gap-2 text-zinc-200 font-semibold">
-                    <span>🛡️</span>
+                    <svg class="h-4 w-4 shrink-0 text-white/70" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75 11.25 15 15 9.75m-3-7.036A11.959 11.959 0 0 1 3.598 6 11.99 11.99 0 0 0 3 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285Z"/></svg>
                     <span>Jaminan Keaslian &amp; Transparansi</span>
                 </div>
                 <p class="leading-relaxed text-[11px] text-zinc-400">
@@ -379,6 +392,10 @@
                     }
                 }
             }
+
+            window.addEventListener('focus', function () {
+                checkStatus();
+            });
 
             function startPolling() {
                 if (!pollInterval) {

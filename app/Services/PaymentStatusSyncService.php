@@ -44,8 +44,8 @@ class PaymentStatusSyncService
             ];
         }
 
-        // ADR-04: Throttled server sync: max 1 request every 15 seconds per order
-        $lockAcquired = Cache::add("doku_auto_sync_{$order->id}", true, 15);
+        // Throttled server sync: max 1 request every 4 seconds per order
+        $lockAcquired = Cache::add("doku_auto_sync_{$order->id}", true, 4);
 
         if ($lockAcquired) {
             $inquiry = $this->dokuGateway->checkStatus($order);

@@ -20,7 +20,7 @@
                 class="h-full w-full object-contain p-6"
             >
         @else
-            <span class="text-7xl">📱</span>
+            <span class="text-4xl text-white/30"></span>
         @endif
 
     </div>

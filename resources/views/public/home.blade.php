@@ -3,9 +3,28 @@
         $promoList = $promotions ?? collect();
         $categoryList = $categories ?? collect();
         $productList = $featuredProducts ?? collect();
-        $heroProduct = $productList->first();
-        $heroSecondary = $productList->skip(1)->first();
-        $heroUsed = $productList->first(fn ($p) => method_exists($p, 'isUsed') && $p->isUsed());
+
+        $showcaseItems = $productList->take(4)->values()->map(function ($p) {
+            $grade = $p->condition_grade
+                ? (is_object($p->condition_grade) ? $p->condition_grade->value : $p->condition_grade)
+                : null;
+
+            return [
+                'id' => $p->id,
+                'name' => $p->name,
+                'category' => $p->category->name ?? 'Apple',
+                'model' => $p->model,
+                'storage' => $p->storage,
+                'color' => $p->color,
+                'price_formatted' => 'Rp ' . number_format($p->price, 0, ',', '.'),
+                'is_used' => method_exists($p, 'isUsed') ? $p->isUsed() : false,
+                'grade' => $grade,
+                'battery_health' => $p->battery_health,
+                'stock' => $p->stock,
+                'image' => $p->imageUrl() ?? asset('storage/products/iphone-15-pro-max.jpg'),
+                'url' => route('products.show', $p->id),
+            ];
+        });
 
         $categoryThumbnails = [
             'iphone' => asset('storage/products/iphone-15-pro-max.jpg'),
@@ -16,178 +35,383 @@
         ];
     @endphp
 
-    <div class="relative overflow-hidden">
-        {{-- Ambient Background Glow --}}
-        <div class="pointer-events-none absolute -top-40 left-1/2 -z-10 h-[480px] w-[780px] -translate-x-1/2 rounded-full bg-blue-600/15 blur-[140px]"></div>
+    <div class="bg-black text-white">
+        {{-- 1. HERO SECTION (Monochrome Minimalist + Interactive Device Stage) --}}
+        <section class="relative mx-auto flex max-w-7xl flex-col items-center px-4 pt-16 pb-20 sm:px-6 md:pt-24 md:pb-24" style="animation: fadeIn 0.6s ease-out;">
+            {{-- Minimalist Notification Pill --}}
+            <aside class="mb-8 inline-flex flex-wrap items-center justify-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 backdrop-blur-sm">
+                <span class="text-xs text-white/60">
+                    Setiap unit second dilengkapi laporan inspeksi 32 titik
+                </span>
+                <a
+                    href="{{ route('catalog.index', ['condition' => 'used']) }}"
+                    class="inline-flex items-center gap-1 text-xs font-medium text-white transition-opacity hover:opacity-80 active:scale-95"
+                >
+                    Lihat unit
+                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M5 12h14"></path>
+                        <path d="m12 5 7 7-7 7"></path>
+                    </svg>
+                </a>
+            </aside>
 
-        <div class="mx-auto max-w-[1200px] space-y-16 px-4 py-8 sm:px-6 sm:py-12">
+            {{-- Architectural Monochrome Headline --}}
+            <h1 class="hero-headline mb-6 max-w-3xl text-center text-4xl font-medium leading-[1.12] sm:text-5xl lg:text-6xl">
+                Perangkat Apple Baru &amp; Second,<br class="hidden sm:inline">
+                Jujur Soal Kondisi
+            </h1>
 
-            {{-- 1. HERO BENTO SHOWCASE --}}
-            <section class="relative overflow-hidden rounded-3xl glass-surface border border-white/10 p-6 sm:p-10 lg:p-12">
-                <div class="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full bg-blue-500/15 blur-3xl"></div>
-                <div class="pointer-events-none absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-indigo-500/10 blur-3xl"></div>
+            {{-- Restrained Subtitle --}}
+            <p class="mb-10 max-w-2xl text-center text-sm leading-relaxed text-white/60 md:text-base">
+                Toko independen untuk iPhone, MacBook, iPad, Apple Watch, dan AirPods. Pilih unit baru bergaransi atau unit second dengan laporan kondisi fisik dan kesehatan baterai yang jelas.
+            </p>
 
-                <div class="relative grid items-center gap-10 lg:grid-cols-12">
-                    {{-- Left Copy --}}
-                    <div class="space-y-6 text-center lg:col-span-7 lg:text-left">
-                        <div class="inline-flex items-center gap-2 rounded-full border border-blue-500/25 bg-blue-500/10 px-3.5 py-1 text-xs font-medium text-blue-300">
-                            <span class="h-1.5 w-1.5 rounded-full bg-blue-400"></span>
-                            Retailer Independen Apple • Baru &amp; Second Terinspeksi
-                        </div>
+            {{-- Primary & Secondary Actions --}}
+            <div class="mb-16 flex flex-wrap items-center justify-center gap-3.5">
+                <a
+                    href="{{ route('catalog.index') }}"
+                    class="btn-primary-gradient inline-flex h-12 items-center justify-center gap-2 rounded-lg px-8 text-sm font-medium text-black shadow-lg transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] sm:text-base"
+                >
+                    Jelajahi Katalog
+                </a>
+                <a
+                    href="{{ route('catalog.index', ['condition' => 'used']) }}"
+                    class="inline-flex h-12 items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-6 text-sm font-medium text-white transition-all duration-200 hover:bg-white/10 hover:border-white/25 active:scale-[0.98] sm:text-base"
+                >
+                    Unit Second Terinspeksi
+                </a>
+            </div>
 
-                        <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-5xl lg:text-[3.25rem] lg:leading-[1.08]">
-                            Perangkat Apple Pilihan,
-                            <span class="bg-gradient-to-r from-white via-zinc-200 to-blue-400 bg-clip-text text-transparent">
-                                Transparan Tanpa Kompromi.
-                            </span>
-                        </h1>
+            {{-- Interactive Flagship Device Stage --}}
+            @if ($showcaseItems->isNotEmpty())
+                @php $firstItem = $showcaseItems->first(); @endphp
+                <div class="relative w-full max-w-5xl">
+                    {{-- Subtle Neutral Top Reflection Line --}}
+                    <div class="pointer-events-none absolute -top-px left-1/2 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-white/35 to-transparent"></div>
 
-                        <p class="mx-auto max-w-xl text-sm leading-relaxed text-zinc-400 sm:text-base lg:mx-0">
-                            Temukan iPhone, MacBook, iPad, Apple Watch, dan AirPods original. Setiap unit second memiliki SKU tunggal dengan laporan inspeksi fisik, Battery Health asli, dan garansi toko 1 bulan.
-                        </p>
-
-                        <div class="flex flex-wrap items-center justify-center gap-3 pt-1 lg:justify-start">
-                            <x-ui.button href="{{ route('catalog.index') }}" variant="primary" class="px-6 py-2.5 text-sm">
-                                Jelajahi Katalog
-                            </x-ui.button>
-                            <x-ui.button href="{{ route('catalog.index', ['condition' => 'used']) }}" variant="secondary" class="px-6 py-2.5 text-sm">
-                                Unit Second Terinspeksi
-                            </x-ui.button>
-                            @guest
-                                <x-ui.button href="{{ route('register') }}" variant="secondary" class="px-5 py-2.5 text-sm">
-                                    Daftar Pembeli
-                                </x-ui.button>
-                            @endguest
-                        </div>
-
-                        {{-- Key Trust Metrics --}}
-                        <div class="grid grid-cols-3 gap-4 border-t border-white/10 pt-6 text-left">
-                            <div>
-                                <div class="text-lg font-bold text-white sm:text-xl">32 Titik</div>
-                                <div class="text-[11px] text-zinc-400">Inspeksi Unit Second</div>
-                            </div>
-                            <div>
-                                <div class="text-lg font-bold text-white sm:text-xl">100%</div>
-                                <div class="text-[11px] text-zinc-400">Transparansi BH &amp; Grade</div>
-                            </div>
-                            <div>
-                                <div class="text-lg font-bold text-white sm:text-xl">1 Bulan</div>
-                                <div class="text-[11px] text-zinc-400">Garansi Tukar Unit</div>
-                            </div>
-                        </div>
-                    </div>
-
-                    {{-- Right Visual Bento Collage --}}
-                    <div class="grid grid-cols-2 gap-3.5 lg:col-span-5">
-                        {{-- Primary Flagship Visual --}}
-                        <a href="{{ $heroProduct ? route('products.show', $heroProduct->id) : route('catalog.index') }}"
-                           class="group relative col-span-2 overflow-hidden rounded-2xl border border-white/10 bg-[#111113] aspect-[16/10]">
-                            <img
-                                src="{{ $heroProduct?->imageUrl() ?? asset('storage/products/iphone-15-pro-max.jpg') }}"
-                                alt="{{ $heroProduct->name ?? 'iPhone 15 Pro Max' }}"
-                                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                            >
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
-                            <div class="absolute bottom-3.5 left-4 right-4 flex items-end justify-between gap-2">
-                                <div class="min-w-0">
-                                    <span class="inline-block rounded-md border border-blue-500/30 bg-blue-950/80 px-2 py-0.5 text-[10px] font-semibold text-blue-300">
-                                        Unggulan
+                    <div class="overflow-hidden rounded-xl border border-white/10 bg-[#0a0a0a] shadow-2xl">
+                        <div class="grid items-stretch lg:grid-cols-12">
+                            {{-- Left: Active Device Studio Photo --}}
+                            <div class="relative aspect-[16/11] overflow-hidden bg-black lg:col-span-7 lg:aspect-auto lg:min-h-[380px] border-b border-white/10 lg:border-b-0 lg:border-r">
+                                <img
+                                    id="stage-image"
+                                    src="{{ $firstItem['image'] }}"
+                                    alt="{{ $firstItem['name'] }}"
+                                    class="h-full w-full object-cover transition-opacity duration-300"
+                                >
+                                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"></div>
+                                <div class="absolute left-4 top-4 flex flex-wrap items-center gap-2">
+                                    <span id="stage-condition" class="rounded-full border border-white/20 bg-black/75 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
+                                        {{ $firstItem['is_used'] ? 'Second Terinspeksi' . ($firstItem['grade'] ? ' • Grade ' . $firstItem['grade'] : '') : 'Perangkat Baru' }}
                                     </span>
-                                    <p class="mt-1 truncate text-sm font-semibold text-white">
-                                        {{ $heroProduct->name ?? 'iPhone 15 Pro Max 256GB Natural Titanium' }}
-                                    </p>
+                                    <span id="stage-bh" class="{{ $firstItem['is_used'] && $firstItem['battery_health'] ? '' : 'hidden' }} rounded-full border border-emerald-500/30 bg-black/75 px-3 py-1 text-[11px] font-medium text-emerald-300 backdrop-blur-sm">
+                                        {{ $firstItem['battery_health'] ? 'Battery Health ' . $firstItem['battery_health'] . '%' : '' }}
+                                    </span>
                                 </div>
-                                @if ($heroProduct)
-                                    <span class="shrink-0 rounded-lg bg-white/10 px-2.5 py-1 text-xs font-bold text-white backdrop-blur">
-                                        Rp {{ number_format($heroProduct->price, 0, ',', '.') }}
-                                    </span>
+                            </div>
+
+                            {{-- Right: Live Specs & Interactive Device Switcher --}}
+                            <div class="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
+                                <div class="space-y-4">
+                                    <div class="flex items-center justify-between text-xs text-white/50">
+                                        <span id="stage-category" class="uppercase tracking-widest">{{ $firstItem['category'] }}</span>
+                                        <span id="stage-stock">Stok: {{ $firstItem['stock'] }} unit</span>
+                                    </div>
+
+                                    <h2 id="stage-name" class="text-xl font-semibold tracking-tight text-white sm:text-2xl">
+                                        {{ $firstItem['name'] }}
+                                    </h2>
+
+                                    <p id="stage-specs" class="text-sm text-white/60">
+                                        {{ collect([$firstItem['model'], $firstItem['storage'], $firstItem['color']])->filter()->implode(' • ') }}
+                                    </p>
+
+                                    <div class="border-t border-white/10 pt-4">
+                                        <span class="block text-xs text-white/45">Harga</span>
+                                        <span id="stage-price" class="text-2xl font-semibold tracking-tight text-white">
+                                            {{ $firstItem['price_formatted'] }}
+                                        </span>
+                                    </div>
+
+                                    <div class="pt-1">
+                                        <a
+                                            id="stage-link"
+                                            href="{{ $firstItem['url'] }}"
+                                            class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md bg-white px-5 text-sm font-medium text-black transition-all hover:bg-neutral-200 active:scale-[0.98]"
+                                        >
+                                            Lihat Detail Perangkat
+                                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                                <path d="M5 12h14"></path>
+                                                <path d="m12 5 7 7-7 7"></path>
+                                            </svg>
+                                        </a>
+                                    </div>
+                                </div>
+
+                                {{-- Switcher Controls --}}
+                                @if ($showcaseItems->count() > 1)
+                                    <div class="mt-6 border-t border-white/10 pt-4">
+                                        <span class="mb-2.5 block text-[11px] uppercase tracking-wider text-white/45">
+                                            Pilih Pratinjau Cepat
+                                        </span>
+                                        <div class="grid grid-cols-2 gap-2">
+                                            @foreach ($showcaseItems as $idx => $item)
+                                                <button
+                                                    type="button"
+                                                    class="stage-tab cursor-pointer truncate rounded-md border px-3 py-2 text-left text-xs transition-all {{ $idx === 0 ? 'border-white bg-white text-black font-medium' : 'border-white/10 bg-black text-white/60 hover:border-white/25 hover:text-white' }}"
+                                                    data-stage-index="{{ $idx }}"
+                                                    aria-pressed="{{ $idx === 0 ? 'true' : 'false' }}"
+                                                >
+                                                    {{ $item['model'] ?: $item['name'] }}
+                                                </button>
+                                            @endforeach
+                                        </div>
+                                    </div>
                                 @endif
                             </div>
-                        </a>
+                        </div>
+                    </div>
+                </div>
+            @endif
+        </section>
 
-                        {{-- Secondary Visual 1 --}}
-                        <a href="{{ $heroSecondary ? route('products.show', $heroSecondary->id) : route('catalog.index') }}"
-                           class="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#111113] aspect-square">
-                            <img
-                                src="{{ $heroSecondary?->imageUrl() ?? asset('storage/products/macbook-pro-14.jpg') }}"
-                                alt="{{ $heroSecondary->name ?? 'MacBook Pro 14 M3 Pro' }}"
-                                loading="lazy"
-                                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                            >
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-                            <div class="absolute bottom-2.5 left-3 right-3">
-                                <p class="truncate text-xs font-semibold text-white">
-                                    {{ $heroSecondary->model ?? 'MacBook Pro 14"' }}
-                                </p>
-                                <span class="text-[10px] text-zinc-300">Perangkat Baru</span>
-                            </div>
-                        </a>
+        {{-- 2. STORE STANDARDS (Clean Hairline Spec Bar) --}}
+        <section class="border-y border-white/10 bg-[#050505]">
+            <div class="mx-auto grid max-w-7xl grid-cols-1 divide-y divide-white/10 px-4 sm:px-6 md:grid-cols-3 md:divide-x md:divide-y-0">
+                <div class="py-8 md:pr-8">
+                    <div class="flex items-center gap-2.5 text-white">
+                        <x-ui.icon name="shield-check" class="h-4 w-4 text-white/75" />
+                        <h3 class="text-sm font-medium">Dicek 32 Titik Sebelum Dijual</h3>
+                    </div>
+                    <p class="mt-2 text-xs leading-relaxed text-white/55">
+                        Setiap unit second dicatat kondisi fisiknya satu per satu—mulai dari grade bodi, kesehatan baterai asli, hingga kelengkapan paket.
+                    </p>
+                </div>
+                <div class="py-8 md:px-8">
+                    <div class="flex items-center gap-2.5 text-white">
+                        <x-ui.icon name="lock" class="h-4 w-4 text-white/75" />
+                        <h3 class="text-sm font-medium">Stok Akurat Saat Checkout</h3>
+                    </div>
+                    <p class="mt-2 text-xs leading-relaxed text-white/55">
+                        Ketersediaan stok langsung diamankan begitu pesanan dibuat, sehingga unit terbatas tidak terbeli ganda.
+                    </p>
+                </div>
+                <div class="py-8 md:pl-8">
+                    <div class="flex items-center gap-2.5 text-white">
+                        <x-ui.icon name="credit-card" class="h-4 w-4 text-white/75" />
+                        <h3 class="text-sm font-medium">Konfirmasi Pembayaran Otomatis</h3>
+                    </div>
+                    <p class="mt-2 text-xs leading-relaxed text-white/55">
+                        Pembayaran melalui DOKU terkonfirmasi otomatis tanpa perlu kirim bukti transfer manual, lalu pesanan langsung diproses.
+                    </p>
+                </div>
+            </div>
+        </section>
 
-                        {{-- Secondary Visual 2 (Inspected Used Highlight) --}}
-                        <a href="{{ $heroUsed ? route('products.show', $heroUsed->id) : route('catalog.index', ['condition' => 'used']) }}"
-                           class="group relative overflow-hidden rounded-2xl border border-white/10 bg-[#111113] aspect-square">
-                            <img
-                                src="{{ $heroUsed?->imageUrl() ?? asset('storage/products/iphone-14-pro-purple.jpg') }}"
-                                alt="{{ $heroUsed->name ?? 'Unit Second Terinspeksi' }}"
-                                loading="lazy"
-                                class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                            >
-                            <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent"></div>
-                            <div class="absolute top-2.5 left-2.5">
-                                <span class="rounded-md border border-amber-500/30 bg-amber-950/85 px-2 py-0.5 text-[10px] font-semibold text-amber-300">
-                                    Second Grade {{ $heroUsed && $heroUsed->condition_grade ? (is_object($heroUsed->condition_grade) ? $heroUsed->condition_grade->value : $heroUsed->condition_grade) : 'A' }}
-                                </span>
-                            </div>
-                            <div class="absolute bottom-2.5 left-3 right-3">
-                                <p class="truncate text-xs font-semibold text-white">
-                                    {{ $heroUsed->model ?? 'iPhone 14 Pro' }}
-                                </p>
-                                <span class="text-[10px] text-emerald-300">
-                                    BH {{ $heroUsed->battery_health ?? 91 }}% • Terinspeksi
-                                </span>
-                            </div>
+        <div class="mx-auto max-w-7xl space-y-20 px-4 py-20 sm:px-6">
+            {{-- 3. ACTIVE CATEGORIES (Balanced 3x2 Editorial Retail Grid) --}}
+            @if ($categoryList->isNotEmpty())
+                @php
+                    $categoryMeta = [
+                        'iphone' => ['desc' => 'Seri Pro & reguler, baru dan second', 'icon' => 'smartphone'],
+                        'macbook' => ['desc' => 'MacBook Air & Pro Apple Silicon', 'icon' => 'cpu'],
+                        'ipad' => ['desc' => 'Tablet ringan untuk kerja & kreatif', 'icon' => 'grid'],
+                        'apple-watch' => ['desc' => 'Pelacak kesehatan & aktivitas harian', 'icon' => 'shield-check'],
+                        'airpods' => ['desc' => 'Audio nirkabel dengan ANC', 'icon' => 'sparkles'],
+                        'aksesori' => ['desc' => 'Charger, kabel & pelindung original', 'icon' => 'package'],
+                    ];
+                @endphp
+                <section class="space-y-6">
+                    <div class="flex flex-wrap items-end justify-between gap-2">
+                        <div>
+                            <h2 class="text-2xl font-medium tracking-tight text-white">Kategori Perangkat</h2>
+                            <p class="mt-1 text-sm text-white/55">Pilih kategori perangkat Apple yang sedang Anda cari</p>
+                        </div>
+                        <a href="{{ route('catalog.index') }}" class="inline-flex items-center gap-1.5 text-xs font-medium text-white/60 hover:text-white transition-colors">
+                            <span>Lihat semua katalog</span>
+                            <x-ui.icon name="arrow-right" class="h-3.5 w-3.5" />
                         </a>
                     </div>
+
+                    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                        @foreach ($categoryList as $category)
+                            @php
+                                $catThumb = $categoryThumbnails[$category->slug] ?? null;
+                                $meta = $categoryMeta[$category->slug] ?? ['desc' => 'Pilihan perangkat Apple original', 'icon' => 'package'];
+                            @endphp
+                            <a href="{{ route('catalog.index', ['category' => $category->slug]) }}"
+                               class="group glass-card flex items-center gap-4 rounded-xl p-4 sm:p-5">
+                                <div class="flex h-20 w-20 sm:h-24 sm:w-24 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-white/10 bg-black">
+                                    @if ($catThumb)
+                                        <img
+                                            src="{{ $catThumb }}"
+                                            alt="{{ $category->name }}"
+                                            loading="lazy"
+                                            class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                                        >
+                                    @else
+                                        <x-ui.icon :name="$meta['icon']" class="h-7 w-7 text-white/45 transition-colors group-hover:text-white/80" />
+                                    @endif
+                                </div>
+
+                                <div class="flex min-w-0 flex-1 flex-col justify-between self-stretch py-0.5">
+                                    <div class="space-y-1">
+                                        <h3 class="truncate text-base font-medium text-white">
+                                            {{ $category->name }}
+                                        </h3>
+                                        <p class="line-clamp-1 text-xs text-white/50">
+                                            {{ $meta['desc'] }}
+                                        </p>
+                                    </div>
+
+                                    <div class="mt-3 flex items-center justify-between text-xs">
+                                        <span class="{{ $category->products_count > 0 ? 'text-white/75 font-medium' : 'text-white/40' }}">
+                                            {{ $category->products_count > 0 ? $category->products_count . ' produk tersedia' : 'Segera hadir' }}
+                                        </span>
+                                        <x-ui.icon name="arrow-right" class="h-3.5 w-3.5 text-white/40 transition-all duration-200 group-hover:translate-x-1 group-hover:text-white" />
+                                    </div>
+                                </div>
+                            </a>
+                        @endforeach
+                    </div>
+                </section>
+            @endif
+
+            {{-- 4. FEATURED PRODUCTS WITH INTERACTIVE CONDITION FILTER --}}
+            <section class="space-y-6">
+                <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                    <div>
+                        <h2 class="text-2xl font-medium tracking-tight text-white">Produk Unggulan</h2>
+                        <p class="mt-1 text-sm text-white/55">Unit baru dan second yang tersedia hari ini</p>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="inline-flex rounded-md border border-white/10 bg-[#0a0a0a] p-1" role="tablist" aria-label="Filter kondisi produk">
+                            <button type="button" data-filter="all" class="product-filter-btn cursor-pointer rounded px-3 py-1.5 text-xs font-medium bg-white text-black transition-colors" aria-selected="true">
+                                Semua
+                            </button>
+                            <button type="button" data-filter="new" class="product-filter-btn cursor-pointer rounded px-3 py-1.5 text-xs font-medium text-white/60 hover:text-white transition-colors" aria-selected="false">
+                                Baru
+                            </button>
+                            <button type="button" data-filter="used" class="product-filter-btn cursor-pointer rounded px-3 py-1.5 text-xs font-medium text-white/60 hover:text-white transition-colors" aria-selected="false">
+                                Second
+                            </button>
+                        </div>
+
+                        <x-ui.button href="{{ route('catalog.index') }}" variant="secondary" class="h-9 px-3.5 text-xs">
+                            Katalog Lengkap
+                        </x-ui.button>
+                    </div>
+                </div>
+
+                <div id="featured-product-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
+                    @forelse ($productList as $product)
+                        @php $isUsed = $product->isUsed(); @endphp
+                        <article
+                            data-condition="{{ $isUsed ? 'used' : 'new' }}"
+                            class="product-card group glass-card flex flex-col justify-between overflow-hidden rounded-xl"
+                        >
+                            <a href="{{ route('products.show', $product->id) }}"
+                               class="relative block aspect-square overflow-hidden border-b border-white/10 bg-black">
+                                <x-product-image
+                                    :src="$product->imageUrl()"
+                                    :alt="$product->name"
+                                    class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                                />
+                                <div class="absolute left-3 top-3 flex flex-wrap gap-1.5">
+                                    @if ($isUsed)
+                                        <span class="rounded-full border border-white/20 bg-black/80 px-2.5 py-0.5 text-[10px] font-medium text-white backdrop-blur-sm">
+                                            Second
+                                        </span>
+                                        @if ($product->condition_grade)
+                                            <span class="rounded-full border border-white/15 bg-black/80 px-2.5 py-0.5 text-[10px] font-medium text-white/80 backdrop-blur-sm">
+                                                Grade {{ is_object($product->condition_grade) ? $product->condition_grade->value : $product->condition_grade }}
+                                            </span>
+                                        @endif
+                                    @else
+                                        <span class="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-medium text-black">
+                                            Baru
+                                        </span>
+                                    @endif
+                                </div>
+
+                                @if ($isUsed && $product->battery_health)
+                                    <div class="absolute bottom-2.5 right-2.5 rounded-full border border-emerald-500/30 bg-black/80 px-2.5 py-0.5 text-[10px] font-medium text-emerald-300 backdrop-blur-sm">
+                                        BH {{ $product->battery_health }}%
+                                    </div>
+                                @endif
+                            </a>
+
+                            <div class="flex flex-grow flex-col justify-between space-y-3 p-4">
+                                <div class="space-y-1">
+                                    <span class="block text-[10px] font-medium uppercase tracking-wider text-white/45">
+                                        {{ $product->category->name ?? 'Apple' }}
+                                    </span>
+                                    <a href="{{ route('products.show', $product->id) }}" class="block">
+                                        <h3 class="line-clamp-2 text-sm font-medium text-white transition-opacity group-hover:opacity-80">
+                                            {{ $product->name }}
+                                        </h3>
+                                    </a>
+                                    <p class="line-clamp-1 text-xs text-white/50">
+                                        {{ $product->model }}{{ $product->storage ? ' • ' . $product->storage : '' }}{{ $product->color ? ' • ' . $product->color : '' }}
+                                    </p>
+                                </div>
+
+                                <div class="flex items-end justify-between border-t border-white/10 pt-3">
+                                    <div>
+                                        <span class="block text-[10px] text-white/45">Harga</span>
+                                        <span class="text-sm font-semibold text-white">
+                                            Rp {{ number_format($product->price, 0, ',', '.') }}
+                                        </span>
+                                    </div>
+                                    <a href="{{ route('products.show', $product->id) }}" class="inline-flex h-8 items-center justify-center rounded-md border border-white/15 bg-white/[0.04] px-3 text-xs font-medium text-white transition-colors hover:bg-white hover:text-black">
+                                        Detail
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    @empty
+                        <div class="col-span-full rounded-xl border border-white/10 bg-[#0a0a0a] py-14 text-center text-sm text-white/50">
+                            Belum ada produk aktif yang tersedia saat ini.
+                        </div>
+                    @endforelse
                 </div>
             </section>
 
-            {{-- 2. ACTIVE PROMOTIONS --}}
+            {{-- 5. ACTIVE PROMOTIONS --}}
             @if ($promoList->isNotEmpty())
-                <section class="space-y-5">
+                <section class="space-y-6">
                     <div class="flex flex-wrap items-end justify-between gap-2">
                         <div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-emerald-400">Penawaran Aktif</span>
-                            <h2 class="mt-0.5 text-xl font-bold tracking-tight text-white sm:text-2xl">Promosi Spesial</h2>
+                            <h2 class="text-2xl font-medium tracking-tight text-white">Promosi Berlangsung</h2>
+                            <p class="mt-1 text-sm text-white/55">Penawaran resmi toko yang berlaku saat ini</p>
                         </div>
-                        <a href="{{ route('catalog.index') }}" class="text-xs font-medium text-blue-400 hover:text-blue-300 transition">
-                            Lihat Produk Promo
+                        <a href="{{ route('catalog.index') }}" class="text-xs font-medium text-white/60 hover:text-white transition-colors">
+                            Lihat produk promo &rarr;
                         </a>
                     </div>
 
-                    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
-                        @foreach ($promoList as $index => $promo)
-                            <div class="relative overflow-hidden rounded-2xl glass-card p-6 flex flex-col justify-between gap-4">
-                                <div class="pointer-events-none absolute -right-12 -top-12 h-36 w-36 rounded-full {{ $index % 2 === 0 ? 'bg-blue-500/15' : 'bg-emerald-500/15' }} blur-2xl"></div>
-
-                                <div class="relative space-y-2.5">
+                    <div class="grid grid-cols-1 gap-5 md:grid-cols-2">
+                        @foreach ($promoList as $promo)
+                            <div class="glass-card flex flex-col justify-between gap-4 rounded-xl p-6">
+                                <div class="space-y-2.5">
                                     <div class="flex flex-wrap items-center justify-between gap-2">
-                                        <span class="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-950/70 px-2.5 py-0.5 text-[11px] font-medium text-emerald-300">
+                                        <span class="inline-flex items-center rounded-full border border-white/15 bg-white/[0.05] px-2.5 py-0.5 text-[11px] font-medium text-white/80">
                                             Berlaku s.d. {{ $promo->end_date->format('d M Y') }}
                                         </span>
-                                        <span class="text-[11px] font-medium text-zinc-500">Promo Terverifikasi</span>
                                     </div>
-                                    <h3 class="text-lg font-bold tracking-tight text-white">{{ $promo->title }}</h3>
-                                    <p class="text-xs leading-relaxed text-zinc-400 sm:text-sm">{{ $promo->description }}</p>
+                                    <h3 class="text-lg font-medium tracking-tight text-white">{{ $promo->title }}</h3>
+                                    <p class="text-xs leading-relaxed text-white/60 sm:text-sm">{{ $promo->description }}</p>
                                 </div>
 
                                 @if ($promo->imageUrl())
-                                    <div class="h-40 overflow-hidden rounded-xl border border-white/10">
+                                    <div class="h-44 overflow-hidden rounded-lg border border-white/10">
                                         <img src="{{ $promo->imageUrl() }}" alt="{{ $promo->title }}" loading="lazy" class="h-full w-full object-cover">
                                     </div>
                                 @else
-                                    <div class="flex items-center justify-between border-t border-white/10 pt-3.5">
-                                        <span class="text-xs text-zinc-400">Tersedia di seluruh katalog aktif</span>
-                                        <x-ui.button href="{{ route('catalog.index') }}" variant="secondary" class="px-3.5 py-1.5 text-xs">
+                                    <div class="flex items-center justify-between border-t border-white/10 pt-4">
+                                        <span class="text-xs text-white/50">Berlaku pada katalog aktif</span>
+                                        <x-ui.button href="{{ route('catalog.index') }}" variant="secondary" class="h-8 px-3.5 text-xs">
                                             Cek Katalog
                                         </x-ui.button>
                                     </div>
@@ -198,176 +422,114 @@
                 </section>
             @endif
 
-            {{-- 3. ACTIVE CATEGORIES WITH PRODUCT PREVIEWS --}}
-            @if ($categoryList->isNotEmpty())
-                <section class="space-y-5">
-                    <div class="flex flex-wrap items-end justify-between gap-2">
-                        <div>
-                            <span class="text-xs font-semibold uppercase tracking-wider text-blue-400">Ekosistem Apple</span>
-                            <h2 class="mt-0.5 text-xl font-bold tracking-tight text-white sm:text-2xl">Kategori Pilihan</h2>
-                        </div>
-                        <a href="{{ route('catalog.index') }}" class="text-xs font-medium text-blue-400 hover:text-blue-300 transition">
-                            Semua Kategori
-                        </a>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-                        @foreach ($categoryList as $category)
-                            @php
-                                $catThumb = $categoryThumbnails[$category->slug] ?? null;
-                            @endphp
-                            <a href="{{ route('catalog.index', ['category' => $category->slug]) }}"
-                               class="group glass-card overflow-hidden rounded-2xl p-4 flex flex-col items-center text-center">
-                                <div class="mb-3 h-24 w-24 overflow-hidden rounded-2xl border border-white/10 bg-[#18181B] flex items-center justify-center">
-                                    @if ($catThumb)
-                                        <img src="{{ $catThumb }}" alt="{{ $category->name }}" loading="lazy" class="h-full w-full object-cover transition duration-300 group-hover:scale-110">
-                                    @else
-                                        <span class="text-3xl text-zinc-400 group-hover:text-blue-400 transition"></span>
-                                    @endif
-                                </div>
-                                <h3 class="text-sm font-semibold text-white group-hover:text-blue-400 transition">
-                                    {{ $category->name }}
-                                </h3>
-                                <span class="mt-0.5 text-[11px] text-zinc-500">
-                                    {{ $category->products_count }} Perangkat Aktif
-                                </span>
-                            </a>
-                        @endforeach
-                    </div>
-                </section>
-            @endif
-
-            {{-- 4. FEATURED PRODUCTS BENTO GRID --}}
-            <section class="space-y-5">
-                <div class="flex flex-wrap items-end justify-between gap-2">
-                    <div>
-                        <span class="text-xs font-semibold uppercase tracking-wider text-blue-400">Kurasi Terbaik</span>
-                        <h2 class="mt-0.5 text-xl font-bold tracking-tight text-white sm:text-2xl">Produk Unggulan</h2>
-                        <p class="mt-1 text-xs text-zinc-400">Pilihan unit Baru &amp; Second terinspeksi siap kirim hari ini</p>
-                    </div>
-                    <x-ui.button href="{{ route('catalog.index') }}" variant="secondary" class="px-4 py-2 text-xs">
-                        Lihat Semua Produk
-                    </x-ui.button>
-                </div>
-
-                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-                    @forelse ($productList as $product)
-                        <div class="group glass-card flex flex-col justify-between overflow-hidden rounded-2xl">
-                            <a href="{{ route('products.show', $product->id) }}"
-                               class="relative block aspect-square overflow-hidden border-b border-white/10 bg-[#18181B]">
-                                <x-product-image
-                                    :src="$product->imageUrl()"
-                                    :alt="$product->name"
-                                    class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
-                                />
-                                <div class="absolute left-3 top-3 flex flex-wrap gap-1.5">
-                                    @if ($product->isUsed())
-                                        <span class="rounded-md border border-amber-500/35 bg-amber-950/85 px-2 py-0.5 text-[10px] font-semibold text-amber-300 backdrop-blur">
-                                            Second
-                                        </span>
-                                        @if ($product->condition_grade)
-                                            <span class="rounded-md border border-white/15 bg-zinc-900/85 px-2 py-0.5 text-[10px] font-semibold text-zinc-200 backdrop-blur">
-                                                Grade {{ is_object($product->condition_grade) ? $product->condition_grade->value : $product->condition_grade }}
-                                            </span>
-                                        @endif
-                                    @else
-                                        <span class="rounded-md border border-blue-500/35 bg-blue-950/85 px-2 py-0.5 text-[10px] font-semibold text-blue-300 backdrop-blur">
-                                            Baru
-                                        </span>
-                                    @endif
-                                </div>
-
-                                @if ($product->isUsed() && $product->battery_health)
-                                    <div class="absolute bottom-2.5 right-2.5 rounded-md border border-emerald-500/30 bg-black/75 px-2 py-0.5 text-[10px] font-medium text-emerald-300 backdrop-blur">
-                                        BH {{ $product->battery_health }}%
-                                    </div>
-                                @endif
-                            </a>
-
-                            <div class="flex flex-grow flex-col justify-between space-y-3 p-4">
-                                <div class="space-y-1">
-                                    <span class="block text-[10px] font-semibold uppercase tracking-wider text-zinc-500">
-                                        {{ $product->category->name ?? 'Apple' }}
-                                    </span>
-                                    <a href="{{ route('products.show', $product->id) }}" class="block">
-                                        <h3 class="line-clamp-2 text-sm font-semibold text-white transition group-hover:text-blue-400">
-                                            {{ $product->name }}
-                                        </h3>
-                                    </a>
-                                    <p class="line-clamp-1 text-xs text-zinc-400">
-                                        {{ $product->model }}{{ $product->storage ? ' • ' . $product->storage : '' }}{{ $product->color ? ' • ' . $product->color : '' }}
-                                    </p>
-                                </div>
-
-                                <div class="flex items-end justify-between border-t border-white/10 pt-3">
-                                    <div>
-                                        <span class="block text-[10px] text-zinc-500">Harga</span>
-                                        <span class="text-sm font-bold text-white">
-                                            Rp {{ number_format($product->price, 0, ',', '.') }}
-                                        </span>
-                                    </div>
-                                    <x-ui.button href="{{ route('products.show', $product->id) }}" variant="secondary" class="px-3 py-1.5 text-xs">
-                                        Detail
-                                    </x-ui.button>
-                                </div>
-                            </div>
-                        </div>
-                    @empty
-                        <div class="col-span-full rounded-2xl glass-card py-14 text-center text-sm text-zinc-500">
-                            Belum ada produk aktif yang tersedia saat ini.
-                        </div>
-                    @endforelse
-                </div>
-            </section>
-
-            {{-- 5. KEUNGGULAN & STANDAR INSPEKSI ISTORE (BENTO) --}}
-            <section class="grid grid-cols-1 gap-4 md:grid-cols-3">
-                <div class="glass-surface rounded-2xl p-6 space-y-2.5">
-                    <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-500/10 text-sm font-bold text-blue-400">01</span>
-                    <h3 class="text-base font-semibold text-white">Transparansi Unit Second</h3>
-                    <p class="text-xs leading-relaxed text-zinc-400">
-                        Setiap perangkat bekas memiliki kode SKU unik dengan stok tunggal, laporan Grade A/B/C, kesehatan baterai asli, dan catatan fisik jujur.
-                    </p>
-                </div>
-
-                <div class="glass-surface rounded-2xl p-6 space-y-2.5">
-                    <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-emerald-500/30 bg-emerald-500/10 text-sm font-bold text-emerald-400">02</span>
-                    <h3 class="text-base font-semibold text-white">Checkout Atomik &amp; Aman</h3>
-                    <p class="text-xs leading-relaxed text-zinc-400">
-                        Stok dan harga divalidasi langsung di server saat checkout dengan perlindungan penguncian stok agar tidak terjadi pembelian ganda.
-                    </p>
-                </div>
-
-                <div class="glass-surface rounded-2xl p-6 space-y-2.5">
-                    <span class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-amber-500/30 bg-amber-500/10 text-sm font-bold text-amber-400">03</span>
-                    <h3 class="text-base font-semibold text-white">Verifikasi DOKU Real-Time</h3>
-                    <p class="text-xs leading-relaxed text-zinc-400">
-                        Status pembayaran diperbarui otomatis melalui verifikasi server DOKU Checkout Sandbox sehingga pesanan segera diproses tanpa konfirmasi manual.
-                    </p>
-                </div>
-            </section>
-
-            {{-- 6. BOTTOM CTA --}}
-            <section class="relative overflow-hidden rounded-3xl glass-surface border border-white/10 p-8 text-center sm:p-12">
-                <div class="pointer-events-none absolute inset-0 bg-gradient-to-r from-blue-600/10 via-transparent to-indigo-600/10"></div>
-                <div class="relative mx-auto max-w-xl space-y-4">
-                    <h2 class="text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                        Siap Memilih Perangkat Apple Berikutnya?
+            {{-- 6. MINIMALIST BOTTOM CTA --}}
+            <section class="rounded-xl border border-white/10 bg-[#0a0a0a] px-6 py-14 text-center sm:py-16">
+                <div class="mx-auto max-w-xl space-y-4">
+                    <h2 class="hero-headline text-2xl font-medium sm:text-4xl">
+                        Temukan perangkat Apple yang sesuai kebutuhan Anda
                     </h2>
-                    <p class="text-sm text-zinc-400">
-                        Bandingkan perangkat Baru dan unit Second terinspeksi secara transparan dalam satu katalog lengkap.
+                    <p class="text-sm text-white/60">
+                        Bandingkan spesifikasi, kondisi fisik, dan harga unit Baru maupun Second terinspeksi dalam satu tempat.
                     </p>
-                    <div class="flex flex-wrap justify-center gap-3 pt-2">
-                        <x-ui.button href="{{ route('catalog.index') }}" variant="primary" class="px-6 py-2.5 text-sm">
-                            Mulai Belanja
-                        </x-ui.button>
-                        <x-ui.button href="{{ route('catalog.index', ['condition' => 'used']) }}" variant="secondary" class="px-6 py-2.5 text-sm">
-                            Lihat Unit Second
-                        </x-ui.button>
+                    <div class="flex flex-wrap justify-center gap-3 pt-3">
+                        <a href="{{ route('catalog.index') }}" class="btn-primary-gradient inline-flex h-11 items-center justify-center rounded-lg px-7 text-sm font-medium text-black transition-all hover:scale-[1.02] active:scale-[0.98]">
+                            Buka Katalog
+                        </a>
+                        @guest
+                            <a href="{{ route('register') }}" class="inline-flex h-11 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] px-6 text-sm font-medium text-white transition-colors hover:bg-white/10">
+                                Buat Akun Pembeli
+                            </a>
+                        @endguest
                     </div>
                 </div>
             </section>
-
         </div>
     </div>
+
+    <script>
+        (function () {
+            // 1. Interactive Hero Device Switcher
+            const stageData = @json($showcaseItems);
+            const stageTabs = document.querySelectorAll('.stage-tab');
+            if (stageData.length > 0 && stageTabs.length > 0) {
+                const imgEl = document.getElementById('stage-image');
+                const catEl = document.getElementById('stage-category');
+                const stockEl = document.getElementById('stage-stock');
+                const nameEl = document.getElementById('stage-name');
+                const specsEl = document.getElementById('stage-specs');
+                const priceEl = document.getElementById('stage-price');
+                const linkEl = document.getElementById('stage-link');
+                const condEl = document.getElementById('stage-condition');
+                const bhEl = document.getElementById('stage-bh');
+
+                stageTabs.forEach(function (tab) {
+                    tab.addEventListener('click', function () {
+                        const idx = parseInt(tab.getAttribute('data-stage-index'), 10);
+                        const item = stageData[idx];
+                        if (!item) return;
+
+                        stageTabs.forEach(function (t) {
+                            const active = t === tab;
+                            t.setAttribute('aria-pressed', active ? 'true' : 'false');
+                            t.className = 'stage-tab cursor-pointer truncate rounded-md border px-3 py-2 text-left text-xs transition-all ' + (
+                                active
+                                    ? 'border-white bg-white text-black font-medium'
+                                    : 'border-white/10 bg-black text-white/60 hover:border-white/25 hover:text-white'
+                            );
+                        });
+
+                        if (imgEl) {
+                            imgEl.style.opacity = '0.35';
+                            setTimeout(function () {
+                                imgEl.src = item.image;
+                                imgEl.alt = item.name;
+                                imgEl.style.opacity = '1';
+                            }, 120);
+                        }
+                        if (catEl) catEl.textContent = item.category;
+                        if (stockEl) stockEl.textContent = 'Stok: ' + item.stock + ' unit';
+                        if (nameEl) nameEl.textContent = item.name;
+                        if (specsEl) specsEl.textContent = [item.model, item.storage, item.color].filter(Boolean).join(' • ');
+                        if (priceEl) priceEl.textContent = item.price_formatted;
+                        if (linkEl) linkEl.href = item.url;
+                        if (condEl) {
+                            condEl.textContent = item.is_used
+                                ? 'Second Terinspeksi' + (item.grade ? ' • Grade ' + item.grade : '')
+                                : 'Perangkat Baru';
+                        }
+                        if (bhEl) {
+                            if (item.is_used && item.battery_health) {
+                                bhEl.textContent = 'Battery Health ' + item.battery_health + '%';
+                                bhEl.classList.remove('hidden');
+                            } else {
+                                bhEl.classList.add('hidden');
+                            }
+                        }
+                    });
+                });
+            }
+
+            // 2. Interactive Featured Product Condition Filter
+            const filterBtns = document.querySelectorAll('.product-filter-btn');
+            const productCards = document.querySelectorAll('#featured-product-grid .product-card');
+            filterBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const selected = btn.getAttribute('data-filter');
+                    filterBtns.forEach(function (b) {
+                        const active = b === btn;
+                        b.setAttribute('aria-selected', active ? 'true' : 'false');
+                        b.className = 'product-filter-btn cursor-pointer rounded px-3 py-1.5 text-xs font-medium transition-colors ' + (
+                            active ? 'bg-white text-black' : 'text-white/60 hover:text-white'
+                        );
+                    });
+
+                    productCards.forEach(function (card) {
+                        const cond = card.getAttribute('data-condition');
+                        const show = selected === 'all' || cond === selected;
+                        card.classList.toggle('hidden', !show);
+                    });
+                });
+            });
+        })();
+    </script>
 </x-layouts.app>

@@ -27,7 +27,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 return route('seller.dashboard');
             }
 
-            return route('buyer.dashboard');
+            return route('home');
         });
     })
     ->withExceptions(function (Exceptions $exceptions) {

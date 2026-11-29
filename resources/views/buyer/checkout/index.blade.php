@@ -38,7 +38,7 @@
         <div class="lg:col-span-2 space-y-6">
             <div class="glass-surface rounded-2xl border border-white/10 p-6 sm:p-8">
                 <div class="flex items-center gap-3 border-b border-white/10 pb-4 mb-6">
-                    <span class="w-8 h-8 rounded-xl bg-blue-600/20 text-blue-400 flex items-center justify-center font-bold text-sm">
+                    <span class="w-8 h-8 rounded-xl bg-white/10 text-white border border-white/15 flex items-center justify-center font-bold text-sm">
                         1
                     </span>
                     <div>
@@ -63,7 +63,7 @@
                             name="recipient_name"
                             value="{{ old('recipient_name', $user->name) }}"
                             required
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-700/80 text-white text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-white text-sm focus:outline-none focus:border-white/50 focus:ring-1 focus:ring-white/25 transition"
                             placeholder="Nama penerima paket"
                         >
                         @error('recipient_name')
@@ -82,7 +82,7 @@
                             name="recipient_phone"
                             value="{{ old('recipient_phone', $user->phone) }}"
                             required
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-700/80 text-white text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-white text-sm focus:outline-none focus:border-white/50 focus:ring-1 focus:ring-white/25 transition"
                             placeholder="Contoh: 081234567890"
                         >
                         @error('recipient_phone')
@@ -100,7 +100,7 @@
                             name="shipping_address"
                             rows="3"
                             required
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-700/80 text-white text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-white text-sm focus:outline-none focus:border-white/50 focus:ring-1 focus:ring-white/25 transition"
                             placeholder="Tuliskan nama jalan, nomor bangunan, RT/RW, kelurahan, kecamatan, kota/kabupaten, dan kode pos"
                         >{{ old('shipping_address', $user->default_shipping_address ?? $user->address) }}</textarea>
                         @error('shipping_address')
@@ -118,15 +118,15 @@
                             id="notes"
                             name="notes"
                             value="{{ old('notes') }}"
-                            class="w-full px-3.5 py-2.5 rounded-xl bg-zinc-900/80 border border-zinc-700/80 text-white text-sm focus:outline-none focus:border-blue-500 focus:ring-1 focus:ring-blue-500 transition"
+                            class="w-full px-3.5 py-2.5 rounded-xl bg-black border border-white/15 text-white text-sm focus:outline-none focus:border-white/50 focus:ring-1 focus:ring-white/25 transition"
                             placeholder="Contoh: Titipkan di pos satpam jika tidak ada orang di rumah"
                         >
                     </div>
 
                     {{-- Info Gateway Sandbox --}}
                     <div class="pt-4 border-t border-white/10 flex items-center gap-3 text-xs text-zinc-400">
-                        <span class="text-blue-400 text-base">🔒</span>
-                        <span>Metode Pembayaran: <strong>DOKU Checkout Sandbox</strong> (Virtual Account, QRIS, Kartu Kredit Sandbox).</span>
+                        <svg class="h-4 w-4 shrink-0 text-white/70" fill="none" stroke="currentColor" stroke-width="1.75" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 1 0-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 0 0 2.25-2.25v-6.75a2.25 2.25 0 0 0-2.25-2.25H6.75a2.25 2.25 0 0 0-2.25 2.25v6.75a2.25 2.25 0 0 0 2.25 2.25Z"/></svg>
+                        <span>Metode Pembayaran: <strong>DOKU</strong> (Virtual Account, QRIS, Kartu Kredit).</span>
                     </div>
                 </form>
             </div>
@@ -186,7 +186,7 @@
                 <button
                     type="submit"
                     form="checkout-form"
-                    class="w-full py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-medium text-sm transition shadow-sm cursor-pointer"
+                    class="w-full py-3 px-4 rounded-xl bg-white hover:bg-neutral-200 text-black font-medium text-sm transition shadow-sm cursor-pointer"
                 >
                     Buat Pesanan &amp; Bayar
                 </button>

@@ -1,25 +1,42 @@
 <x-layouts.app title="Katalog Perangkat — iStore">
-    <div class="max-w-[1200px] mx-auto px-4 py-8">
-        <div class="mb-8 space-y-2">
-            <h1 class="text-2xl md:text-3xl font-extrabold tracking-tight text-white">Katalog Perangkat Apple</h1>
-            <p class="text-sm text-zinc-400">Pilihan lengkap perangkat baru dan unit second bersertifikat inspeksi.</p>
+    <div class="mx-auto max-w-7xl px-4 py-8 sm:px-6 sm:py-10" style="animation: fadeIn 0.45s ease-out;">
+        <div class="mb-8 flex flex-col gap-2 border-b border-white/10 pb-6 sm:flex-row sm:items-end sm:justify-between">
+            <div class="space-y-1">
+                <h1 class="text-2xl font-medium tracking-tight text-white sm:text-3xl">Katalog Perangkat Apple</h1>
+                <p class="text-sm text-white/55">Pilihan perangkat baru dan unit second terinspeksi dengan spesifikasi lengkap.</p>
+            </div>
+            <div class="text-xs text-white/50">
+                Menampilkan <span class="font-medium text-white">{{ $products->total() }}</span> perangkat
+            </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
-            <!-- Filter Sidebar -->
+        <div class="grid grid-cols-1 gap-8 lg:grid-cols-4">
+            {{-- Filter Sidebar --}}
             <aside class="lg:col-span-1">
-                <form action="{{ route('catalog.index') }}" method="GET" class="glass-surface rounded-2xl p-5 border border-zinc-800 space-y-6 sticky top-20">
-                    <!-- Search Input -->
-                    <div class="space-y-1.5">
-                        <label for="search" class="text-xs font-semibold text-zinc-300">Cari Nama / Model</label>
-                        <input type="text" id="search" name="search" value="{{ request('search') }}" placeholder="Contoh: iPhone 15, MacBook M3..."
-                            class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500">
+                <form id="catalog-filter-form" action="{{ route('catalog.index') }}" method="GET" class="sticky top-24 space-y-5 rounded-xl border border-white/10 bg-[#0a0a0a] p-5">
+                    <div class="flex items-center gap-2 border-b border-white/10 pb-3 text-xs font-medium uppercase tracking-wider text-white/75">
+                        <x-ui.icon name="sliders" class="h-3.5 w-3.5" />
+                        <span>Filter Katalog</span>
                     </div>
 
-                    <!-- Category Filter -->
                     <div class="space-y-1.5">
-                        <label for="category" class="text-xs font-semibold text-zinc-300">Kategori</label>
-                        <select id="category" name="category" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white focus:outline-none focus:border-blue-500">
+                        <label for="search" class="inline-flex items-center gap-1.5 text-xs font-medium text-white/80">
+                            <x-ui.icon name="search" class="h-3.5 w-3.5 text-white/50" />
+                            <span>Cari Nama / Model</span>
+                        </label>
+                        <input
+                            type="text"
+                            id="search"
+                            name="search"
+                            value="{{ request('search') }}"
+                            placeholder="iPhone 15, MacBook M3..."
+                            class="w-full rounded-md border border-white/15 bg-black px-3 py-2 text-xs text-white placeholder-white/35 outline-none transition-colors focus:border-white/50"
+                        >
+                    </div>
+
+                    <div class="space-y-1.5">
+                        <label for="category" class="text-xs font-medium text-white/80">Kategori</label>
+                        <select id="category" name="category" class="w-full rounded-md border border-white/15 bg-black px-3 py-2 text-xs text-white outline-none transition-colors focus:border-white/50">
                             <option value="">Semua Kategori</option>
                             @foreach($categories as $cat)
                                 <option value="{{ $cat->slug }}" {{ request('category') === $cat->slug ? 'selected' : '' }}>
@@ -29,20 +46,18 @@
                         </select>
                     </div>
 
-                    <!-- Condition Filter -->
                     <div class="space-y-1.5">
-                        <label for="condition" class="text-xs font-semibold text-zinc-300">Kondisi</label>
-                        <select id="condition" name="condition" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white focus:outline-none focus:border-blue-500">
+                        <label for="condition" class="text-xs font-medium text-white/80">Kondisi</label>
+                        <select id="condition" name="condition" class="w-full rounded-md border border-white/15 bg-black px-3 py-2 text-xs text-white outline-none transition-colors focus:border-white/50">
                             <option value="">Semua Kondisi</option>
                             <option value="new" {{ request('condition') === 'new' ? 'selected' : '' }}>Baru (New)</option>
                             <option value="used" {{ request('condition') === 'used' ? 'selected' : '' }}>Second Terinspeksi</option>
                         </select>
                     </div>
 
-                    <!-- Condition Grade Filter -->
                     <div class="space-y-1.5">
-                        <label for="grade" class="text-xs font-semibold text-zinc-300">Grade Fisik (Unit Second)</label>
-                        <select id="grade" name="grade" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white focus:outline-none focus:border-blue-500">
+                        <label for="grade" class="text-xs font-medium text-white/80">Grade Fisik (Unit Second)</label>
+                        <select id="grade" name="grade" class="w-full rounded-md border border-white/15 bg-black px-3 py-2 text-xs text-white outline-none transition-colors focus:border-white/50">
                             <option value="">Semua Grade</option>
                             <option value="A" {{ request('grade') === 'A' ? 'selected' : '' }}>Grade A (Mulus)</option>
                             <option value="B" {{ request('grade') === 'B' ? 'selected' : '' }}>Grade B (Lecet Halus)</option>
@@ -50,34 +65,41 @@
                         </select>
                     </div>
 
-                    <!-- Price Range -->
-                    <div class="space-y-2">
-                        <label class="text-xs font-semibold text-zinc-300">Rentang Harga (Rp)</label>
+                    <div class="space-y-1.5">
+                        <label class="text-xs font-medium text-white/80">Rentang Harga (Rp)</label>
                         <div class="grid grid-cols-2 gap-2">
-                            <input type="number" name="min_price" value="{{ request('min_price') }}" placeholder="Min"
-                                class="w-full px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500">
-                            <input type="number" name="max_price" value="{{ request('max_price') }}" placeholder="Maks"
-                                class="w-full px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-blue-500">
+                            <input
+                                type="number"
+                                name="min_price"
+                                value="{{ request('min_price') }}"
+                                placeholder="Min"
+                                class="w-full rounded-md border border-white/15 bg-black px-3 py-2 text-xs text-white placeholder-white/35 outline-none transition-colors focus:border-white/50"
+                            >
+                            <input
+                                type="number"
+                                name="max_price"
+                                value="{{ request('max_price') }}"
+                                placeholder="Maks"
+                                class="w-full rounded-md border border-white/15 bg-black px-3 py-2 text-xs text-white placeholder-white/35 outline-none transition-colors focus:border-white/50"
+                            >
                         </div>
                     </div>
 
-                    <!-- Sorting -->
                     <div class="space-y-1.5">
-                        <label for="sort" class="text-xs font-semibold text-zinc-300">Urutkan</label>
-                        <select id="sort" name="sort" class="w-full px-3 py-2 rounded-xl bg-zinc-900 border border-zinc-700 text-xs text-white focus:outline-none focus:border-blue-500">
+                        <label for="sort" class="text-xs font-medium text-white/80">Urutkan</label>
+                        <select id="sort" name="sort" class="w-full rounded-md border border-white/15 bg-black px-3 py-2 text-xs text-white outline-none transition-colors focus:border-white/50">
                             <option value="newest" {{ request('sort') === 'newest' ? 'selected' : '' }}>Terbaru</option>
                             <option value="price_asc" {{ request('sort') === 'price_asc' ? 'selected' : '' }}>Harga: Terendah ke Tertinggi</option>
                             <option value="price_desc" {{ request('sort') === 'price_desc' ? 'selected' : '' }}>Harga: Tertinggi ke Terendah</option>
                         </select>
                     </div>
 
-                    <!-- Actions -->
-                    <div class="pt-2 flex flex-col gap-2">
-                        <x-ui.button type="submit" variant="primary" class="w-full text-xs">
+                    <div class="flex flex-col gap-2 pt-2">
+                        <x-ui.button type="submit" variant="primary" class="h-9 w-full text-xs">
                             Terapkan Filter
                         </x-ui.button>
                         @if(request()->hasAny(['search', 'category', 'condition', 'grade', 'min_price', 'max_price', 'sort']))
-                            <a href="{{ route('catalog.index') }}" class="text-xs text-center text-zinc-400 hover:text-white transition py-1">
+                            <a href="{{ route('catalog.index') }}" class="py-1 text-center text-xs text-white/55 hover:text-white transition-colors">
                                 Reset Filter
                             </a>
                         @endif
@@ -85,71 +107,94 @@
                 </form>
             </aside>
 
-            <!-- Product Grid -->
+            {{-- Product Grid --}}
             <div class="lg:col-span-3 space-y-6">
-                <div class="flex items-center justify-between text-xs text-zinc-400">
-                    <span>Menampilkan <strong>{{ $products->total() }}</strong> perangkat</span>
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+                <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 md:grid-cols-3">
                     @forelse($products as $product)
-                        <div class="glass-card rounded-2xl overflow-hidden flex flex-col justify-between border border-zinc-800 group">
-                            <div class="aspect-square bg-zinc-900 border-b border-zinc-800 relative overflow-hidden">
-                                <x-product-image :src="$product->imageUrl()" :alt="$product->name" />
-                                <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                        <article class="group glass-card flex flex-col justify-between overflow-hidden rounded-xl">
+                            <a href="{{ route('products.show', $product->id) }}" class="relative block aspect-square overflow-hidden border-b border-white/10 bg-black">
+                                <x-product-image
+                                    :src="$product->imageUrl()"
+                                    :alt="$product->name"
+                                    class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                                />
+                                <div class="absolute left-3 top-3 flex flex-wrap gap-1.5">
                                     @if($product->isUsed())
-                                        <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-amber-950/80 text-amber-300 border border-amber-800">
+                                        <span class="rounded-full border border-white/20 bg-black/80 px-2.5 py-0.5 text-[10px] font-medium text-white backdrop-blur-sm">
                                             Second
                                         </span>
                                         @if($product->condition_grade)
-                                            <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-zinc-800 text-zinc-300 border border-zinc-700">
+                                            <span class="rounded-full border border-white/15 bg-black/80 px-2.5 py-0.5 text-[10px] font-medium text-white/80 backdrop-blur-sm">
                                                 Grade {{ is_object($product->condition_grade) ? $product->condition_grade->value : $product->condition_grade }}
                                             </span>
                                         @endif
                                     @else
-                                        <span class="px-2 py-0.5 rounded text-[10px] font-semibold bg-blue-950/80 text-blue-300 border border-blue-800">
+                                        <span class="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-medium text-black">
                                             Baru
                                         </span>
                                     @endif
                                 </div>
-                            </div>
 
-                            <div class="p-4 space-y-3 flex-grow flex flex-col justify-between">
-                                <div class="space-y-1">
-                                    <span class="text-[11px] text-zinc-500 uppercase tracking-wider block">{{ $product->category->name ?? 'Apple' }}</span>
-                                    <h3 class="font-semibold text-sm text-white group-hover:text-blue-400 transition line-clamp-1">
-                                        {{ $product->name }}
-                                    </h3>
-                                    <p class="text-xs text-zinc-400 line-clamp-1">{{ $product->model }} {{ $product->storage ? '• ' . $product->storage : '' }}</p>
-                                </div>
-
-                                <div class="pt-2 border-t border-zinc-800/80 flex items-center justify-between">
-                                    <div>
-                                        <span class="text-[10px] text-zinc-500 block">Harga</span>
-                                        <span class="text-sm font-bold text-white">Rp {{ number_format($product->price, 0, ',', '.') }}</span>
+                                @if($product->isUsed() && $product->battery_health)
+                                    <div class="absolute bottom-2.5 right-2.5 rounded-full border border-emerald-500/30 bg-black/80 px-2.5 py-0.5 text-[10px] font-medium text-emerald-300 backdrop-blur-sm">
+                                        BH {{ $product->battery_health }}%
                                     </div>
-                                    <x-ui.button href="{{ route('products.show', $product->id) }}" variant="secondary" class="text-xs py-1.5 px-3">
+                                @endif
+                            </a>
+
+                            <div class="flex flex-grow flex-col justify-between space-y-3 p-4">
+                                <div class="space-y-1">
+                                    <span class="block text-[10px] font-medium uppercase tracking-wider text-white/45">{{ $product->category->name ?? 'Apple' }}</span>
+                                    <a href="{{ route('products.show', $product->id) }}" class="block">
+                                        <h3 class="line-clamp-1 text-sm font-medium text-white transition-opacity group-hover:opacity-80">
+                                            {{ $product->name }}
+                                        </h3>
+                                    </a>
+                                    <p class="line-clamp-1 text-xs text-white/50">
+                                        {{ $product->model }}{{ $product->storage ? ' • ' . $product->storage : '' }}
+                                    </p>
+                                </div>
+
+                                <div class="flex items-end justify-between border-t border-white/10 pt-3">
+                                    <div>
+                                        <span class="block text-[10px] text-white/45">Harga</span>
+                                        <span class="text-sm font-semibold text-white">Rp {{ number_format($product->price, 0, ',', '.') }}</span>
+                                    </div>
+                                    <a href="{{ route('products.show', $product->id) }}" class="inline-flex h-8 items-center justify-center rounded-md border border-white/15 bg-white/[0.04] px-3 text-xs font-medium text-white transition-colors hover:bg-white hover:text-black">
                                         Detail
-                                    </x-ui.button>
+                                    </a>
                                 </div>
                             </div>
-                        </div>
+                        </article>
                     @empty
-                        <div class="col-span-full py-16 text-center text-zinc-500 text-sm glass-card rounded-2xl space-y-2">
-                            <span class="text-3xl text-zinc-600 block"></span>
+                        <div class="col-span-full space-y-3 rounded-xl border border-white/10 bg-[#0a0a0a] py-16 text-center text-sm text-white/55">
+                            <span class="block text-2xl text-white/40"></span>
                             <p>Tidak ada perangkat yang sesuai dengan kriteria filter.</p>
-                            <a href="{{ route('catalog.index') }}" class="text-xs text-blue-400 hover:underline">Lihat Semua Perangkat</a>
+                            <a href="{{ route('catalog.index') }}" class="inline-block text-xs font-medium text-white underline underline-offset-4 hover:opacity-80">
+                                Lihat Semua Perangkat
+                            </a>
                         </div>
                     @endforelse
                 </div>
 
-                <!-- Pagination -->
                 @if($products->hasPages())
-                    <div class="pt-6">
+                    <div class="pt-4">
                         {{ $products->links() }}
                     </div>
                 @endif
             </div>
         </div>
     </div>
+
+    <script>
+        (function () {
+            const form = document.getElementById('catalog-filter-form');
+            if (!form) return;
+            form.querySelectorAll('select').forEach(function (select) {
+                select.addEventListener('change', function () {
+                    form.submit();
+                });
+            });
+        })();
+    </script>
 </x-layouts.app>

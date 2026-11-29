@@ -24,7 +24,7 @@
             @if (Route::has('seller.reports.pdf'))
                 <a
                     href="{{ $pdfUrl }}"
-                    class="inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 transition"
+                    class="inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold text-black bg-white hover:bg-neutral-200 transition"
                 >
                     Unduh Laporan PDF
                 </a>
@@ -48,7 +48,7 @@
                     id="start_date"
                     name="start_date"
                     value="{{ $startDate }}"
-                    class="w-full rounded-xl bg-[#18181B] border border-white/15 px-3.5 py-2 text-sm text-zinc-100 focus:outline-none focus:border-zinc-400 transition"
+                    class="w-full rounded-xl bg-black border border-white/15 px-3.5 py-2 text-sm text-zinc-100 focus:outline-none focus:border-zinc-400 transition"
                 >
             </div>
 
@@ -61,7 +61,7 @@
                     id="end_date"
                     name="end_date"
                     value="{{ $endDate }}"
-                    class="w-full rounded-xl bg-[#18181B] border border-white/15 px-3.5 py-2 text-sm text-zinc-100 focus:outline-none focus:border-zinc-400 transition"
+                    class="w-full rounded-xl bg-black border border-white/15 px-3.5 py-2 text-sm text-zinc-100 focus:outline-none focus:border-zinc-400 transition"
                 >
             </div>
 
@@ -76,7 +76,7 @@
                 @if ($startDate !== '' || $endDate !== '')
                     <a
                         href="{{ Route::has('seller.reports.index') ? route('seller.reports.index') : url()->current() }}"
-                        class="inline-flex items-center justify-center rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium text-zinc-300 bg-[#18181B] hover:bg-zinc-800 border border-white/15 transition"
+                        class="inline-flex items-center justify-center rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium text-zinc-300 bg-black hover:bg-white/10 border border-white/15 transition"
                     >
                         Reset
                     </a>
@@ -86,9 +86,9 @@
     </div>
 
     {{-- Catatan Kebijakan Perhitungan Omzet --}}
-    <div class="mb-6 rounded-2xl glass-surface bg-[#18181B]/80 border border-white/15 px-4 py-3.5 text-xs sm:text-sm text-zinc-300">
+    <div class="mb-6 rounded-2xl glass-surface bg-[#0a0a0a] border border-white/15 px-4 py-3.5 text-xs sm:text-sm text-zinc-300">
         <strong class="font-medium text-zinc-100">Catatan Perhitungan Omzet:</strong>
-        Nilai omzet terverifikasi pada laporan ini hanya menghitung transaksi dengan status pembayaran <strong class="font-semibold text-emerald-300">Paid</strong>. Transaksi yang masih menunggu pembayaran, kedaluwarsa, atau dibatalkan tidak dimasukkan ke dalam total omzet.
+        Laporan ini hanya menghitung pesanan yang sudah lunas (<strong class="font-semibold text-emerald-300">Paid</strong>). Pesanan yang masih menunggu pembayaran, kedaluwarsa, atau dibatalkan tidak dimasukkan ke dalam total omzet.
     </div>
 
     {{-- Ringkasan Omzet Terverifikasi --}}
@@ -112,7 +112,7 @@
                 {{ number_format((int) $paidOrdersCount, 0, ',', '.') }}
             </div>
             <p class="mt-1 text-xs text-zinc-400">
-                Total pesanan dengan pembayaran berstatus Paid
+                Total pesanan yang sudah lunas
             </p>
         </div>
     </div>
@@ -127,7 +127,7 @@
             <div class="w-full overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="border-b border-white/10 bg-[#18181B]/70 text-xs font-medium text-zinc-400">
+                        <tr class="border-b border-white/10 bg-white/[0.03] text-xs font-medium text-zinc-400">
                             <th class="py-3.5 px-4 sm:px-6">Nomor Pesanan</th>
                             <th class="py-3.5 px-4">Tanggal</th>
                             <th class="py-3.5 px-4">Pembeli</th>
@@ -145,7 +145,7 @@
                                 $rawStatus = $row->payment_status ?? ($row->payment?->status ?? ($row->status ?? 'Paid'));
                                 $statusLabel = $rawStatus instanceof \BackedEnum ? $rawStatus->value : (string) $rawStatus;
                             @endphp
-                            <tr class="hover:bg-zinc-900/60 transition">
+                            <tr class="hover:bg-black/60 transition">
                                 <td class="py-3.5 px-4 sm:px-6 whitespace-nowrap font-mono text-xs text-zinc-100">
                                     {{ $orderCode }}
                                 </td>

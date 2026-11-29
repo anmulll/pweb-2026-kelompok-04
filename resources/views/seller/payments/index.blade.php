@@ -16,7 +16,7 @@
             <div class="w-full overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="border-b border-white/10 bg-[#18181B]/70 text-xs font-medium text-zinc-400">
+                        <tr class="border-b border-white/10 bg-white/[0.03] text-xs font-medium text-zinc-400">
                             <th class="py-3.5 px-4 sm:px-6">Referensi &amp; Pesanan</th>
                             <th class="py-3.5 px-4">Metode</th>
                             <th class="py-3.5 px-4">Nominal</th>
@@ -37,7 +37,7 @@
                                 $referenceCode = $payment->gateway_order_id ?? ($payment->reference ?? ($payment->transaction_id ?? ($payment->code ?? ('PAY-' . $payment->id))));
                                 $amount = $payment->amount ?? ($payment->total ?? 0);
                             @endphp
-                            <tr class="hover:bg-zinc-900/60 transition">
+                            <tr class="hover:bg-black/60 transition">
                                 <td class="py-3.5 px-4 sm:px-6 whitespace-nowrap">
                                     <div class="font-mono text-xs font-medium text-zinc-100">{{ $referenceCode }}</div>
                                     <div class="text-xs text-zinc-400 mt-0.5">Pesanan: {{ $orderRef }}</div>
@@ -74,9 +74,9 @@
                                                 @method('PATCH')
                                                 <button
                                                     type="submit"
-                                                    class="inline-flex items-center justify-center rounded-lg px-3 py-1.5 text-xs font-medium text-zinc-200 bg-[#18181B] hover:bg-zinc-800 border border-white/15 transition cursor-pointer"
+                                                    class="inline-flex items-center justify-center rounded-lg px-3 py-1.5 text-xs font-medium text-zinc-200 bg-black hover:bg-white/10 border border-white/15 transition cursor-pointer"
                                                 >
-                                                    Sync / Inquiry Status
+                                                    Cek Status Pembayaran
                                                 </button>
                                             </form>
                                         @endif
@@ -84,7 +84,7 @@
                                         @if (Route::has('seller.orders.show') && !empty($payment->order))
                                             <a
                                                 href="{{ route('seller.orders.show', $payment->order->id ?? ($payment->order_id ?? $payment->order)) }}"
-                                                class="inline-flex items-center justify-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-300 bg-[#18181B] hover:bg-zinc-800 border border-white/15 transition"
+                                                class="inline-flex items-center justify-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-300 bg-black hover:bg-white/10 border border-white/15 transition"
                                             >
                                                 Pesanan
                                             </a>

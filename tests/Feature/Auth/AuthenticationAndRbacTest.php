@@ -30,7 +30,7 @@ class AuthenticationAndRbacTest extends TestCase
             'role' => 'seller', // Attempted privilege escalation must be ignored
         ]);
 
-        $response->assertRedirect(route('buyer.dashboard'));
+        $response->assertRedirect(route('home'));
         $this->assertAuthenticated();
 
         $user = User::where('email', 'budi@example.com')->firstOrFail();
@@ -52,7 +52,7 @@ class AuthenticationAndRbacTest extends TestCase
             'password' => 'secret123',
         ]);
 
-        $response->assertRedirect(route('buyer.dashboard'));
+        $response->assertRedirect(route('home'));
         $this->assertAuthenticatedAs($buyer);
     }
 
@@ -133,7 +133,7 @@ class AuthenticationAndRbacTest extends TestCase
         $buyer = User::factory()->buyer()->create();
         $seller = User::factory()->seller()->create();
 
-        $this->actingAs($buyer)->get(route('login'))->assertRedirect(route('buyer.dashboard'));
+        $this->actingAs($buyer)->get(route('login'))->assertRedirect(route('home'));
         $this->actingAs($seller)->get(route('login'))->assertRedirect(route('seller.dashboard'));
     }
 

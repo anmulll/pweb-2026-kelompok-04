@@ -25,7 +25,7 @@
     $orderBadgeClass = match ($orderStatus) {
         'paid' => 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
         'processing' => 'bg-sky-500/15 text-sky-300 border-sky-500/30',
-        'shipped' => 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+        'shipped' => 'bg-white/10 text-white border-white/25',
         'completed' => 'bg-emerald-500/20 text-emerald-200 border-emerald-500/40',
         'cancelled' => 'bg-rose-500/15 text-rose-300 border-rose-500/30',
         default => 'bg-amber-500/15 text-amber-300 border-amber-500/30',
@@ -70,7 +70,7 @@
             @if (Route::has('seller.orders.index'))
                 <a
                     href="{{ route('seller.orders.index') }}"
-                    class="inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-zinc-200 bg-[#18181B] hover:bg-zinc-800 border border-white/15 transition"
+                    class="inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-zinc-200 bg-black hover:bg-white/10 border border-white/15 transition"
                 >
                     Kembali ke Daftar
                 </a>
@@ -109,7 +109,7 @@
                 <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium border {{ $paymentBadgeClass }}">
                     {{ strtoupper($paymentStatus) }}
                 </span>
-                <span class="text-xs text-zinc-400">Sandbox Terverifikasi</span>
+                <span class="text-xs text-zinc-400">Terkonfirmasi</span>
             </div>
         </div>
     </div>
@@ -127,7 +127,7 @@
                     <div class="w-full overflow-x-auto">
                         <table class="w-full text-left border-collapse">
                             <thead>
-                                <tr class="border-b border-white/10 bg-[#18181B]/70 text-xs font-medium text-zinc-400">
+                                <tr class="border-b border-white/10 bg-white/[0.03] text-xs font-medium text-zinc-400">
                                     <th class="py-3 px-5">Produk &amp; Kondisi</th>
                                     <th class="py-3 px-4">Harga Satuan</th>
                                     <th class="py-3 px-4 text-center">Qty</th>
@@ -192,7 +192,7 @@
                     </div>
                 @endif
 
-                <div class="px-5 py-4 border-t border-white/10 bg-[#18181B]/50 flex items-center justify-between">
+                <div class="px-5 py-4 border-t border-white/10 bg-white/[0.03] flex items-center justify-between">
                     <span class="text-sm font-medium text-zinc-300">Total Pembayaran</span>
                     <span class="text-base font-semibold text-zinc-100">
                         Rp {{ number_format((float) $totalAmount, 0, ',', '.') }}
@@ -245,7 +245,7 @@
                                         value="{{ $courierName }}"
                                         required
                                         placeholder="Contoh: JNE YES, SiCepat BEST, Paxel"
-                                        class="w-full rounded-xl bg-[#18181B] border @error('courier_name') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400 transition"
+                                        class="w-full rounded-xl bg-black border @error('courier_name') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400 transition"
                                     >
                                     @error('courier_name')
                                         <p class="mt-1 text-xs text-rose-400">{{ $message }}</p>
@@ -263,7 +263,7 @@
                                         value="{{ $trackingNumber }}"
                                         required
                                         placeholder="Contoh: JNE1234567890"
-                                        class="w-full rounded-xl bg-[#18181B] border @error('tracking_number') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2 text-sm font-mono text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400 transition"
+                                        class="w-full rounded-xl bg-black border @error('tracking_number') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2 text-sm font-mono text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400 transition"
                                     >
                                     @error('tracking_number')
                                         <p class="mt-1 text-xs text-rose-400">{{ $message }}</p>

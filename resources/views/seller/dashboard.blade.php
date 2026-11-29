@@ -1,24 +1,26 @@
 <x-seller-layout title="Ringkasan">
     <x-seller.page-header
         title="Ringkasan Penjual"
-        subtitle="Pantau kinerja penjualan terverifikasi, pesanan, dan ketersediaan stok katalog."
+        subtitle="Pantau omzet penjualan, pesanan masuk, dan ketersediaan stok toko Anda."
     >
         <x-slot:actions>
             @if (Route::has('seller.products.create'))
                 <a
                     href="{{ route('seller.products.create') }}"
-                    class="inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 transition"
+                    class="inline-flex items-center justify-center gap-1.5 rounded-md px-4 py-2 text-xs sm:text-sm font-medium text-black bg-white hover:bg-neutral-200 transition"
                 >
-                    Tambah Produk
+                    <x-ui.icon name="plus" class="h-4 w-4" />
+                    <span>Tambah Produk</span>
                 </a>
             @endif
 
             @if (Route::has('seller.reports.index'))
                 <a
                     href="{{ route('seller.reports.index') }}"
-                    class="inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-zinc-200 bg-[#18181B] hover:bg-zinc-800 border border-white/10 transition"
+                    class="inline-flex items-center justify-center gap-1.5 rounded-md px-4 py-2 text-xs sm:text-sm font-medium text-zinc-200 bg-black hover:bg-white/10 border border-white/15 transition"
                 >
-                    Lihat Laporan
+                    <x-ui.icon name="bar-chart-3" class="h-4 w-4" />
+                    <span>Lihat Laporan</span>
                 </a>
             @endif
         </x-slot:actions>
@@ -42,31 +44,43 @@
     {{-- 4 KPI Utama (Bento Grid Matching Buyer Dashboard) --}}
     <section aria-label="Ringkasan indikator utama" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
         <a href="{{ route('seller.reports.index') }}" class="glass-card rounded-2xl p-5 block space-y-2">
-            <span class="text-xs font-medium text-zinc-400">Omzet Terverifikasi (Paid)</span>
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-zinc-400">Omzet Terverifikasi (Paid)</span>
+                <x-ui.icon name="trending-up" class="h-4 w-4 text-white/45" />
+            </div>
             <div class="text-2xl font-bold tracking-tight text-white">
                 Rp {{ number_format((float) $verifiedRevenue, 0, ',', '.') }}
             </div>
-            <p class="text-xs text-emerald-400">Hanya menghitung transaksi Paid</p>
+            <p class="text-xs text-emerald-400">Total dari pesanan yang sudah lunas</p>
         </a>
 
         <a href="{{ route('seller.orders.index') }}" class="glass-card rounded-2xl p-5 block space-y-2">
-            <span class="text-xs font-medium text-zinc-400">Jumlah Pesanan</span>
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-zinc-400">Jumlah Pesanan</span>
+                <x-ui.icon name="clipboard-list" class="h-4 w-4 text-white/45" />
+            </div>
             <div class="text-2xl font-bold tracking-tight text-white">
                 {{ number_format((int) $totalOrders, 0, ',', '.') }}
             </div>
-            <p class="text-xs text-blue-400">Lihat seluruh pesanan masuk</p>
+            <p class="text-xs text-white/75">Lihat seluruh pesanan masuk</p>
         </a>
 
         <a href="{{ route('seller.products.index') }}" class="glass-card rounded-2xl p-5 block space-y-2">
-            <span class="text-xs font-medium text-zinc-400">Jumlah Produk Aktif</span>
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-zinc-400">Jumlah Produk Aktif</span>
+                <x-ui.icon name="smartphone" class="h-4 w-4 text-white/45" />
+            </div>
             <div class="text-2xl font-bold tracking-tight text-white">
                 {{ number_format((int) $activeProducts, 0, ',', '.') }}
             </div>
-            <p class="text-xs text-blue-400">Produk tayang di katalog pembeli</p>
+            <p class="text-xs text-white/75">Produk tayang di katalog pembeli</p>
         </a>
 
         <a href="{{ route('seller.products.index') }}" class="glass-card rounded-2xl p-5 block space-y-2">
-            <span class="text-xs font-medium text-zinc-400">Stok Rendah</span>
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-medium text-zinc-400">Stok Rendah</span>
+                <x-ui.icon name="alert-triangle" class="h-4 w-4 {{ $lowStockCount > 0 ? 'text-amber-400' : 'text-white/45' }}" />
+            </div>
             <div class="text-2xl font-bold tracking-tight {{ $lowStockCount > 0 ? 'text-amber-300' : 'text-white' }}">
                 {{ number_format($lowStockCount, 0, ',', '.') }}
             </div>
@@ -80,10 +94,10 @@
             <div>
                 <h2 class="text-base font-semibold text-white">Tren Omzet Terverifikasi (7 Hari Terakhir)</h2>
                 <p class="text-xs text-zinc-400 mt-0.5">
-                    Visualisasi transaksi berstatus Paid dari layanan laporan backend.
+                    Ringkasan penjualan lunas selama 7 hari terakhir.
                 </p>
             </div>
-            <a href="{{ route('seller.reports.index') }}" class="text-xs font-medium text-blue-400 hover:text-blue-300 transition">
+            <a href="{{ route('seller.reports.index') }}" class="text-xs font-medium text-white/70 hover:text-white transition">
                 Buka Laporan Lengkap
             </a>
         </div>
@@ -99,7 +113,7 @@
                 ></canvas>
             </div>
         @else
-            <div class="w-full rounded-xl bg-[#18181B]/70 border border-white/10 px-4 py-12 text-center">
+            <div class="w-full rounded-xl bg-white/[0.03] border border-white/10 px-4 py-12 text-center">
                 <p class="text-sm font-medium text-zinc-200">Belum ada data grafik penjualan</p>
                 <p class="mt-1 text-xs text-zinc-400">
                     Grafik akan tampil otomatis setelah tersedia transaksi berstatus Paid dari layanan laporan.
@@ -114,7 +128,7 @@
         <section class="lg:col-span-2 glass-surface rounded-2xl overflow-hidden">
             <div class="flex items-center justify-between border-b border-white/10 px-5 py-4">
                 <h2 class="text-sm font-semibold text-white">Pesanan Terbaru</h2>
-                <a href="{{ route('seller.orders.index') }}" class="text-xs font-medium text-blue-400 hover:text-blue-300 transition">
+                <a href="{{ route('seller.orders.index') }}" class="text-xs font-medium text-white/70 hover:text-white transition">
                     Lihat Semua
                 </a>
             </div>
@@ -130,7 +144,7 @@
                             $rawStatus = $order->status ?? 'pending_payment';
                             $statusVal = strtolower($rawStatus instanceof \BackedEnum ? $rawStatus->value : (string) $rawStatus);
                         @endphp
-                        <div class="flex flex-wrap items-center justify-between gap-4 px-5 py-3.5 hover:bg-zinc-900/50 transition">
+                        <div class="flex flex-wrap items-center justify-between gap-4 px-5 py-3.5 hover:bg-black/50 transition">
                             <div class="space-y-0.5 min-w-0">
                                 <div class="font-mono text-xs font-semibold text-white">{{ $order->order_code ?? ('#' . $order->id) }}</div>
                                 <div class="text-xs text-zinc-400 truncate">
@@ -142,7 +156,7 @@
                                     <div class="text-xs font-bold text-white">Rp {{ number_format((float) $order->total_amount, 0, ',', '.') }}</div>
                                     <div class="text-[10px] uppercase tracking-wide text-zinc-400">{{ str_replace('_', ' ', $statusVal) }}</div>
                                 </div>
-                                <a href="{{ route('seller.orders.show', $order) }}" class="rounded-xl border border-white/10 bg-[#18181B] px-3 py-1.5 text-xs font-medium text-zinc-200 hover:bg-zinc-800 hover:text-white transition">
+                                <a href="{{ route('seller.orders.show', $order) }}" class="rounded-xl border border-white/10 bg-black px-3 py-1.5 text-xs font-medium text-zinc-200 hover:bg-white/10 hover:text-white transition">
                                     Detail
                                 </a>
                             </div>
@@ -168,12 +182,12 @@
             @else
                 <div class="divide-y divide-white/10">
                     @foreach ($lowStockItems->take(6) as $prod)
-                        <div class="flex items-center justify-between gap-3 px-5 py-3.5 hover:bg-zinc-900/50 transition">
+                        <div class="flex items-center justify-between gap-3 px-5 py-3.5 hover:bg-black/50 transition">
                             <div class="min-w-0">
                                 <div class="text-xs font-medium text-white truncate">{{ $prod->name }}</div>
                                 <div class="text-[11px] font-mono text-zinc-400">{{ $prod->sku }} • Stok: <span class="text-amber-300 font-semibold">{{ $prod->stock }}</span></div>
                             </div>
-                            <a href="{{ route('seller.products.edit', $prod) }}" class="shrink-0 rounded-xl border border-white/10 bg-[#18181B] px-2.5 py-1.5 text-[11px] font-medium text-zinc-200 hover:bg-zinc-800 hover:text-white transition">
+                            <a href="{{ route('seller.products.edit', $prod) }}" class="shrink-0 rounded-xl border border-white/10 bg-black px-2.5 py-1.5 text-[11px] font-medium text-zinc-200 hover:bg-white/10 hover:text-white transition">
                                 Ubah
                             </a>
                         </div>

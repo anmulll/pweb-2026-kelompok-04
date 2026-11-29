@@ -7,7 +7,7 @@
             @if (Route::has('seller.promotions.create'))
                 <a
                     href="{{ route('seller.promotions.create') }}"
-                    class="inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 transition"
+                    class="inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold text-black bg-white hover:bg-neutral-200 transition"
                 >
                     Tambah Promosi
                 </a>
@@ -24,7 +24,7 @@
             <div class="w-full overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="border-b border-white/10 bg-[#18181B]/70 text-xs font-medium text-zinc-400">
+                        <tr class="border-b border-white/10 bg-white/[0.03] text-xs font-medium text-zinc-400">
                             <th class="py-3.5 px-4 sm:px-6">Banner &amp; Program</th>
                             <th class="py-3.5 px-4">Periode Berlaku</th>
                             <th class="py-3.5 px-4">Dibuat Oleh</th>
@@ -49,10 +49,10 @@
                                     ? \Illuminate\Support\Carbon::parse($promotion->end_date)
                                     : (!empty($promotion->ends_at) ? \Illuminate\Support\Carbon::parse($promotion->ends_at) : null);
                             @endphp
-                            <tr class="hover:bg-zinc-900/60 transition">
+                            <tr class="hover:bg-black/60 transition">
                                 <td class="py-3.5 px-4 sm:px-6">
                                     <div class="flex items-center gap-3 min-w-[200px]">
-                                        <div class="h-10 w-16 shrink-0 rounded-lg bg-[#18181B] border border-white/10 overflow-hidden flex items-center justify-center">
+                                        <div class="h-10 w-16 shrink-0 rounded-lg bg-black border border-white/10 overflow-hidden flex items-center justify-center">
                                             @if ($imagePath)
                                                 <img
                                                     src="{{ $imagePath }}"
@@ -109,7 +109,7 @@
                                                 @csrf
                                                 <button
                                                     type="submit"
-                                                    class="inline-flex items-center justify-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-200 bg-[#18181B] hover:bg-zinc-800 border border-white/15 transition cursor-pointer"
+                                                    class="inline-flex items-center justify-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-200 bg-black hover:bg-white/10 border border-white/15 transition cursor-pointer"
                                                 >
                                                     {{ $isActive ? 'Nonaktifkan' : 'Aktifkan' }}
                                                 </button>
@@ -119,7 +119,7 @@
                                         @if (Route::has('seller.promotions.edit'))
                                             <a
                                                 href="{{ route('seller.promotions.edit', $promotion->id ?? $promotion) }}"
-                                                class="inline-flex items-center justify-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-200 bg-[#18181B] hover:bg-zinc-800 border border-white/15 transition"
+                                                class="inline-flex items-center justify-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-200 bg-black hover:bg-white/10 border border-white/15 transition"
                                             >
                                                 Ubah
                                             </a>

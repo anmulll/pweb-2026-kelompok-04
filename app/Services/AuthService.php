@@ -63,6 +63,6 @@ class AuthService
 
     public function dashboardRouteFor(User $user): string
     {
-        return $user->isSeller() ? 'seller.dashboard' : 'buyer.dashboard';
+        return $user->isSeller() ? 'seller.dashboard' : 'home';
     }
 }

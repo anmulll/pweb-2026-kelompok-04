@@ -8,7 +8,7 @@
         <nav class="flex items-center gap-2 text-xs text-zinc-400 mb-2">
             <a href="{{ route('home') }}" class="hover:text-white transition">Beranda</a>
             <span>/</span>
-            <a href="{{ route('buyer.dashboard') }}" class="hover:text-white transition">Dashboard</a>
+            <a href="{{ route('buyer.profile') }}" class="hover:text-white transition">Profil</a>
             <span>/</span>
             <span class="text-zinc-200">Pesanan Saya</span>
         </nav>
@@ -45,7 +45,7 @@
         @foreach($tabs as $key => $label)
             <a
                 href="{{ $key === 'all' ? route('buyer.orders.index') : route('buyer.orders.index', ['status' => $key]) }}"
-                class="px-3.5 py-1.5 rounded-xl border whitespace-nowrap transition {{ $currentFilter === $key ? 'bg-blue-600 border-blue-500 text-white font-medium shadow-sm' : 'bg-[#18181B] border-white/10 text-zinc-400 hover:text-white hover:border-white/20' }}"
+                class="px-3.5 py-1.5 rounded-xl border whitespace-nowrap transition {{ $currentFilter === $key ? 'bg-white border-white text-black font-medium shadow-sm' : 'bg-black border-white/10 text-zinc-400 hover:text-white hover:border-white/20' }}"
             >
                 {{ $label }}
             </a>
@@ -56,7 +56,7 @@
     @if($orders->isEmpty())
         <div class="glass-surface rounded-2xl border border-white/10 p-12 text-center space-y-4">
             <div class="w-16 h-16 mx-auto rounded-2xl bg-zinc-800/60 flex items-center justify-center text-3xl">
-                📦
+                <svg class="h-7 w-7 text-white/50" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m21 7.5-9-5.25L3 7.5m18 0-9 5.25m9-5.25v9l-9 5.25M3 7.5l9 5.25M3 7.5v9l9 5.25m0-9v9"/></svg>
             </div>
             <div>
                 <h2 class="text-base font-semibold text-white">Belum Ada Pesanan</h2>
@@ -84,7 +84,7 @@
                     $orderBadgeClass = match ($orderStatusValue) {
                         'paid' => 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
                         'processing' => 'bg-sky-500/15 text-sky-300 border-sky-500/30',
-                        'shipped' => 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+                        'shipped' => 'bg-white/10 text-white border-white/25',
                         'completed' => 'bg-emerald-500/20 text-emerald-200 border-emerald-500/40',
                         'cancelled' => 'bg-rose-500/15 text-rose-300 border-rose-500/30',
                         default => 'bg-amber-500/15 text-amber-300 border-amber-500/30',
@@ -119,7 +119,7 @@
 
                 <div class="glass-surface rounded-2xl border border-white/10 overflow-hidden hover:border-white/20 transition">
                     {{-- Order Header --}}
-                    <div class="p-4 sm:p-5 border-b border-white/10 bg-zinc-900/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                    <div class="p-4 sm:p-5 border-b border-white/10 bg-black/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
                         <div class="flex items-center gap-3 flex-wrap">
                             <span class="font-mono text-sm font-semibold text-white">
                                 {{ $order->order_code }}
@@ -149,8 +149,16 @@
                             @endphp
                             <div class="flex items-center justify-between gap-4 text-xs sm:text-sm">
                                 <div class="flex items-center gap-3 min-w-0">
-                                    <div class="w-10 h-10 rounded-lg bg-zinc-800/80 border border-white/10 shrink-0 flex items-center justify-center text-sm text-zinc-500">
-                                        
+                                    <div class="w-12 h-12 rounded-lg bg-black border border-white/10 shrink-0 overflow-hidden flex items-center justify-center">
+                                        @if ($item->product?->imageUrl())
+                                            <x-product-image
+                                                :src="$item->product->imageUrl()"
+                                                :alt="$item->product_name_snapshot ?? ($item->product?->name ?? 'Produk')"
+                                                class="h-full w-full object-cover"
+                                            />
+                                        @else
+                                            <span class="text-sm text-white/40"></span>
+                                        @endif
                                     </div>
                                     <div class="min-w-0">
                                         <div class="font-medium text-white truncate">
@@ -189,7 +197,7 @@
                             </x-ui.button>
 
                             @if($canPay)
-                                <form action="{{ route('buyer.orders.payment.pay', $order) }}" method="POST" class="inline">
+                                <form action="{{ route('buyer.orders.payment.pay', $order) }}" method="POST" target="_blank" rel="noopener" class="inline">
                                     @csrf
                                     <x-ui.button type="submit" variant="primary">
                                         Bayar Sekarang
@@ -218,4 +226,55 @@
     @endif
 
 </div>
+
+@php
+    $pendingStatusEndpoints = $orders->getCollection()
+        ->filter(function ($o) {
+            $os = $o->status instanceof \BackedEnum ? $o->status->value : (string) $o->status;
+            $ps = $o->payment?->status instanceof \BackedEnum ? $o->payment->status->value : (string) ($o->payment?->status ?? 'pending');
+            return $os === 'pending_payment' && $ps === 'pending' && ($o->payment?->provider !== 'midtrans_sandbox');
+        })
+        ->map(fn ($o) => route('buyer.orders.payment.status', $o))
+        ->values();
+@endphp
+
+@if ($pendingStatusEndpoints->isNotEmpty())
+    <script>
+        (function () {
+            const endpoints = @json($pendingStatusEndpoints);
+            let checking = false;
+
+            async function pollPendingOrders() {
+                if (checking || document.hidden) return;
+                checking = true;
+                try {
+                    for (const url of endpoints) {
+                        const res = await fetch(url, {
+                            headers: {
+                                'Accept': 'application/json',
+                                'X-Requested-With': 'XMLHttpRequest',
+                            },
+                        });
+                        if (!res.ok) continue;
+                        const data = await res.json();
+                        if (data.order_status !== 'pending_payment' || data.payment_status !== 'pending') {
+                            window.location.reload();
+                            return;
+                        }
+                    }
+                } catch (e) {
+                    // ignore transient network errors
+                } finally {
+                    checking = false;
+                }
+            }
+
+            setInterval(pollPendingOrders, 5000);
+            window.addEventListener('focus', pollPendingOrders);
+            document.addEventListener('visibilitychange', function () {
+                if (!document.hidden) pollPendingOrders();
+            });
+        })();
+    </script>
+@endif
 @endsection

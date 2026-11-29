@@ -7,7 +7,7 @@
             @if (Route::has('seller.products.create'))
                 <a
                     href="{{ route('seller.products.create') }}"
-                    class="inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold text-white bg-blue-600 hover:bg-blue-500 transition"
+                    class="inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs sm:text-sm font-semibold text-black bg-white hover:bg-neutral-200 transition"
                 >
                     Tambah Produk
                 </a>
@@ -23,12 +23,12 @@
                 name="search"
                 value="{{ request('search') }}"
                 placeholder="Cari nama, model, SKU..."
-                class="w-full rounded-xl bg-[#18181B] border border-white/10 px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-white/30"
+                class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-white/30"
             >
 
             <select
                 name="category_id"
-                class="w-full rounded-xl bg-[#18181B] border border-white/10 px-3.5 py-2 text-xs text-white focus:outline-none focus:border-white/30"
+                class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2 text-xs text-white focus:outline-none focus:border-white/30"
             >
                 <option value="">Semua Kategori</option>
                 @foreach (($categories ?? collect()) as $cat)
@@ -38,7 +38,7 @@
 
             <select
                 name="condition"
-                class="w-full rounded-xl bg-[#18181B] border border-white/10 px-3.5 py-2 text-xs text-white focus:outline-none focus:border-white/30"
+                class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2 text-xs text-white focus:outline-none focus:border-white/30"
             >
                 <option value="">Semua Kondisi</option>
                 <option value="new" @selected(request('condition') === 'new')>Baru</option>
@@ -48,7 +48,7 @@
             <div class="flex items-center gap-2">
                 <button
                     type="submit"
-                    class="w-full inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs font-medium text-zinc-200 bg-[#18181B] hover:bg-zinc-800 border border-white/15 transition cursor-pointer"
+                    class="w-full inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs font-medium text-zinc-200 bg-black hover:bg-white/10 border border-white/15 transition cursor-pointer"
                 >
                     Filter
                 </button>
@@ -68,7 +68,7 @@
             <div class="w-full overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="border-b border-white/10 bg-[#18181B]/70 text-xs font-medium text-zinc-400">
+                        <tr class="border-b border-white/10 bg-white/[0.03] text-xs font-medium text-zinc-400">
                             <th class="py-3.5 px-4 sm:px-6">Produk</th>
                             <th class="py-3.5 px-4">SKU &amp; Model</th>
                             <th class="py-3.5 px-4">Kondisi</th>
@@ -93,10 +93,10 @@
                                     ? $product->condition_grade->value
                                     : $product->condition_grade;
                             @endphp
-                            <tr class="hover:bg-zinc-900/60 transition">
+                            <tr class="hover:bg-black/60 transition">
                                 <td class="py-3.5 px-4 sm:px-6">
                                     <div class="flex items-center gap-3 min-w-[200px]">
-                                        <div class="h-12 w-12 shrink-0 rounded-xl bg-[#18181B] border border-white/10 overflow-hidden flex items-center justify-center">
+                                        <div class="h-12 w-12 shrink-0 rounded-xl bg-black border border-white/10 overflow-hidden flex items-center justify-center">
                                             @if ($imagePath)
                                                 <img
                                                     src="{{ $imagePath }}"
@@ -134,7 +134,7 @@
                                             <div class="text-[11px] text-zinc-400 mt-0.5">BH: {{ $product->battery_health }}%</div>
                                         @endif
                                     @else
-                                        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 font-medium bg-blue-500/15 text-blue-300 border border-blue-500/30">
+                                        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 font-medium bg-white text-black border border-white">
                                             Baru
                                         </span>
                                     @endif
@@ -177,7 +177,7 @@
                                                 @csrf
                                                 <button
                                                     type="submit"
-                                                    class="inline-flex items-center justify-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-200 bg-[#18181B] hover:bg-zinc-800 border border-white/15 transition cursor-pointer"
+                                                    class="inline-flex items-center justify-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-200 bg-black hover:bg-white/10 border border-white/15 transition cursor-pointer"
                                                 >
                                                     {{ $isActive ? 'Nonaktifkan' : 'Aktifkan' }}
                                                 </button>
@@ -187,7 +187,7 @@
                                         @if (Route::has('seller.products.edit'))
                                             <a
                                                 href="{{ route('seller.products.edit', $product->id ?? $product) }}"
-                                                class="inline-flex items-center justify-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-200 bg-[#18181B] hover:bg-zinc-800 border border-white/15 transition"
+                                                class="inline-flex items-center justify-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-200 bg-black hover:bg-white/10 border border-white/15 transition"
                                             >
                                                 Ubah
                                             </a>
