@@ -36,144 +36,232 @@
     @endphp
 
     <div class="bg-black text-white">
-        {{-- 1. HERO SECTION (Monochrome Minimalist + Interactive Device Stage) --}}
-        <section class="relative mx-auto flex max-w-7xl flex-col items-center px-4 pt-10 pb-14 sm:px-6 md:pt-24 md:pb-24" style="animation: fadeIn 0.6s ease-out;">
-            {{-- Minimalist Notification Pill --}}
-            <aside class="mb-6 sm:mb-8 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-center backdrop-blur-sm">
-                <span class="text-[11px] sm:text-xs text-white/60">
-                    Setiap unit second dicek 32 titik
-                </span>
-                <a
-                    href="{{ route('catalog.index', ['condition' => 'used']) }}"
-                    class="inline-flex items-center gap-1 text-[11px] sm:text-xs font-medium text-white transition-opacity hover:opacity-80 active:scale-95"
-                >
-                    Lihat unit
-                    <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                        <path d="M5 12h14"></path>
-                        <path d="m12 5 7 7-7 7"></path>
-                    </svg>
-                </a>
-            </aside>
+        {{-- 1. FULL-VIEWPORT INTERACTIVE HERO SECTION (1 Halaman Penuh, Tidak Terpotong) --}}
+        <section
+            id="hero-stage"
+            class="relative flex min-h-[calc(100vh-4rem)] flex-col items-center justify-center overflow-hidden px-4 py-12 sm:px-6"
+            style="animation: fadeIn 0.6s ease-out;"
+        >
+            {{-- Subtle Architectural Monochrome Dot Grid + Cursor Glow --}}
+            <div
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-0 opacity-35"
+                style="background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1px, transparent 1px); background-size: 28px 28px; mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 35%, transparent 100%); -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 45%, #000 35%, transparent 100%);"
+            ></div>
+            <div
+                id="hero-cursor-glow"
+                aria-hidden="true"
+                class="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500"
+                style="background: radial-gradient(460px circle at var(--hx, 50%) var(--hy, 45%), rgba(255, 255, 255, 0.07), transparent 65%);"
+            ></div>
 
-            {{-- Architectural Monochrome Headline --}}
-            <h1 class="hero-headline mb-4 sm:mb-6 max-w-3xl text-center text-[2rem] font-medium leading-[1.15] sm:text-5xl lg:text-6xl">
-                Perangkat Apple Baru &amp; Second,<br class="hidden sm:inline">
-                Jujur Soal Kondisi
-            </h1>
+            <div class="relative z-10 mx-auto flex w-full max-w-4xl flex-col items-center text-center">
+                {{-- Interactive Mode Switcher Pill (Unit Baru vs Second Terinspeksi) --}}
+                <div class="mb-7 inline-flex items-center rounded-full border border-white/15 bg-[#0a0a0a]/90 p-1 backdrop-blur-md" role="tablist" aria-label="Pilih fokus perangkat">
+                    <button
+                        type="button"
+                        data-hero-mode="all"
+                        class="hero-mode-btn cursor-pointer rounded-full bg-white px-3.5 py-1.5 text-xs font-medium text-black transition-all"
+                        aria-selected="true"
+                    >
+                        Semua Unit
+                    </button>
+                    <button
+                        type="button"
+                        data-hero-mode="new"
+                        class="hero-mode-btn cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium text-white/60 transition-all hover:text-white"
+                        aria-selected="false"
+                    >
+                        Perangkat Baru
+                    </button>
+                    <button
+                        type="button"
+                        data-hero-mode="used"
+                        class="hero-mode-btn cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium text-white/60 transition-all hover:text-white"
+                        aria-selected="false"
+                    >
+                        Second Terinspeksi
+                    </button>
+                </div>
 
-            {{-- Restrained Subtitle --}}
-            <p class="mb-8 sm:mb-10 max-w-2xl text-center text-xs leading-relaxed text-white/60 sm:text-sm md:text-base">
-                Toko independen untuk iPhone, MacBook, iPad, Apple Watch, dan AirPods. Pilih unit baru bergaransi atau unit second dengan laporan kondisi fisik dan kesehatan baterai yang jelas.
-            </p>
+                {{-- Architectural Monochrome Headline --}}
+                <h1 id="hero-title" class="hero-headline mb-5 max-w-3xl text-4xl font-medium leading-[1.1] sm:text-6xl lg:text-[4.25rem]">
+                    Perangkat Apple Baru &amp; Second,<br class="hidden sm:inline">
+                    Jujur Soal Kondisi
+                </h1>
 
-            {{-- Primary & Secondary Actions --}}
-            <div class="mb-12 sm:mb-16 flex w-full flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3.5">
-                <a
-                    href="{{ route('catalog.index') }}"
-                    class="btn-primary-gradient inline-flex h-11 sm:h-12 items-center justify-center gap-2 rounded-lg px-7 sm:px-8 text-sm font-medium text-black shadow-lg transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] sm:text-base"
-                >
-                    Jelajahi Katalog
-                </a>
-                <a
-                    href="{{ route('catalog.index', ['condition' => 'used']) }}"
-                    class="inline-flex h-11 sm:h-12 items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-6 text-sm font-medium text-white transition-all duration-200 hover:bg-white/10 hover:border-white/25 active:scale-[0.98] sm:text-base"
-                >
-                    Unit Second Terinspeksi
-                </a>
+                {{-- Dynamic Subtitle --}}
+                <p id="hero-subtitle" class="mb-8 max-w-2xl text-sm leading-relaxed text-white/60 sm:text-base md:text-lg">
+                    Toko independen untuk iPhone, MacBook, iPad, Apple Watch, dan AirPods. Pilih unit baru bergaransi atau unit second dengan laporan kondisi fisik dan kesehatan baterai yang jelas.
+                </p>
+
+                {{-- Interactive Quick Search Input right in Hero --}}
+                <form action="{{ route('catalog.index') }}" method="GET" class="mb-7 w-full max-w-xl">
+                    <div class="flex items-center gap-2 rounded-xl border border-white/15 bg-[#0a0a0a]/90 p-1.5 shadow-xl backdrop-blur-md transition-colors focus-within:border-white/40">
+                        <span class="pl-3 text-white/45">
+                            <x-ui.icon name="search" class="h-4 w-4" />
+                        </span>
+                        <input
+                            type="text"
+                            name="search"
+                            placeholder="Cari iPhone 15 Pro, MacBook Air M1, iPad..."
+                            class="w-full bg-transparent py-2 text-sm text-white placeholder-white/40 outline-none"
+                        >
+                        <button
+                            type="submit"
+                            class="btn-primary-gradient inline-flex h-9 shrink-0 cursor-pointer items-center justify-center rounded-lg px-4 text-xs font-medium text-black transition-all hover:scale-[1.02] active:scale-[0.98] sm:px-5 sm:text-sm"
+                        >
+                            Cari
+                        </button>
+                    </div>
+                </form>
+
+                {{-- Primary & Secondary Actions --}}
+                <div class="flex w-full flex-col items-stretch justify-center gap-2.5 sm:w-auto sm:flex-row sm:items-center sm:gap-3.5">
+                    <a
+                        id="hero-primary-cta"
+                        href="{{ route('catalog.index') }}"
+                        class="btn-primary-gradient inline-flex h-11 sm:h-12 items-center justify-center gap-2 rounded-lg px-7 sm:px-8 text-sm font-medium text-black shadow-lg transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] sm:text-base"
+                    >
+                        <span id="hero-primary-cta-label">Jelajahi Katalog</span>
+                        <x-ui.icon name="arrow-right" class="h-4 w-4" />
+                    </a>
+                    <a
+                        href="{{ route('catalog.index', ['condition' => 'used']) }}"
+                        class="inline-flex h-11 sm:h-12 items-center justify-center gap-2 rounded-lg border border-white/15 bg-white/[0.04] px-6 text-sm font-medium text-white transition-all duration-200 hover:bg-white/10 hover:border-white/25 active:scale-[0.98] sm:text-base"
+                    >
+                        Unit Second Terinspeksi
+                    </a>
+                </div>
+
+                {{-- Dynamic Live Key Proof Points --}}
+                <div id="hero-highlights" class="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-white/50">
+                    <span class="inline-flex items-center gap-1.5">
+                        <x-ui.icon name="shield-check" class="h-3.5 w-3.5 text-white/75" />
+                        <span id="hero-point-1">Dicek 32 Titik</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <x-ui.icon name="credit-card" class="h-3.5 w-3.5 text-white/75" />
+                        <span id="hero-point-2">Pembayaran DOKU Otomatis</span>
+                    </span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <x-ui.icon name="lock" class="h-3.5 w-3.5 text-white/75" />
+                        <span id="hero-point-3">Garansi Toko 1 Bulan</span>
+                    </span>
+                </div>
             </div>
 
-            {{-- Interactive Flagship Device Stage --}}
+            {{-- Smooth Scroll Cue to Showcase Below --}}
             @if ($showcaseItems->isNotEmpty())
-                @php $firstItem = $showcaseItems->first(); @endphp
-                <div class="relative w-full max-w-5xl">
-                    {{-- Subtle Neutral Top Reflection Line --}}
-                    <div class="pointer-events-none absolute -top-px left-1/2 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-white/35 to-transparent"></div>
+                <a
+                    href="#pratinjau-produk"
+                    class="relative z-10 mt-10 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.03] px-4 py-1.5 text-xs text-white/55 transition-colors hover:border-white/25 hover:text-white"
+                >
+                    <span>Lihat Pratinjau Produk</span>
+                    <svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="animate-bounce" aria-hidden="true">
+                        <path d="m6 9 6 6 6-6"></path>
+                    </svg>
+                </a>
+            @endif
+        </section>
 
-                    <div class="overflow-hidden rounded-xl border border-white/10 bg-[#0a0a0a] shadow-2xl">
-                        <div class="grid items-stretch lg:grid-cols-12">
-                            {{-- Left: Active Device Studio Photo --}}
-                            <div class="relative aspect-[16/11] overflow-hidden bg-black lg:col-span-7 lg:aspect-auto lg:min-h-[380px] border-b border-white/10 lg:border-b-0 lg:border-r">
-                                <img
-                                    id="stage-image"
-                                    src="{{ $firstItem['image'] }}"
-                                    alt="{{ $firstItem['name'] }}"
-                                    class="h-full w-full object-cover transition-opacity duration-300"
-                                >
-                                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"></div>
-                                <div class="absolute left-4 top-4 flex flex-wrap items-center gap-2">
-                                    <span id="stage-condition" class="rounded-full border border-white/20 bg-black/75 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
-                                        {{ $firstItem['is_used'] ? 'Second Terinspeksi' . ($firstItem['grade'] ? ' • Grade ' . $firstItem['grade'] : '') : 'Perangkat Baru' }}
-                                    </span>
-                                    <span id="stage-bh" class="{{ $firstItem['is_used'] && $firstItem['battery_health'] ? '' : 'hidden' }} rounded-full border border-emerald-500/30 bg-black/75 px-3 py-1 text-[11px] font-medium text-emerald-300 backdrop-blur-sm">
-                                        {{ $firstItem['battery_health'] ? 'Battery Health ' . $firstItem['battery_health'] . '%' : '' }}
-                                    </span>
-                                </div>
-                            </div>
+        {{-- 1B. INTERACTIVE FLAGSHIP DEVICE STAGE (Terpisah Penuh di Bawah Hero) --}}
+        @if ($showcaseItems->isNotEmpty())
+            @php $firstItem = $showcaseItems->first(); @endphp
+            <section id="pratinjau-produk" class="border-t border-white/10 bg-[#050505] py-16 sm:py-20">
+                <div class="mx-auto max-w-5xl px-4 sm:px-6">
+                    <div class="mb-8 text-center space-y-1.5">
+                        <h2 class="text-2xl font-medium tracking-tight text-white sm:text-3xl">Pratinjau Perangkat Unggulan</h2>
+                        <p class="text-sm text-white/55">Pilih perangkat di bawah untuk melihat spesifikasi dan harga secara instan</p>
+                    </div>
 
-                            {{-- Right: Live Specs & Interactive Device Switcher --}}
-                            <div class="flex flex-col justify-between p-6 sm:p-8 lg:col-span-5">
-                                <div class="space-y-4">
-                                    <div class="flex items-center justify-between text-xs text-white/50">
-                                        <span id="stage-category" class="uppercase tracking-widest">{{ $firstItem['category'] }}</span>
-                                        <span id="stage-stock">Stok: {{ $firstItem['stock'] }} unit</span>
-                                    </div>
+                    <div class="relative w-full">
+                        {{-- Subtle Neutral Top Reflection Line --}}
+                        <div class="pointer-events-none absolute -top-px left-1/2 h-px w-2/3 -translate-x-1/2 bg-gradient-to-r from-transparent via-white/35 to-transparent"></div>
 
-                                    <h2 id="stage-name" class="text-xl font-semibold tracking-tight text-white sm:text-2xl">
-                                        {{ $firstItem['name'] }}
-                                    </h2>
-
-                                    <p id="stage-specs" class="text-sm text-white/60">
-                                        {{ collect([$firstItem['model'], $firstItem['storage'], $firstItem['color']])->filter()->implode(' • ') }}
-                                    </p>
-
-                                    <div class="border-t border-white/10 pt-4">
-                                        <span class="block text-xs text-white/45">Harga</span>
-                                        <span id="stage-price" class="text-2xl font-semibold tracking-tight text-white">
-                                            {{ $firstItem['price_formatted'] }}
+                        <div class="overflow-hidden rounded-xl border border-white/10 bg-[#0a0a0a] shadow-2xl">
+                            <div class="grid items-stretch lg:grid-cols-12">
+                                {{-- Left: Active Device Studio Photo --}}
+                                <div class="relative aspect-[16/11] overflow-hidden bg-black lg:col-span-7 lg:aspect-auto lg:min-h-[380px] border-b border-white/10 lg:border-b-0 lg:border-r">
+                                    <img
+                                        id="stage-image"
+                                        src="{{ $firstItem['image'] }}"
+                                        alt="{{ $firstItem['name'] }}"
+                                        class="h-full w-full object-cover transition-opacity duration-300"
+                                    >
+                                    <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/65 via-transparent to-transparent"></div>
+                                    <div class="absolute left-4 top-4 flex flex-wrap items-center gap-2">
+                                        <span id="stage-condition" class="rounded-full border border-white/20 bg-black/75 px-3 py-1 text-[11px] font-medium text-white backdrop-blur-sm">
+                                            {{ $firstItem['is_used'] ? 'Second Terinspeksi' . ($firstItem['grade'] ? ' • Grade ' . $firstItem['grade'] : '') : 'Perangkat Baru' }}
                                         </span>
-                                    </div>
-
-                                    <div class="pt-1">
-                                        <a
-                                            id="stage-link"
-                                            href="{{ $firstItem['url'] }}"
-                                            class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md bg-white px-5 text-sm font-medium text-black transition-all hover:bg-neutral-200 active:scale-[0.98]"
-                                        >
-                                            Lihat Detail Perangkat
-                                            <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                                <path d="M5 12h14"></path>
-                                                <path d="m12 5 7 7-7 7"></path>
-                                            </svg>
-                                        </a>
+                                        <span id="stage-bh" class="{{ $firstItem['is_used'] && $firstItem['battery_health'] ? '' : 'hidden' }} rounded-full border border-emerald-500/30 bg-black/75 px-3 py-1 text-[11px] font-medium text-emerald-300 backdrop-blur-sm">
+                                            {{ $firstItem['battery_health'] ? 'Battery Health ' . $firstItem['battery_health'] . '%' : '' }}
+                                        </span>
                                     </div>
                                 </div>
 
-                                {{-- Switcher Controls --}}
-                                @if ($showcaseItems->count() > 1)
-                                    <div class="mt-6 border-t border-white/10 pt-4">
-                                        <span class="mb-2.5 block text-[11px] uppercase tracking-wider text-white/45">
-                                            Pilih Pratinjau Cepat
-                                        </span>
-                                        <div class="grid grid-cols-2 gap-2">
-                                            @foreach ($showcaseItems as $idx => $item)
-                                                <button
-                                                    type="button"
-                                                    class="stage-tab cursor-pointer truncate rounded-md border px-3 py-2 text-left text-xs transition-all {{ $idx === 0 ? 'border-white bg-white text-black font-medium' : 'border-white/10 bg-black text-white/60 hover:border-white/25 hover:text-white' }}"
-                                                    data-stage-index="{{ $idx }}"
-                                                    aria-pressed="{{ $idx === 0 ? 'true' : 'false' }}"
-                                                >
-                                                    {{ $item['model'] ?: $item['name'] }}
-                                                </button>
-                                            @endforeach
+                                {{-- Right: Live Specs & Interactive Device Switcher --}}
+                                <div class="flex flex-col justify-between p-5 sm:p-8 lg:col-span-5">
+                                    <div class="space-y-4">
+                                        <div class="flex items-center justify-between text-xs text-white/50">
+                                            <span id="stage-category" class="uppercase tracking-widest">{{ $firstItem['category'] }}</span>
+                                            <span id="stage-stock">Stok: {{ $firstItem['stock'] }} unit</span>
+                                        </div>
+
+                                        <h3 id="stage-name" class="text-xl font-semibold tracking-tight text-white sm:text-2xl">
+                                            {{ $firstItem['name'] }}
+                                        </h3>
+
+                                        <p id="stage-specs" class="text-sm text-white/60">
+                                            {{ collect([$firstItem['model'], $firstItem['storage'], $firstItem['color']])->filter()->implode(' • ') }}
+                                        </p>
+
+                                        <div class="border-t border-white/10 pt-4">
+                                            <span class="block text-xs text-white/45">Harga</span>
+                                            <span id="stage-price" class="text-2xl font-semibold tracking-tight text-white">
+                                                {{ $firstItem['price_formatted'] }}
+                                            </span>
+                                        </div>
+
+                                        <div class="pt-1">
+                                            <a
+                                                id="stage-link"
+                                                href="{{ $firstItem['url'] }}"
+                                                class="inline-flex h-10 w-full items-center justify-center gap-2 rounded-md bg-white px-5 text-sm font-medium text-black transition-all hover:bg-neutral-200 active:scale-[0.98]"
+                                            >
+                                                Lihat Detail Perangkat
+                                                <x-ui.icon name="arrow-right" class="h-3.5 w-3.5" />
+                                            </a>
                                         </div>
                                     </div>
-                                @endif
+
+                                    {{-- Switcher Controls --}}
+                                    @if ($showcaseItems->count() > 1)
+                                        <div class="mt-6 border-t border-white/10 pt-4">
+                                            <span class="mb-2.5 block text-[11px] uppercase tracking-wider text-white/45">
+                                                Pilih Pratinjau Cepat
+                                            </span>
+                                            <div class="grid grid-cols-2 gap-2">
+                                                @foreach ($showcaseItems as $idx => $item)
+                                                    <button
+                                                        type="button"
+                                                        class="stage-tab cursor-pointer truncate rounded-md border px-3 py-2 text-left text-xs transition-all {{ $idx === 0 ? 'border-white bg-white text-black font-medium' : 'border-white/10 bg-black text-white/60 hover:border-white/25 hover:text-white' }}"
+                                                        data-stage-index="{{ $idx }}"
+                                                        aria-pressed="{{ $idx === 0 ? 'true' : 'false' }}"
+                                                    >
+                                                        {{ $item['model'] ?: $item['name'] }}
+                                                    </button>
+                                                @endforeach
+                                            </div>
+                                        </div>
+                                    @endif
+                                </div>
                             </div>
                         </div>
                     </div>
                 </div>
-            @endif
-        </section>
+            </section>
+        @endif
 
         {{-- 2. STORE STANDARDS (Clean Hairline Spec Bar) --}}
         <section class="border-y border-white/10 bg-[#050505]">
@@ -448,6 +536,92 @@
 
     <script>
         (function () {
+            // 0. Interactive Hero Cursor Glow & Mode Switcher
+            const heroStage = document.getElementById('hero-stage');
+            const heroGlow = document.getElementById('hero-cursor-glow');
+            if (heroStage && heroGlow) {
+                heroStage.addEventListener('pointermove', function (e) {
+                    const rect = heroStage.getBoundingClientRect();
+                    heroGlow.style.setProperty('--hx', (e.clientX - rect.left) + 'px');
+                    heroGlow.style.setProperty('--hy', (e.clientY - rect.top) + 'px');
+                    heroGlow.style.opacity = '1';
+                });
+                heroStage.addEventListener('pointerleave', function () {
+                    heroGlow.style.opacity = '0';
+                });
+            }
+
+            const heroModes = {
+                all: {
+                    title: 'Perangkat Apple Baru &amp; Second,<br class="hidden sm:inline"> Jujur Soal Kondisi',
+                    subtitle: 'Toko independen untuk iPhone, MacBook, iPad, Apple Watch, dan AirPods. Pilih unit baru bergaransi atau unit second dengan laporan kondisi fisik dan kesehatan baterai yang jelas.',
+                    ctaLabel: 'Jelajahi Katalog',
+                    ctaHref: @json(route('catalog.index')),
+                    p1: 'Dicek 32 Titik',
+                    p2: 'Pembayaran DOKU Otomatis',
+                    p3: 'Garansi Toko 1 Bulan',
+                },
+                new: {
+                    title: 'Perangkat Apple Baru,<br class="hidden sm:inline"> Segel Asli Siap Pakai',
+                    subtitle: 'Temukan seri terbaru iPhone, MacBook Apple Silicon, iPad, Apple Watch, dan AirPods dalam kondisi baru, stok akurat, dan pengemasan aman.',
+                    ctaLabel: 'Lihat Perangkat Baru',
+                    ctaHref: @json(route('catalog.index', ['condition' => 'new'])),
+                    p1: 'Kondisi Baru &amp; Original',
+                    p2: 'Stok Langsung Diamankan',
+                    p3: 'Pembayaran DOKU Otomatis',
+                },
+                used: {
+                    title: 'Unit Second Terinspeksi,<br class="hidden sm:inline"> Tanpa Kejutan Fisik',
+                    subtitle: 'Setiap perangkat bekas dicatat satu per satu—lengkap dengan Grade A/B/C, kesehatan baterai asli, kelengkapan paket, serta garansi tukar unit 1 bulan.',
+                    ctaLabel: 'Lihat Unit Second',
+                    ctaHref: @json(route('catalog.index', ['condition' => 'used'])),
+                    p1: 'Laporan 32 Titik Inspeksi',
+                    p2: 'Battery Health Asli',
+                    p3: 'Garansi Tukar 1 Bulan',
+                },
+            };
+
+            const modeBtns = document.querySelectorAll('.hero-mode-btn');
+            const titleEl = document.getElementById('hero-title');
+            const subEl = document.getElementById('hero-subtitle');
+            const ctaEl = document.getElementById('hero-primary-cta');
+            const ctaLabelEl = document.getElementById('hero-primary-cta-label');
+            const p1El = document.getElementById('hero-point-1');
+            const p2El = document.getElementById('hero-point-2');
+            const p3El = document.getElementById('hero-point-3');
+
+            modeBtns.forEach(function (btn) {
+                btn.addEventListener('click', function () {
+                    const key = btn.getAttribute('data-hero-mode');
+                    const data = heroModes[key];
+                    if (!data) return;
+
+                    modeBtns.forEach(function (b) {
+                        const active = b === btn;
+                        b.setAttribute('aria-selected', active ? 'true' : 'false');
+                        b.className = 'hero-mode-btn cursor-pointer rounded-full px-3.5 py-1.5 text-xs font-medium transition-all ' + (
+                            active ? 'bg-white text-black' : 'text-white/60 hover:text-white'
+                        );
+                    });
+
+                    if (titleEl) titleEl.innerHTML = data.title;
+                    if (subEl) subEl.textContent = data.subtitle;
+                    if (ctaEl) ctaEl.href = data.ctaHref;
+                    if (ctaLabelEl) ctaLabelEl.textContent = data.ctaLabel;
+                    if (p1El) p1El.innerHTML = data.p1;
+                    if (p2El) p2El.innerHTML = data.p2;
+                    if (p3El) p3El.innerHTML = data.p3;
+
+                    if (window.iStoreMotion && window.iStoreMotion.animate) {
+                        window.iStoreMotion.animate(
+                            [titleEl, subEl].filter(Boolean),
+                            { opacity: [0.35, 1], y: [6, 0] },
+                            { duration: 0.3, ease: window.iStoreMotion.ease }
+                        );
+                    }
+                });
+            });
+
             // 1. Interactive Hero Device Switcher
             const stageData = @json($showcaseItems);
             const stageTabs = document.querySelectorAll('.stage-tab');
