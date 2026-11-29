@@ -19,12 +19,12 @@
         $items = $promotions ?? collect();
     @endphp
 
-    <div class="glass-surface rounded-2xl overflow-hidden">
+    <div class="glass-surface rounded-xl overflow-hidden">
         @if ($items->count() > 0)
             <div class="w-full overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="border-b border-white/10 bg-white/[0.03] text-xs font-medium text-zinc-400">
+                        <tr class="border-b border-white/10 bg-white/[0.03] text-xs font-medium text-white/55">
                             <th class="py-3.5 px-4 sm:px-6">Banner &amp; Program</th>
                             <th class="py-3.5 px-4">Periode Berlaku</th>
                             <th class="py-3.5 px-4">Dibuat Oleh</th>
@@ -61,32 +61,32 @@
                                                     class="h-full w-full object-cover"
                                                 >
                                             @else
-                                                <span class="text-[10px] text-zinc-500">No Banner</span>
+                                                <span class="text-[10px] text-white/45">No Banner</span>
                                             @endif
                                         </div>
                                         <div class="min-w-0">
-                                            <div class="font-medium text-zinc-100 truncate">{{ $promoTitle }}</div>
+                                            <div class="font-medium text-white truncate">{{ $promoTitle }}</div>
                                             @if (!empty($promotion->description))
-                                                <div class="text-xs text-zinc-400 line-clamp-1 mt-0.5">{{ $promotion->description }}</div>
+                                                <div class="text-xs text-white/55 line-clamp-1 mt-0.5">{{ $promotion->description }}</div>
                                             @endif
                                         </div>
                                     </div>
                                 </td>
 
-                                <td class="py-3.5 px-4 whitespace-nowrap text-xs text-zinc-300">
+                                <td class="py-3.5 px-4 whitespace-nowrap text-xs text-white/75">
                                     <div>{{ $startCarbon ? $startCarbon->format('d M Y') : '-' }} — {{ $endCarbon ? $endCarbon->format('d M Y') : '-' }}</div>
                                     @if ($startCarbon && $endCarbon)
                                         @if (today()->between($startCarbon, $endCarbon) && $isActive)
                                             <span class="text-[10px] text-emerald-400">Sedang Berjalan</span>
                                         @elseif (today()->gt($endCarbon))
-                                            <span class="text-[10px] text-zinc-500">Sudah Berakhir</span>
+                                            <span class="text-[10px] text-white/45">Sudah Berakhir</span>
                                         @else
                                             <span class="text-[10px] text-amber-400">Akan Datang</span>
                                         @endif
                                     @endif
                                 </td>
 
-                                <td class="py-3.5 px-4 whitespace-nowrap text-xs text-zinc-400">
+                                <td class="py-3.5 px-4 whitespace-nowrap text-xs text-white/55">
                                     {{ $promotion->creator->name ?? 'Seller' }}
                                 </td>
 
@@ -96,7 +96,7 @@
                                             Aktif
                                         </span>
                                     @else
-                                        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium bg-zinc-800 text-zinc-400 border border-white/10">
+                                        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium bg-zinc-800 text-white/55 border border-white/10">
                                             Nonaktif
                                         </span>
                                     @endif
@@ -109,7 +109,7 @@
                                                 @csrf
                                                 <button
                                                     type="submit"
-                                                    class="inline-flex items-center justify-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-200 bg-black hover:bg-white/10 border border-white/15 transition cursor-pointer"
+                                                    class="inline-flex items-center justify-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-white/85 bg-black hover:bg-white/10 border border-white/15 transition cursor-pointer"
                                                 >
                                                     {{ $isActive ? 'Nonaktifkan' : 'Aktifkan' }}
                                                 </button>
@@ -119,7 +119,7 @@
                                         @if (Route::has('seller.promotions.edit'))
                                             <a
                                                 href="{{ route('seller.promotions.edit', $promotion->id ?? $promotion) }}"
-                                                class="inline-flex items-center justify-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-200 bg-black hover:bg-white/10 border border-white/15 transition"
+                                                class="inline-flex items-center justify-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-white/85 bg-black hover:bg-white/10 border border-white/15 transition"
                                             >
                                                 Ubah
                                             </a>
@@ -157,8 +157,8 @@
             @endif
         @else
             <div class="px-4 py-14 text-center">
-                <p class="text-sm font-medium text-zinc-200">Belum ada promosi yang dibuat</p>
-                <p class="mt-1 text-xs text-zinc-400">
+                <p class="text-sm font-medium text-white/85">Belum ada promosi yang dibuat</p>
+                <p class="mt-1 text-xs text-white/55">
                     Tambahkan banner promosi beranda dengan periode tanggal berlaku dan status aktif tayang.
                 </p>
                 @if (Route::has('seller.promotions.create'))

@@ -19,20 +19,20 @@
     @endphp
 
     {{-- Filter Status --}}
-    <div class="glass-surface rounded-2xl p-4 sm:p-5 mb-6">
+    <div class="glass-surface rounded-xl p-4 sm:p-5 mb-6">
         <form
             method="GET"
             action="{{ Route::has('seller.orders.index') ? route('seller.orders.index') : url()->current() }}"
             class="flex flex-col sm:flex-row sm:items-end gap-3"
         >
             <div class="w-full sm:w-72">
-                <label for="status" class="block text-xs font-medium text-zinc-400 mb-1.5">
+                <label for="status" class="block text-xs font-medium text-white/55 mb-1.5">
                     Filter Status Pesanan
                 </label>
                 <select
                     id="status"
                     name="status"
-                    class="w-full rounded-xl bg-black border border-white/15 px-3.5 py-2 text-sm text-zinc-100 focus:outline-none focus:border-zinc-400 transition"
+                    class="w-full rounded-xl bg-black border border-white/15 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-white/50 transition"
                 >
                     @foreach ($statusOptions as $value => $label)
                         <option value="{{ $value }}" @selected((string) $currentStatus === (string) $value)>
@@ -53,7 +53,7 @@
                 @if ($currentStatus !== '')
                     <a
                         href="{{ Route::has('seller.orders.index') ? route('seller.orders.index') : url()->current() }}"
-                        class="inline-flex items-center justify-center rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium text-zinc-300 bg-black hover:bg-white/10 border border-white/15 transition"
+                        class="inline-flex items-center justify-center rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium text-white/75 bg-black hover:bg-white/10 border border-white/15 transition"
                     >
                         Reset
                     </a>
@@ -63,12 +63,12 @@
     </div>
 
     {{-- Tabel Pesanan --}}
-    <div class="glass-surface rounded-2xl overflow-hidden">
+    <div class="glass-surface rounded-xl overflow-hidden">
         @if ($items->count() > 0)
             <div class="w-full overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="border-b border-white/10 bg-white/[0.03] text-xs font-medium text-zinc-400">
+                        <tr class="border-b border-white/10 bg-white/[0.03] text-xs font-medium text-white/55">
                             <th class="py-3.5 px-4 sm:px-6">Pesanan</th>
                             <th class="py-3.5 px-4">Pembeli</th>
                             <th class="py-3.5 px-4">Pembayaran</th>
@@ -121,17 +121,17 @@
                             @endphp
                             <tr class="hover:bg-black/60 transition">
                                 <td class="py-3.5 px-4 sm:px-6 whitespace-nowrap">
-                                    <div class="font-mono text-xs font-medium text-zinc-100">
+                                    <div class="font-mono text-xs font-medium text-white">
                                         {{ $order->order_number ?? ($order->order_code ?? ($order->code ?? ('#' . $order->id))) }}
                                     </div>
                                     @if (!empty($order->created_at))
-                                        <div class="text-xs text-zinc-400 mt-0.5">
+                                        <div class="text-xs text-white/55 mt-0.5">
                                             {{ \Illuminate\Support\Carbon::parse($order->created_at)->format('d M Y H:i') }}
                                         </div>
                                     @endif
                                 </td>
 
-                                <td class="py-3.5 px-4 whitespace-nowrap text-zinc-200">
+                                <td class="py-3.5 px-4 whitespace-nowrap text-white/85">
                                     {{ $buyerName }}
                                 </td>
 
@@ -147,7 +147,7 @@
                                     </span>
                                 </td>
 
-                                <td class="py-3.5 px-4 whitespace-nowrap font-medium text-zinc-100">
+                                <td class="py-3.5 px-4 whitespace-nowrap font-medium text-white">
                                     Rp {{ number_format((float) $totalAmount, 0, ',', '.') }}
                                 </td>
 
@@ -155,7 +155,7 @@
                                     @if (Route::has('seller.orders.show'))
                                         <a
                                             href="{{ route('seller.orders.show', $order->id ?? $order) }}"
-                                            class="inline-flex items-center justify-center rounded-lg px-3 py-1.5 text-xs font-medium text-zinc-200 bg-black hover:bg-white/10 border border-white/15 transition"
+                                            class="inline-flex items-center justify-center rounded-lg px-3 py-1.5 text-xs font-medium text-white/85 bg-black hover:bg-white/10 border border-white/15 transition"
                                         >
                                             Detail
                                         </a>
@@ -174,8 +174,8 @@
             @endif
         @else
             <div class="px-4 py-14 text-center">
-                <p class="text-sm font-medium text-zinc-200">Tidak ada pesanan yang ditemukan</p>
-                <p class="mt-1 text-xs text-zinc-400">
+                <p class="text-sm font-medium text-white/85">Tidak ada pesanan yang ditemukan</p>
+                <p class="mt-1 text-xs text-white/55">
                     Belum ada data pesanan untuk filter status atau periode yang dipilih.
                 </p>
             </div>

@@ -16,14 +16,14 @@
     </x-seller.page-header>
 
     {{-- Filter & Pencarian --}}
-    <div class="mb-6 glass-surface rounded-2xl border border-white/10 p-4">
+    <div class="mb-6 glass-surface rounded-xl border border-white/10 p-4">
         <form action="{{ route('seller.products.index') }}" method="GET" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-3">
             <input
                 type="text"
                 name="search"
                 value="{{ request('search') }}"
                 placeholder="Cari nama, model, SKU..."
-                class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2 text-xs text-white placeholder-zinc-500 focus:outline-none focus:border-white/30"
+                class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2 text-xs text-white placeholder-white/35 focus:outline-none focus:border-white/30"
             >
 
             <select
@@ -48,12 +48,12 @@
             <div class="flex items-center gap-2">
                 <button
                     type="submit"
-                    class="w-full inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs font-medium text-zinc-200 bg-black hover:bg-white/10 border border-white/15 transition cursor-pointer"
+                    class="w-full inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs font-medium text-white/85 bg-black hover:bg-white/10 border border-white/15 transition cursor-pointer"
                 >
                     Filter
                 </button>
                 @if (request()->hasAny(['search', 'category_id', 'condition']))
-                    <a href="{{ route('seller.products.index') }}" class="text-xs text-zinc-400 hover:text-white px-2">Reset</a>
+                    <a href="{{ route('seller.products.index') }}" class="text-xs text-white/55 hover:text-white px-2">Reset</a>
                 @endif
             </div>
         </form>
@@ -63,12 +63,12 @@
         $items = $products ?? collect();
     @endphp
 
-    <div class="glass-surface rounded-2xl overflow-hidden">
+    <div class="glass-surface rounded-xl overflow-hidden">
         @if ($items->count() > 0)
             <div class="w-full overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="border-b border-white/10 bg-white/[0.03] text-xs font-medium text-zinc-400">
+                        <tr class="border-b border-white/10 bg-white/[0.03] text-xs font-medium text-white/55">
                             <th class="py-3.5 px-4 sm:px-6">Produk</th>
                             <th class="py-3.5 px-4">SKU &amp; Model</th>
                             <th class="py-3.5 px-4">Kondisi</th>
@@ -105,12 +105,12 @@
                                                     class="h-full w-full object-cover"
                                                 >
                                             @else
-                                                <span class="text-[10px] text-zinc-500">Tanpa Foto</span>
+                                                <span class="text-[10px] text-white/45">Tanpa Foto</span>
                                             @endif
                                         </div>
                                         <div class="min-w-0">
-                                            <div class="font-medium text-zinc-100 truncate">{{ $product->name }}</div>
-                                            <div class="text-xs text-zinc-400 truncate mt-0.5">
+                                            <div class="font-medium text-white truncate">{{ $product->name }}</div>
+                                            <div class="text-xs text-white/55 truncate mt-0.5">
                                                 {{ $product->category->name ?? 'Tanpa Kategori' }}
                                             </div>
                                         </div>
@@ -118,8 +118,8 @@
                                 </td>
 
                                 <td class="py-3.5 px-4 whitespace-nowrap">
-                                    <div class="text-xs font-mono text-zinc-200">{{ $product->sku ?? '-' }}</div>
-                                    <div class="text-xs text-zinc-400 mt-0.5">{{ $product->model ?? '-' }}</div>
+                                    <div class="text-xs font-mono text-white/85">{{ $product->sku ?? '-' }}</div>
+                                    <div class="text-xs text-white/55 mt-0.5">{{ $product->model ?? '-' }}</div>
                                 </td>
 
                                 <td class="py-3.5 px-4 whitespace-nowrap text-xs">
@@ -131,7 +131,7 @@
                                             @endif
                                         </div>
                                         @if (!empty($product->battery_health))
-                                            <div class="text-[11px] text-zinc-400 mt-0.5">BH: {{ $product->battery_health }}%</div>
+                                            <div class="text-[11px] text-white/55 mt-0.5">BH: {{ $product->battery_health }}%</div>
                                         @endif
                                     @else
                                         <span class="inline-flex items-center rounded-full px-2.5 py-0.5 font-medium bg-white text-black border border-white">
@@ -140,7 +140,7 @@
                                     @endif
                                 </td>
 
-                                <td class="py-3.5 px-4 whitespace-nowrap font-medium text-zinc-100">
+                                <td class="py-3.5 px-4 whitespace-nowrap font-medium text-white">
                                     Rp {{ number_format((float) ($product->price ?? 0), 0, ',', '.') }}
                                 </td>
 
@@ -154,7 +154,7 @@
                                             Menipis ({{ $stock }})
                                         </span>
                                     @else
-                                        <span class="text-sm text-zinc-200">{{ $stock }}</span>
+                                        <span class="text-sm text-white/85">{{ $stock }}</span>
                                     @endif
                                 </td>
 
@@ -164,7 +164,7 @@
                                             Aktif
                                         </span>
                                     @else
-                                        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium bg-zinc-800 text-zinc-400 border border-white/10">
+                                        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium bg-zinc-800 text-white/55 border border-white/10">
                                             Nonaktif
                                         </span>
                                     @endif
@@ -177,7 +177,7 @@
                                                 @csrf
                                                 <button
                                                     type="submit"
-                                                    class="inline-flex items-center justify-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-200 bg-black hover:bg-white/10 border border-white/15 transition cursor-pointer"
+                                                    class="inline-flex items-center justify-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-white/85 bg-black hover:bg-white/10 border border-white/15 transition cursor-pointer"
                                                 >
                                                     {{ $isActive ? 'Nonaktifkan' : 'Aktifkan' }}
                                                 </button>
@@ -187,7 +187,7 @@
                                         @if (Route::has('seller.products.edit'))
                                             <a
                                                 href="{{ route('seller.products.edit', $product->id ?? $product) }}"
-                                                class="inline-flex items-center justify-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-200 bg-black hover:bg-white/10 border border-white/15 transition"
+                                                class="inline-flex items-center justify-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-white/85 bg-black hover:bg-white/10 border border-white/15 transition"
                                             >
                                                 Ubah
                                             </a>
@@ -225,8 +225,8 @@
             @endif
         @else
             <div class="px-4 py-14 text-center">
-                <p class="text-sm font-medium text-zinc-200">Belum ada produk di katalog</p>
-                <p class="mt-1 text-xs text-zinc-400">
+                <p class="text-sm font-medium text-white/85">Belum ada produk di katalog</p>
+                <p class="mt-1 text-xs text-white/55">
                     Tambahkan produk pertama lengkap dengan SKU, model, kondisi, harga, dan stok.
                 </p>
                 @if (Route::has('seller.products.create'))

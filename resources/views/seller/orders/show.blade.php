@@ -70,7 +70,7 @@
             @if (Route::has('seller.orders.index'))
                 <a
                     href="{{ route('seller.orders.index') }}"
-                    class="inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-zinc-200 bg-black hover:bg-white/10 border border-white/15 transition"
+                    class="inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-white/85 bg-black hover:bg-white/10 border border-white/15 transition"
                 >
                     Kembali ke Daftar
                 </a>
@@ -80,7 +80,7 @@
 
     {{-- Notifikasi Auto-Refresh Polling Aktif --}}
     @if ($isPendingPayment)
-        <div id="polling-banner" class="mb-6 rounded-2xl glass-surface bg-amber-950/20 border border-amber-500/30 px-4 py-3 flex items-center justify-between text-xs sm:text-sm text-amber-200">
+        <div id="polling-banner" class="mb-6 rounded-xl glass-surface bg-amber-950/20 border border-amber-500/30 px-4 py-3 flex items-center justify-between text-xs sm:text-sm text-amber-200">
             <div class="flex items-center gap-2.5">
                 <span class="relative flex h-2.5 w-2.5">
                     <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
@@ -94,8 +94,8 @@
 
     {{-- Status Ringkas --}}
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-        <div class="glass-surface rounded-2xl p-4 sm:p-5">
-            <div class="text-xs text-zinc-400">Status Pesanan</div>
+        <div class="glass-surface rounded-xl p-4 sm:p-5">
+            <div class="text-xs text-white/55">Status Pesanan</div>
             <div class="mt-2 flex items-center gap-2">
                 <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium border {{ $orderBadgeClass }}">
                     {{ $orderLabel }}
@@ -103,13 +103,13 @@
             </div>
         </div>
 
-        <div class="glass-surface rounded-2xl p-4 sm:p-5">
-            <div class="text-xs text-zinc-400">Status Pembayaran Gateway DOKU</div>
+        <div class="glass-surface rounded-xl p-4 sm:p-5">
+            <div class="text-xs text-white/55">Status Pembayaran Gateway DOKU</div>
             <div class="mt-2 flex items-center gap-2">
                 <span class="inline-flex items-center rounded-full px-3 py-1 text-xs font-medium border {{ $paymentBadgeClass }}">
                     {{ strtoupper($paymentStatus) }}
                 </span>
-                <span class="text-xs text-zinc-400">Terkonfirmasi</span>
+                <span class="text-xs text-white/55">Terkonfirmasi</span>
             </div>
         </div>
     </div>
@@ -117,17 +117,17 @@
     <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {{-- Kolom Kiri: Item Pesanan & Tindakan --}}
         <div class="lg:col-span-2 space-y-6">
-            <div class="glass-surface rounded-2xl overflow-hidden">
+            <div class="glass-surface rounded-xl overflow-hidden">
                 <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between">
-                    <h2 class="text-sm font-semibold text-zinc-100">Item Pesanan (Snapshot Permanen)</h2>
-                    <span class="text-xs text-zinc-400">{{ count($orderItems) }} item</span>
+                    <h2 class="text-sm font-semibold text-white">Item Pesanan (Snapshot Permanen)</h2>
+                    <span class="text-xs text-white/55">{{ count($orderItems) }} item</span>
                 </div>
 
                 @if (count($orderItems) > 0)
                     <div class="w-full overflow-x-auto">
                         <table class="w-full text-left border-collapse">
                             <thead>
-                                <tr class="border-b border-white/10 bg-white/[0.03] text-xs font-medium text-zinc-400">
+                                <tr class="border-b border-white/10 bg-white/[0.03] text-xs font-medium text-white/55">
                                     <th class="py-3 px-5">Produk &amp; Kondisi</th>
                                     <th class="py-3 px-4">Harga Satuan</th>
                                     <th class="py-3 px-4 text-center">Qty</th>
@@ -152,10 +152,10 @@
                                     @endphp
                                     <tr>
                                         <td class="py-3.5 px-5">
-                                            <div class="font-medium text-zinc-100">{{ $itemName }}</div>
+                                            <div class="font-medium text-white">{{ $itemName }}</div>
                                             <div class="flex flex-wrap items-center gap-2 mt-1 text-xs">
                                                 @if ($itemSku)
-                                                    <span class="font-mono text-zinc-400">{{ $itemSku }}</span>
+                                                    <span class="font-mono text-white/55">{{ $itemSku }}</span>
                                                 @endif
 
                                                 @if ($isItemUsed)
@@ -163,22 +163,22 @@
                                                         Second @if ($itemGrade) — Grade {{ strtoupper((string) $itemGrade) }} @endif
                                                     </span>
                                                     @if ($itemBH)
-                                                        <span class="text-zinc-400 text-[11px]">BH {{ $itemBH }}%</span>
+                                                        <span class="text-white/55 text-[11px]">BH {{ $itemBH }}%</span>
                                                     @endif
                                                 @else
-                                                    <span class="inline-flex items-center rounded-full px-2 py-0.2 text-[11px] font-medium bg-zinc-800 text-zinc-300 border border-white/10">
+                                                    <span class="inline-flex items-center rounded-full px-2 py-0.2 text-[11px] font-medium bg-zinc-800 text-white/75 border border-white/10">
                                                         Baru
                                                     </span>
                                                 @endif
                                             </div>
                                         </td>
-                                        <td class="py-3.5 px-4 whitespace-nowrap text-zinc-300">
+                                        <td class="py-3.5 px-4 whitespace-nowrap text-white/75">
                                             Rp {{ number_format((float) $itemPrice, 0, ',', '.') }}
                                         </td>
-                                        <td class="py-3.5 px-4 whitespace-nowrap text-center text-zinc-300">
+                                        <td class="py-3.5 px-4 whitespace-nowrap text-center text-white/75">
                                             {{ $itemQty }}
                                         </td>
-                                        <td class="py-3.5 px-5 whitespace-nowrap text-right font-medium text-zinc-100">
+                                        <td class="py-3.5 px-5 whitespace-nowrap text-right font-medium text-white">
                                             Rp {{ number_format((float) $itemSubtotal, 0, ',', '.') }}
                                         </td>
                                     </tr>
@@ -187,24 +187,24 @@
                         </table>
                     </div>
                 @else
-                    <div class="p-6 text-xs text-zinc-400">
+                    <div class="p-6 text-xs text-white/55">
                         Rincian item pesanan belum tersedia.
                     </div>
                 @endif
 
                 <div class="px-5 py-4 border-t border-white/10 bg-white/[0.03] flex items-center justify-between">
-                    <span class="text-sm font-medium text-zinc-300">Total Pembayaran</span>
-                    <span class="text-base font-semibold text-zinc-100">
+                    <span class="text-sm font-medium text-white/75">Total Pembayaran</span>
+                    <span class="text-base font-semibold text-white">
                         Rp {{ number_format((float) $totalAmount, 0, ',', '.') }}
                     </span>
                 </div>
             </div>
 
             {{-- Aksi Pemenuhan Pesanan (Fulfillment Actions) --}}
-            <div class="glass-surface rounded-2xl p-5 space-y-5">
+            <div class="glass-surface rounded-xl p-5 space-y-5">
                 <div>
-                    <h2 class="text-sm font-semibold text-zinc-100">Tindakan Pemenuhan Pesanan</h2>
-                    <p class="text-xs text-zinc-400 mt-0.5">
+                    <h2 class="text-sm font-semibold text-white">Tindakan Pemenuhan Pesanan</h2>
+                    <p class="text-xs text-white/55 mt-0.5">
                         Transisi status mengikuti siklus: Dibayar &rarr; Diproses &rarr; Dikirim (wajib kurir &amp; resi).
                     </p>
                 </div>
@@ -228,14 +228,14 @@
                 {{-- Aksi 2: Kirim Pesanan (Wajib Kurir & Resi) --}}
                 @if ($canShip && Route::has('seller.orders.ship'))
                     <div class="pt-3 border-t border-white/10 space-y-4">
-                        <div class="text-xs font-medium text-zinc-200">Kirim Pesanan ke Ekspedisi:</div>
+                        <div class="text-xs font-medium text-white/85">Kirim Pesanan ke Ekspedisi:</div>
                         <form method="POST" action="{{ route('seller.orders.ship', $order->id ?? $order) }}" class="space-y-4">
                             @csrf
                             @method('PATCH')
 
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                 <div>
-                                    <label for="courier_name" class="block text-xs font-medium text-zinc-300 mb-1.5">
+                                    <label for="courier_name" class="block text-xs font-medium text-white/75 mb-1.5">
                                         Nama Kurir Pengiriman <span class="text-rose-400">*</span>
                                     </label>
                                     <input
@@ -245,7 +245,7 @@
                                         value="{{ $courierName }}"
                                         required
                                         placeholder="Contoh: JNE YES, SiCepat BEST, Paxel"
-                                        class="w-full rounded-xl bg-black border @error('courier_name') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400 transition"
+                                        class="w-full rounded-xl bg-black border @error('courier_name') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2 text-sm text-white placeholder-white/35 focus:outline-none focus:border-white/50 transition"
                                     >
                                     @error('courier_name')
                                         <p class="mt-1 text-xs text-rose-400">{{ $message }}</p>
@@ -253,7 +253,7 @@
                                 </div>
 
                                 <div>
-                                    <label for="tracking_number" class="block text-xs font-medium text-zinc-300 mb-1.5">
+                                    <label for="tracking_number" class="block text-xs font-medium text-white/75 mb-1.5">
                                         Nomor Resi Pengiriman <span class="text-rose-400">*</span>
                                     </label>
                                     <input
@@ -263,7 +263,7 @@
                                         value="{{ $trackingNumber }}"
                                         required
                                         placeholder="Contoh: JNE1234567890"
-                                        class="w-full rounded-xl bg-black border @error('tracking_number') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2 text-sm font-mono text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400 transition"
+                                        class="w-full rounded-xl bg-black border @error('tracking_number') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2 text-sm font-mono text-white placeholder-white/35 focus:outline-none focus:border-white/50 transition"
                                     >
                                     @error('tracking_number')
                                         <p class="mt-1 text-xs text-rose-400">{{ $message }}</p>
@@ -306,44 +306,44 @@
 
         {{-- Kolom Kanan: Detail Pembeli, Alamat & Pembayaran --}}
         <div class="space-y-6">
-            <div class="glass-surface rounded-2xl p-5 space-y-2">
-                <h2 class="text-sm font-semibold text-zinc-100 mb-2">Informasi Pembeli</h2>
-                <div class="text-sm font-medium text-zinc-200">{{ $buyerName }}</div>
-                <div class="text-xs text-zinc-400">{{ $buyerEmail }}</div>
-                <div class="text-xs text-zinc-400">{{ $buyerPhone }}</div>
+            <div class="glass-surface rounded-xl p-5 space-y-2">
+                <h2 class="text-sm font-semibold text-white mb-2">Informasi Pembeli</h2>
+                <div class="text-sm font-medium text-white/85">{{ $buyerName }}</div>
+                <div class="text-xs text-white/55">{{ $buyerEmail }}</div>
+                <div class="text-xs text-white/55">{{ $buyerPhone }}</div>
             </div>
 
-            <div class="glass-surface rounded-2xl p-5 space-y-2">
-                <h2 class="text-sm font-semibold text-zinc-100 mb-2">Alamat Pengiriman</h2>
-                <p class="text-sm text-zinc-300 whitespace-pre-line">{{ $shippingAddress }}</p>
+            <div class="glass-surface rounded-xl p-5 space-y-2">
+                <h2 class="text-sm font-semibold text-white mb-2">Alamat Pengiriman</h2>
+                <p class="text-sm text-white/75 whitespace-pre-line">{{ $shippingAddress }}</p>
 
                 @if (!empty($order->courier_name) || !empty($order->courier) || !empty($order->shipping_courier))
-                    <div class="pt-2 text-xs text-zinc-400">
-                        Kurir: <span class="font-medium text-zinc-200">{{ $order->courier_name ?? $order->courier ?? $order->shipping_courier }}</span>
+                    <div class="pt-2 text-xs text-white/55">
+                        Kurir: <span class="font-medium text-white/85">{{ $order->courier_name ?? $order->courier ?? $order->shipping_courier }}</span>
                     </div>
                 @endif
 
                 @if (!empty($order->tracking_number) || !empty($order->resi))
-                    <div class="text-xs text-zinc-400">
-                        Nomor Resi: <span class="font-mono text-zinc-200">{{ $order->tracking_number ?? $order->resi }}</span>
+                    <div class="text-xs text-white/55">
+                        Nomor Resi: <span class="font-mono text-white/85">{{ $order->tracking_number ?? $order->resi }}</span>
                     </div>
                 @endif
             </div>
 
-            <div class="glass-surface rounded-2xl p-5 space-y-2">
-                <h2 class="text-sm font-semibold text-zinc-100 mb-2">Rincian Pembayaran (DOKU Sandbox)</h2>
-                <div class="text-xs text-zinc-400">
-                    Metode: <span class="text-zinc-200">{{ $order->payment_method ?? ($order->payment->method ?? ($order->payment->provider ?? 'DOKU Checkout')) }}</span>
+            <div class="glass-surface rounded-xl p-5 space-y-2">
+                <h2 class="text-sm font-semibold text-white mb-2">Rincian Pembayaran (DOKU Sandbox)</h2>
+                <div class="text-xs text-white/55">
+                    Metode: <span class="text-white/85">{{ $order->payment_method ?? ($order->payment->method ?? ($order->payment->provider ?? 'DOKU Checkout')) }}</span>
                 </div>
-                <div class="text-xs text-zinc-400">
-                    Status: <span class="font-medium text-zinc-200">{{ strtoupper($paymentStatus) }}</span>
+                <div class="text-xs text-white/55">
+                    Status: <span class="font-medium text-white/85">{{ strtoupper($paymentStatus) }}</span>
                 </div>
                 @php
                     $paymentRef = $order->payment_reference ?? ($order->payment->reference ?? ($order->payment->gateway_order_id ?? null));
                 @endphp
                 @if (!empty($paymentRef))
-                    <div class="text-xs text-zinc-400">
-                        Referensi Gateway: <span class="font-mono text-zinc-200">{{ $paymentRef }}</span>
+                    <div class="text-xs text-white/55">
+                        Referensi Gateway: <span class="font-mono text-white/85">{{ $paymentRef }}</span>
                     </div>
                 @endif
             </div>

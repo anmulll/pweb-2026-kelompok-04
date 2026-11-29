@@ -16,18 +16,18 @@
     </x-seller.page-header>
 
     {{-- Pencarian --}}
-    <div class="mb-6 glass-surface rounded-2xl border border-white/10 p-4">
+    <div class="mb-6 glass-surface rounded-xl border border-white/10 p-4">
         <form action="{{ route('seller.categories.index') }}" method="GET" class="flex items-center gap-3 w-full">
             <input
                 type="text"
                 name="search"
                 value="{{ request('search') }}"
                 placeholder="Cari nama kategori..."
-                class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2 text-xs sm:text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-white/30"
+                class="w-full rounded-xl bg-black border border-white/10 px-3.5 py-2 text-xs sm:text-sm text-white placeholder-white/35 focus:outline-none focus:border-white/30"
             >
             <button
                 type="submit"
-                class="inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-zinc-200 bg-black hover:bg-white/10 border border-white/15 transition cursor-pointer"
+                class="inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-white/85 bg-black hover:bg-white/10 border border-white/15 transition cursor-pointer"
             >
                 Cari
             </button>
@@ -38,12 +38,12 @@
         $items = $categories ?? collect();
     @endphp
 
-    <div class="glass-surface rounded-2xl overflow-hidden">
+    <div class="glass-surface rounded-xl overflow-hidden">
         @if ($items->count() > 0)
             <div class="w-full overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="border-b border-white/10 bg-white/[0.03] text-xs font-medium text-zinc-400">
+                        <tr class="border-b border-white/10 bg-white/[0.03] text-xs font-medium text-white/55">
                             <th class="py-3.5 px-4 sm:px-6">Nama Kategori</th>
                             <th class="py-3.5 px-4">Slug</th>
                             <th class="py-3.5 px-4">Jumlah Produk</th>
@@ -58,17 +58,17 @@
                             @endphp
                             <tr class="hover:bg-black/60 transition">
                                 <td class="py-3.5 px-4 sm:px-6">
-                                    <div class="font-medium text-zinc-100">{{ $category->name }}</div>
+                                    <div class="font-medium text-white">{{ $category->name }}</div>
                                     @if (!empty($category->description))
-                                        <div class="text-xs text-zinc-400 line-clamp-1 mt-0.5">{{ $category->description }}</div>
+                                        <div class="text-xs text-white/55 line-clamp-1 mt-0.5">{{ $category->description }}</div>
                                     @endif
                                 </td>
 
-                                <td class="py-3.5 px-4 text-xs text-zinc-400 font-mono">
+                                <td class="py-3.5 px-4 text-xs text-white/55 font-mono">
                                     {{ $category->slug ?? '-' }}
                                 </td>
 
-                                <td class="py-3.5 px-4 text-xs text-zinc-300">
+                                <td class="py-3.5 px-4 text-xs text-white/75">
                                     {{ $category->products_count ?? 0 }} produk
                                 </td>
 
@@ -78,7 +78,7 @@
                                             Aktif
                                         </span>
                                     @else
-                                        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium bg-zinc-800 text-zinc-400 border border-white/10">
+                                        <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium bg-zinc-800 text-white/55 border border-white/10">
                                             Nonaktif
                                         </span>
                                     @endif
@@ -91,7 +91,7 @@
                                                 @csrf
                                                 <button
                                                     type="submit"
-                                                    class="inline-flex items-center justify-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-200 bg-black hover:bg-white/10 border border-white/15 transition cursor-pointer"
+                                                    class="inline-flex items-center justify-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-white/85 bg-black hover:bg-white/10 border border-white/15 transition cursor-pointer"
                                                 >
                                                     {{ $isActive ? 'Nonaktifkan' : 'Aktifkan' }}
                                                 </button>
@@ -101,7 +101,7 @@
                                         @if (Route::has('seller.categories.edit'))
                                             <a
                                                 href="{{ route('seller.categories.edit', $category->id ?? $category) }}"
-                                                class="inline-flex items-center justify-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-200 bg-black hover:bg-white/10 border border-white/15 transition"
+                                                class="inline-flex items-center justify-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-white/85 bg-black hover:bg-white/10 border border-white/15 transition"
                                             >
                                                 Ubah
                                             </a>
@@ -139,8 +139,8 @@
             @endif
         @else
             <div class="px-4 py-14 text-center">
-                <p class="text-sm font-medium text-zinc-200">Belum ada kategori produk</p>
-                <p class="mt-1 text-xs text-zinc-400">
+                <p class="text-sm font-medium text-white/85">Belum ada kategori produk</p>
+                <p class="mt-1 text-xs text-white/55">
                     Tambahkan kategori pertama untuk mulai mengelompokkan produk di katalog iStore.
                 </p>
                 @if (Route::has('seller.categories.create'))

@@ -26,7 +26,7 @@
             @if (Route::has('seller.products.index'))
                 <a
                     href="{{ route('seller.products.index') }}"
-                    class="inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-zinc-200 bg-black hover:bg-white/10 border border-white/15 transition"
+                    class="inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-white/85 bg-black hover:bg-white/10 border border-white/15 transition"
                 >
                     Kembali
                 </a>
@@ -34,7 +34,7 @@
         </x-slot:actions>
     </x-seller.page-header>
 
-    <div class="w-full glass-surface rounded-2xl p-5 sm:p-6">
+    <div class="w-full glass-surface rounded-xl p-5 sm:p-6">
         <form method="POST" action="{{ $formAction }}" enctype="multipart/form-data" class="space-y-6">
             @csrf
             @if ($isEdit)
@@ -44,7 +44,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                 {{-- Nama Produk --}}
                 <div>
-                    <label for="name" class="block text-sm font-medium text-zinc-200">
+                    <label for="name" class="block text-sm font-medium text-white/85">
                         Nama Produk <span class="text-rose-400">*</span>
                     </label>
                     <input
@@ -54,7 +54,7 @@
                         value="{{ old('name', $product->name ?? '') }}"
                         required
                         placeholder="Contoh: iPhone 15 Pro Max 256GB Natural Titanium"
-                        class="mt-1.5 w-full rounded-xl bg-black border @error('name') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400 transition"
+                        class="mt-1.5 w-full rounded-xl bg-black border @error('name') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2.5 text-sm text-white placeholder-white/35 focus:outline-none focus:border-white/50 transition"
                     >
                     @error('name')
                         <p class="mt-1.5 text-xs text-rose-400">{{ $message }}</p>
@@ -63,14 +63,14 @@
 
                 {{-- Kategori --}}
                 <div>
-                    <label for="category_id" class="block text-sm font-medium text-zinc-200">
+                    <label for="category_id" class="block text-sm font-medium text-white/85">
                         Kategori <span class="text-rose-400">*</span>
                     </label>
                     <select
                         id="category_id"
                         name="category_id"
                         required
-                        class="mt-1.5 w-full rounded-xl bg-black border @error('category_id') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2.5 text-sm text-zinc-100 focus:outline-none focus:border-zinc-400 transition"
+                        class="mt-1.5 w-full rounded-xl bg-black border @error('category_id') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-white/50 transition"
                     >
                         <option value="">Pilih kategori</option>
                         @foreach ($categoryOptions as $category)
@@ -89,7 +89,7 @@
 
                 {{-- SKU --}}
                 <div>
-                    <label for="sku" class="block text-sm font-medium text-zinc-200">
+                    <label for="sku" class="block text-sm font-medium text-white/85">
                         SKU (Kode Unik) <span class="text-rose-400">*</span>
                     </label>
                     <input
@@ -99,9 +99,9 @@
                         value="{{ old('sku', $product->sku ?? '') }}"
                         required
                         placeholder="Contoh: IP15PM-256-NAT-001"
-                        class="mt-1.5 w-full rounded-xl bg-black border @error('sku') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2.5 text-sm font-mono text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400 transition"
+                        class="mt-1.5 w-full rounded-xl bg-black border @error('sku') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2.5 text-sm font-mono text-white placeholder-white/35 focus:outline-none focus:border-white/50 transition"
                     >
-                    <p class="mt-1 text-[11px] text-zinc-400">1 unit Second wajib memiliki 1 kode SKU individual unik.</p>
+                    <p class="mt-1 text-[11px] text-white/55">1 unit Second wajib memiliki 1 kode SKU individual unik.</p>
                     @error('sku')
                         <p class="mt-1 text-xs text-rose-400">{{ $message }}</p>
                     @enderror
@@ -109,7 +109,7 @@
 
                 {{-- Model --}}
                 <div>
-                    <label for="model" class="block text-sm font-medium text-zinc-200">
+                    <label for="model" class="block text-sm font-medium text-white/85">
                         Model Perangkat <span class="text-rose-400">*</span>
                     </label>
                     <input
@@ -119,7 +119,7 @@
                         value="{{ old('model', $product->model ?? '') }}"
                         required
                         placeholder="Contoh: A3106 / MacBook Pro M3 Pro"
-                        class="mt-1.5 w-full rounded-xl bg-black border @error('model') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400 transition"
+                        class="mt-1.5 w-full rounded-xl bg-black border @error('model') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2.5 text-sm text-white placeholder-white/35 focus:outline-none focus:border-white/50 transition"
                     >
                     @error('model')
                         <p class="mt-1.5 text-xs text-rose-400">{{ $message }}</p>
@@ -128,7 +128,7 @@
 
                 {{-- Kapasitas Penyimpanan --}}
                 <div>
-                    <label for="storage" class="block text-sm font-medium text-zinc-200">
+                    <label for="storage" class="block text-sm font-medium text-white/85">
                         Kapasitas Penyimpanan
                     </label>
                     <input
@@ -137,7 +137,7 @@
                         name="storage"
                         value="{{ old('storage', $product->storage ?? '') }}"
                         placeholder="Contoh: 256GB, 512GB"
-                        class="mt-1.5 w-full rounded-xl bg-black border @error('storage') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400 transition"
+                        class="mt-1.5 w-full rounded-xl bg-black border @error('storage') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2.5 text-sm text-white placeholder-white/35 focus:outline-none focus:border-white/50 transition"
                     >
                     @error('storage')
                         <p class="mt-1.5 text-xs text-rose-400">{{ $message }}</p>
@@ -146,7 +146,7 @@
 
                 {{-- Warna --}}
                 <div>
-                    <label for="color" class="block text-sm font-medium text-zinc-200">
+                    <label for="color" class="block text-sm font-medium text-white/85">
                         Warna Perangkat
                     </label>
                     <input
@@ -155,7 +155,7 @@
                         name="color"
                         value="{{ old('color', $product->color ?? '') }}"
                         placeholder="Contoh: Natural Titanium, Space Black"
-                        class="mt-1.5 w-full rounded-xl bg-black border @error('color') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400 transition"
+                        class="mt-1.5 w-full rounded-xl bg-black border @error('color') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2.5 text-sm text-white placeholder-white/35 focus:outline-none focus:border-white/50 transition"
                     >
                     @error('color')
                         <p class="mt-1.5 text-xs text-rose-400">{{ $message }}</p>
@@ -164,14 +164,14 @@
 
                 {{-- Kondisi --}}
                 <div>
-                    <label for="condition" class="block text-sm font-medium text-zinc-200">
+                    <label for="condition" class="block text-sm font-medium text-white/85">
                         Kondisi Perangkat <span class="text-rose-400">*</span>
                     </label>
                     <select
                         id="condition"
                         name="condition"
                         required
-                        class="mt-1.5 w-full rounded-xl bg-black border @error('condition') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2.5 text-sm text-zinc-100 focus:outline-none focus:border-zinc-400 transition"
+                        class="mt-1.5 w-full rounded-xl bg-black border @error('condition') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-white/50 transition"
                     >
                         <option value="new" @selected(!$isUsed)>Baru (Segel Pabrik / Brand New)</option>
                         <option value="used" @selected($isUsed)>Second (Unit Terinspeksi)</option>
@@ -183,7 +183,7 @@
 
                 {{-- Harga --}}
                 <div>
-                    <label for="price" class="block text-sm font-medium text-zinc-200">
+                    <label for="price" class="block text-sm font-medium text-white/85">
                         Harga (Rp) <span class="text-rose-400">*</span>
                     </label>
                     <input
@@ -195,7 +195,7 @@
                         value="{{ old('price', isset($product->price) ? (int) $product->price : '') }}"
                         required
                         placeholder="Contoh: 21999000"
-                        class="mt-1.5 w-full rounded-xl bg-black border @error('price') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400 transition"
+                        class="mt-1.5 w-full rounded-xl bg-black border @error('price') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2.5 text-sm text-white placeholder-white/35 focus:outline-none focus:border-white/50 transition"
                     >
                     @error('price')
                         <p class="mt-1.5 text-xs text-rose-400">{{ $message }}</p>
@@ -204,7 +204,7 @@
 
                 {{-- Stok --}}
                 <div>
-                    <label for="stock" class="block text-sm font-medium text-zinc-200">
+                    <label for="stock" class="block text-sm font-medium text-white/85">
                         Stok Tersedia <span class="text-rose-400">*</span>
                     </label>
                     <input
@@ -215,9 +215,9 @@
                         step="1"
                         value="{{ old('stock', $product->stock ?? ($isUsed ? 1 : 0)) }}"
                         required
-                        class="mt-1.5 w-full rounded-xl bg-black border @error('stock') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400 transition"
+                        class="mt-1.5 w-full rounded-xl bg-black border @error('stock') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2.5 text-sm text-white placeholder-white/35 focus:outline-none focus:border-white/50 transition"
                     >
-                    <p id="stock-hint" class="mt-1 text-[11px] text-zinc-400">
+                    <p id="stock-hint" class="mt-1 text-[11px] text-white/55">
                         {{ $isUsed ? 'Unit Second individual dibatasi stok 0 atau 1.' : 'Jumlah unit baru yang tersedia di gudang.' }}
                     </p>
                     @error('stock')
@@ -227,7 +227,7 @@
 
                 {{-- Unggah Gambar --}}
                 <div>
-                    <label for="image" class="block text-sm font-medium text-zinc-200">
+                    <label for="image" class="block text-sm font-medium text-white/85">
                         Foto Produk {{ $isEdit ? '(opsional jika tidak diganti)' : '' }}
                     </label>
                     <input
@@ -235,7 +235,7 @@
                         id="image"
                         name="image"
                         accept="image/*"
-                        class="mt-1.5 block w-full rounded-xl bg-black border @error('image') border-rose-500/70 @else border-white/15 @enderror px-3 py-2 text-xs sm:text-sm text-zinc-300 file:mr-3 file:rounded-lg file:border-0 file:bg-zinc-800 file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-zinc-100 hover:file:bg-zinc-700 transition"
+                        class="mt-1.5 block w-full rounded-xl bg-black border @error('image') border-rose-500/70 @else border-white/15 @enderror px-3 py-2 text-xs sm:text-sm text-white/75 file:mr-3 file:rounded-lg file:border-0 file:bg-zinc-800 file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-white hover:file:bg-zinc-700 transition"
                     >
                     @error('image')
                         <p class="mt-1.5 text-xs text-rose-400">{{ $message }}</p>
@@ -248,19 +248,19 @@
                                 alt="{{ $product->name }}"
                                 class="h-12 w-12 rounded-lg object-cover border border-white/10"
                             >
-                            <span class="text-xs text-zinc-400">Foto saat ini terpasang</span>
+                            <span class="text-xs text-white/55">Foto saat ini terpasang</span>
                         </div>
                     @endif
                 </div>
             </div>
 
             {{-- Panel Inspeksi Unit Second (Wajib untuk Unit Second) --}}
-            <div id="used-inspection-panel" class="rounded-2xl border border-amber-500/30 bg-amber-950/10 p-5 space-y-5 {{ $isUsed ? '' : 'hidden' }}">
+            <div id="used-inspection-panel" class="rounded-xl border border-amber-500/30 bg-amber-950/10 p-5 space-y-5 {{ $isUsed ? '' : 'hidden' }}">
                 <div class="border-b border-amber-500/20 pb-3">
                     <h3 class="text-sm font-semibold text-amber-300 flex items-center gap-2">
                         <span>Panel Inspeksi Unit Second</span>
                     </h3>
-                    <p class="text-xs text-zinc-400 mt-1">
+                    <p class="text-xs text-white/55 mt-1">
                         Sesuai standar iStore, unit Second wajib memiliki data inspeksi fisik, baterai, fungsi, kelengkapan, dan garansi sebelum diaktifkan.
                     </p>
                 </div>
@@ -268,7 +268,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
                     {{-- Grade Fisik --}}
                     <div>
-                        <label for="condition_grade" class="block text-xs font-medium text-zinc-300">
+                        <label for="condition_grade" class="block text-xs font-medium text-white/75">
                             Grade Fisik <span class="text-rose-400">*</span>
                         </label>
                         @php
@@ -278,7 +278,7 @@
                         <select
                             id="condition_grade"
                             name="condition_grade"
-                            class="mt-1.5 w-full rounded-xl bg-black border @error('condition_grade') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2 text-sm text-zinc-100 focus:outline-none focus:border-zinc-400 transition"
+                            class="mt-1.5 w-full rounded-xl bg-black border @error('condition_grade') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2 text-sm text-white focus:outline-none focus:border-white/50 transition"
                         >
                             <option value="A" @selected($selectedGrade === 'A')>Grade A — Mulus Sempurna (Like New)</option>
                             <option value="B" @selected($selectedGrade === 'B')>Grade B — Baret Halus Wajar</option>
@@ -291,7 +291,7 @@
 
                     {{-- Kesehatan Baterai (Battery Health) --}}
                     <div>
-                        <label for="battery_health" class="block text-xs font-medium text-zinc-300">
+                        <label for="battery_health" class="block text-xs font-medium text-white/75">
                             Kesehatan Baterai (BH %)
                         </label>
                         <input
@@ -302,7 +302,7 @@
                             max="100"
                             value="{{ old('battery_health', $product->battery_health ?? '') }}"
                             placeholder="Contoh: 92"
-                            class="mt-1.5 w-full rounded-xl bg-black border @error('battery_health') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400 transition"
+                            class="mt-1.5 w-full rounded-xl bg-black border @error('battery_health') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2 text-sm text-white placeholder-white/35 focus:outline-none focus:border-white/50 transition"
                         >
                         @error('battery_health')
                             <p class="mt-1 text-xs text-rose-400">{{ $message }}</p>
@@ -311,7 +311,7 @@
 
                     {{-- Status Fungsi --}}
                     <div>
-                        <label for="functional_status" class="block text-xs font-medium text-zinc-300">
+                        <label for="functional_status" class="block text-xs font-medium text-white/75">
                             Status Fungsional <span class="text-rose-400">*</span>
                         </label>
                         @php
@@ -321,7 +321,7 @@
                         <select
                             id="functional_status"
                             name="functional_status"
-                            class="mt-1.5 w-full rounded-xl bg-black border @error('functional_status') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2 text-sm text-zinc-100 focus:outline-none focus:border-zinc-400 transition"
+                            class="mt-1.5 w-full rounded-xl bg-black border @error('functional_status') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2 text-sm text-white focus:outline-none focus:border-white/50 transition"
                         >
                             <option value="normal" @selected(in_array(strtolower($selectedFunc), ['normal', 'semua normal'], true))>Normal — Seluruh Fitur Berfungsi</option>
                             <option value="minus" @selected(in_array(strtolower($selectedFunc), ['minus', 'ada minus'], true))>Minus — Ada Kendala Fungsi</option>
@@ -338,7 +338,7 @@
                 <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                     {{-- Kelengkapan --}}
                     <div>
-                        <label for="included_accessories" class="block text-xs font-medium text-zinc-300">
+                        <label for="included_accessories" class="block text-xs font-medium text-white/75">
                             Kelengkapan Aksesori
                         </label>
                         <input
@@ -347,7 +347,7 @@
                             name="included_accessories"
                             value="{{ old('included_accessories', $product->included_accessories ?? ($product->accessories ?? '')) }}"
                             placeholder="Contoh: Fullset Box Original + Kabel USB-C"
-                            class="mt-1.5 w-full rounded-xl bg-black border @error('included_accessories') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400 transition"
+                            class="mt-1.5 w-full rounded-xl bg-black border @error('included_accessories') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2 text-sm text-white placeholder-white/35 focus:outline-none focus:border-white/50 transition"
                         >
                         @error('included_accessories')
                             <p class="mt-1 text-xs text-rose-400">{{ $message }}</p>
@@ -356,7 +356,7 @@
 
                     {{-- Garansi --}}
                     <div>
-                        <label for="warranty_info" class="block text-xs font-medium text-zinc-300">
+                        <label for="warranty_info" class="block text-xs font-medium text-white/75">
                             Informasi Garansi
                         </label>
                         <input
@@ -365,7 +365,7 @@
                             name="warranty_info"
                             value="{{ old('warranty_info', $product->warranty_info ?? '') }}"
                             placeholder="Contoh: Garansi Resmi iBox s.d. Okt 2027 / Garansi Toko 30 Hari"
-                            class="mt-1.5 w-full rounded-xl bg-black border @error('warranty_info') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400 transition"
+                            class="mt-1.5 w-full rounded-xl bg-black border @error('warranty_info') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2 text-sm text-white placeholder-white/35 focus:outline-none focus:border-white/50 transition"
                         >
                         @error('warranty_info')
                             <p class="mt-1 text-xs text-rose-400">{{ $message }}</p>
@@ -375,7 +375,7 @@
 
                 {{-- Catatan Minus / Kekurangan Fisik --}}
                 <div>
-                    <label for="defect_notes" class="block text-xs font-medium text-zinc-300">
+                    <label for="defect_notes" class="block text-xs font-medium text-white/75">
                         Catatan Kekurangan Fisik &amp; Fungsi
                     </label>
                     <textarea
@@ -383,7 +383,7 @@
                         name="defect_notes"
                         rows="2"
                         placeholder="Contoh: Baret halus di sudut bezel kanan bawah, layar bebas gores, Face ID dan True Tone aktif sempurna."
-                        class="mt-1.5 w-full rounded-xl bg-black border @error('defect_notes') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400 transition"
+                        class="mt-1.5 w-full rounded-xl bg-black border @error('defect_notes') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2 text-sm text-white placeholder-white/35 focus:outline-none focus:border-white/50 transition"
                     >{{ old('defect_notes', $product->defect_notes ?? '') }}</textarea>
                     @error('defect_notes')
                         <p class="mt-1 text-xs text-rose-400">{{ $message }}</p>
@@ -393,7 +393,7 @@
 
             {{-- Deskripsi Produk Umum --}}
             <div>
-                <label for="description" class="block text-sm font-medium text-zinc-200">
+                <label for="description" class="block text-sm font-medium text-white/85">
                     Deskripsi &amp; Spesifikasi Produk
                 </label>
                 <textarea
@@ -401,7 +401,7 @@
                     name="description"
                     rows="4"
                     placeholder="Tuliskan kapasitas penyimpanan, chipset prosesor, warna bodi, dan spesifikasi penting lainnya."
-                    class="mt-1.5 w-full rounded-xl bg-black border @error('description') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400 transition"
+                    class="mt-1.5 w-full rounded-xl bg-black border @error('description') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2.5 text-sm text-white placeholder-white/35 focus:outline-none focus:border-white/50 transition"
                 >{{ old('description', $product->description ?? '') }}</textarea>
                 @error('description')
                     <p class="mt-1.5 text-xs text-rose-400">{{ $message }}</p>
@@ -416,9 +416,9 @@
                         name="is_active"
                         value="1"
                         @checked((bool) old('is_active', $product->is_active ?? true))
-                        class="h-4 w-4 rounded border-white/20 bg-black text-zinc-100 focus:ring-0"
+                        class="h-4 w-4 rounded border-white/20 bg-black text-white focus:ring-0"
                     >
-                    <span class="text-sm text-zinc-200">Tayangkan produk ini di katalog toko</span>
+                    <span class="text-sm text-white/85">Tayangkan produk ini di katalog toko</span>
                 </label>
                 @error('is_active')
                     <p class="mt-1.5 text-xs text-rose-400">{{ $message }}</p>
@@ -430,7 +430,7 @@
                 @if (Route::has('seller.products.index'))
                     <a
                         href="{{ route('seller.products.index') }}"
-                        class="inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-zinc-300 bg-black hover:bg-white/10 border border-white/15 transition"
+                        class="inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-white/75 bg-black hover:bg-white/10 border border-white/15 transition"
                     >
                         Batal
                     </a>

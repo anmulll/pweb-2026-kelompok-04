@@ -33,7 +33,7 @@
             @if (Route::has('seller.promotions.index'))
                 <a
                     href="{{ route('seller.promotions.index') }}"
-                    class="inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-zinc-200 bg-black hover:bg-white/10 border border-white/15 transition"
+                    class="inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-white/85 bg-black hover:bg-white/10 border border-white/15 transition"
                 >
                     Kembali
                 </a>
@@ -41,7 +41,7 @@
         </x-slot:actions>
     </x-seller.page-header>
 
-    <div class="w-full glass-surface rounded-2xl p-5 sm:p-6">
+    <div class="w-full glass-surface rounded-xl p-5 sm:p-6">
         <form method="POST" action="{{ $formAction }}" enctype="multipart/form-data" class="space-y-6">
             @csrf
             @if ($isEdit)
@@ -51,7 +51,7 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                 {{-- Nama Promosi --}}
                 <div class="md:col-span-2">
-                    <label for="title" class="block text-sm font-medium text-zinc-200">
+                    <label for="title" class="block text-sm font-medium text-white/85">
                         Judul Promosi <span class="text-rose-400">*</span>
                     </label>
                     <input
@@ -61,7 +61,7 @@
                         value="{{ old('title', $promotion->title ?? ($promotion->name ?? '')) }}"
                         required
                         placeholder="Contoh: Promo Akhir Tahun — Potongan Harga iPhone &amp; MacBook"
-                        class="mt-1.5 w-full rounded-xl bg-black border @error('title') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400 transition"
+                        class="mt-1.5 w-full rounded-xl bg-black border @error('title') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2.5 text-sm text-white placeholder-white/35 focus:outline-none focus:border-white/50 transition"
                     >
                     @error('title')
                         <p class="mt-1.5 text-xs text-rose-400">{{ $message }}</p>
@@ -70,7 +70,7 @@
 
                 {{-- Slug URL --}}
                 <div class="md:col-span-2">
-                    <label for="slug" class="block text-sm font-medium text-zinc-200">
+                    <label for="slug" class="block text-sm font-medium text-white/85">
                         Slug URL
                     </label>
                     <input
@@ -79,7 +79,7 @@
                         name="slug"
                         value="{{ old('slug', $promotion->slug ?? '') }}"
                         placeholder="Contoh: promo-spesial-akhir-tahun (kosongkan jika dibuat otomatis)"
-                        class="mt-1.5 w-full rounded-xl bg-black border @error('slug') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2.5 text-sm font-mono text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400 transition"
+                        class="mt-1.5 w-full rounded-xl bg-black border @error('slug') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2.5 text-sm font-mono text-white placeholder-white/35 focus:outline-none focus:border-white/50 transition"
                     >
                     @error('slug')
                         <p class="mt-1.5 text-xs text-rose-400">{{ $message }}</p>
@@ -88,7 +88,7 @@
 
                 {{-- Tanggal Mulai --}}
                 <div>
-                    <label for="start_date" class="block text-sm font-medium text-zinc-200">
+                    <label for="start_date" class="block text-sm font-medium text-white/85">
                         Tanggal Mulai <span class="text-rose-400">*</span>
                     </label>
                     <input
@@ -97,7 +97,7 @@
                         name="start_date"
                         value="{{ $formattedStart }}"
                         required
-                        class="mt-1.5 w-full rounded-xl bg-black border @error('start_date') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2.5 text-sm text-zinc-100 focus:outline-none focus:border-zinc-400 transition"
+                        class="mt-1.5 w-full rounded-xl bg-black border @error('start_date') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-white/50 transition"
                     >
                     @error('start_date')
                         <p class="mt-1.5 text-xs text-rose-400">{{ $message }}</p>
@@ -106,7 +106,7 @@
 
                 {{-- Tanggal Akhir --}}
                 <div>
-                    <label for="end_date" class="block text-sm font-medium text-zinc-200">
+                    <label for="end_date" class="block text-sm font-medium text-white/85">
                         Tanggal Berakhir <span class="text-rose-400">*</span>
                     </label>
                     <input
@@ -115,7 +115,7 @@
                         name="end_date"
                         value="{{ $formattedEnd }}"
                         required
-                        class="mt-1.5 w-full rounded-xl bg-black border @error('end_date') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2.5 text-sm text-zinc-100 focus:outline-none focus:border-zinc-400 transition"
+                        class="mt-1.5 w-full rounded-xl bg-black border @error('end_date') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-white/50 transition"
                     >
                     @error('end_date')
                         <p class="mt-1.5 text-xs text-rose-400">{{ $message }}</p>
@@ -124,7 +124,7 @@
 
                 {{-- Banner / Gambar Promosi --}}
                 <div class="md:col-span-2">
-                    <label for="image" class="block text-sm font-medium text-zinc-200">
+                    <label for="image" class="block text-sm font-medium text-white/85">
                         Banner Promosi {{ $isEdit ? '(opsional jika tidak diganti)' : '' }}
                     </label>
                     <input
@@ -132,7 +132,7 @@
                         id="image"
                         name="image"
                         accept="image/*"
-                        class="mt-1.5 block w-full rounded-xl bg-black border @error('image') border-rose-500/70 @else border-white/15 @enderror px-3 py-2 text-xs sm:text-sm text-zinc-300 file:mr-3 file:rounded-lg file:border-0 file:bg-zinc-800 file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-zinc-100 hover:file:bg-zinc-700 transition"
+                        class="mt-1.5 block w-full rounded-xl bg-black border @error('image') border-rose-500/70 @else border-white/15 @enderror px-3 py-2 text-xs sm:text-sm text-white/75 file:mr-3 file:rounded-lg file:border-0 file:bg-zinc-800 file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-white hover:file:bg-zinc-700 transition"
                     >
                     @error('image')
                         <p class="mt-1.5 text-xs text-rose-400">{{ $message }}</p>
@@ -145,7 +145,7 @@
                                 alt="{{ $promotion->name ?? 'Banner' }}"
                                 class="h-16 w-32 rounded-lg object-cover border border-white/10"
                             >
-                            <span class="text-xs text-zinc-400">Banner saat ini terpasang</span>
+                            <span class="text-xs text-white/55">Banner saat ini terpasang</span>
                         </div>
                     @endif
                 </div>
@@ -153,7 +153,7 @@
 
             {{-- Keterangan / Deskripsi Promosi --}}
             <div>
-                <label for="description" class="block text-sm font-medium text-zinc-200">
+                <label for="description" class="block text-sm font-medium text-white/85">
                     Keterangan &amp; Syarat Promosi
                 </label>
                 <textarea
@@ -161,7 +161,7 @@
                     name="description"
                     rows="3"
                     placeholder="Tuliskan informasi ringkas mengenai cakupan promosi atau syarat pembelian."
-                    class="mt-1.5 w-full rounded-xl bg-black border @error('description') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2.5 text-sm text-zinc-100 placeholder-zinc-500 focus:outline-none focus:border-zinc-400 transition"
+                    class="mt-1.5 w-full rounded-xl bg-black border @error('description') border-rose-500/70 @else border-white/15 @enderror px-3.5 py-2.5 text-sm text-white placeholder-white/35 focus:outline-none focus:border-white/50 transition"
                 >{{ old('description', $promotion->description ?? '') }}</textarea>
                 @error('description')
                     <p class="mt-1.5 text-xs text-rose-400">{{ $message }}</p>
@@ -176,9 +176,9 @@
                         name="is_active"
                         value="1"
                         @checked((bool) old('is_active', $promotion->is_active ?? true))
-                        class="h-4 w-4 rounded border-white/20 bg-black text-zinc-100 focus:ring-0"
+                        class="h-4 w-4 rounded border-white/20 bg-black text-white focus:ring-0"
                     >
-                    <span class="text-sm text-zinc-200">Tayangkan promosi ini di beranda selama periode tanggal berlaku</span>
+                    <span class="text-sm text-white/85">Tayangkan promosi ini di beranda selama periode tanggal berlaku</span>
                 </label>
                 @error('is_active')
                     <p class="mt-1.5 text-xs text-rose-400">{{ $message }}</p>
@@ -190,7 +190,7 @@
                 @if (Route::has('seller.promotions.index'))
                     <a
                         href="{{ route('seller.promotions.index') }}"
-                        class="inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-zinc-300 bg-black hover:bg-white/10 border border-white/15 transition"
+                        class="inline-flex items-center justify-center rounded-xl px-4 py-2 text-xs sm:text-sm font-medium text-white/75 bg-black hover:bg-white/10 border border-white/15 transition"
                     >
                         Batal
                     </a>

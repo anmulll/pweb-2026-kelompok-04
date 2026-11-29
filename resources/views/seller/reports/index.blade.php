@@ -33,14 +33,14 @@
     </x-seller.page-header>
 
     {{-- Filter Rentang Tanggal --}}
-    <div class="glass-surface rounded-2xl p-4 sm:p-5 mb-6">
+    <div class="glass-surface rounded-xl p-4 sm:p-5 mb-6">
         <form
             method="GET"
             action="{{ Route::has('seller.reports.index') ? route('seller.reports.index') : url()->current() }}"
             class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end"
         >
             <div>
-                <label for="start_date" class="block text-xs font-medium text-zinc-400 mb-1.5">
+                <label for="start_date" class="block text-xs font-medium text-white/55 mb-1.5">
                     Tanggal Mulai
                 </label>
                 <input
@@ -48,12 +48,12 @@
                     id="start_date"
                     name="start_date"
                     value="{{ $startDate }}"
-                    class="w-full rounded-xl bg-black border border-white/15 px-3.5 py-2 text-sm text-zinc-100 focus:outline-none focus:border-zinc-400 transition"
+                    class="w-full rounded-xl bg-black border border-white/15 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-white/50 transition"
                 >
             </div>
 
             <div>
-                <label for="end_date" class="block text-xs font-medium text-zinc-400 mb-1.5">
+                <label for="end_date" class="block text-xs font-medium text-white/55 mb-1.5">
                     Tanggal Akhir
                 </label>
                 <input
@@ -61,7 +61,7 @@
                     id="end_date"
                     name="end_date"
                     value="{{ $endDate }}"
-                    class="w-full rounded-xl bg-black border border-white/15 px-3.5 py-2 text-sm text-zinc-100 focus:outline-none focus:border-zinc-400 transition"
+                    class="w-full rounded-xl bg-black border border-white/15 px-3.5 py-2 text-sm text-white focus:outline-none focus:border-white/50 transition"
                 >
             </div>
 
@@ -76,7 +76,7 @@
                 @if ($startDate !== '' || $endDate !== '')
                     <a
                         href="{{ Route::has('seller.reports.index') ? route('seller.reports.index') : url()->current() }}"
-                        class="inline-flex items-center justify-center rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium text-zinc-300 bg-black hover:bg-white/10 border border-white/15 transition"
+                        class="inline-flex items-center justify-center rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium text-white/75 bg-black hover:bg-white/10 border border-white/15 transition"
                     >
                         Reset
                     </a>
@@ -86,19 +86,19 @@
     </div>
 
     {{-- Catatan Kebijakan Perhitungan Omzet --}}
-    <div class="mb-6 rounded-2xl glass-surface bg-[#0a0a0a] border border-white/15 px-4 py-3.5 text-xs sm:text-sm text-zinc-300">
-        <strong class="font-medium text-zinc-100">Catatan Perhitungan Omzet:</strong>
+    <div class="mb-6 rounded-xl glass-surface bg-[#0a0a0a] border border-white/15 px-4 py-3.5 text-xs sm:text-sm text-white/75">
+        <strong class="font-medium text-white">Catatan Perhitungan Omzet:</strong>
         Laporan ini hanya menghitung pesanan yang sudah lunas (<strong class="font-semibold text-emerald-300">Paid</strong>). Pesanan yang masih menunggu pembayaran, kedaluwarsa, atau dibatalkan tidak dimasukkan ke dalam total omzet.
     </div>
 
     {{-- Ringkasan Omzet Terverifikasi --}}
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-        <div class="glass-surface rounded-2xl p-5">
-            <div class="text-xs font-medium text-zinc-400">Omzet Terverifikasi (Paid)</div>
-            <div class="mt-2 text-2xl font-semibold tracking-tight text-zinc-100">
+        <div class="glass-surface rounded-xl p-5">
+            <div class="text-xs font-medium text-white/55">Omzet Terverifikasi (Paid)</div>
+            <div class="mt-2 text-2xl font-semibold tracking-tight text-white">
                 Rp {{ number_format((float) $verifiedRevenue, 0, ',', '.') }}
             </div>
-            <p class="mt-1 text-xs text-zinc-400">
+            <p class="mt-1 text-xs text-white/55">
                 Periode:
                 {{ $startDate !== '' ? \Illuminate\Support\Carbon::parse($startDate)->format('d M Y') : 'Awal' }}
                 —
@@ -106,28 +106,28 @@
             </p>
         </div>
 
-        <div class="glass-surface rounded-2xl p-5">
-            <div class="text-xs font-medium text-zinc-400">Jumlah Transaksi Terverifikasi (Paid)</div>
-            <div class="mt-2 text-2xl font-semibold tracking-tight text-zinc-100">
+        <div class="glass-surface rounded-xl p-5">
+            <div class="text-xs font-medium text-white/55">Jumlah Transaksi Terverifikasi (Paid)</div>
+            <div class="mt-2 text-2xl font-semibold tracking-tight text-white">
                 {{ number_format((int) $paidOrdersCount, 0, ',', '.') }}
             </div>
-            <p class="mt-1 text-xs text-zinc-400">
+            <p class="mt-1 text-xs text-white/55">
                 Total pesanan yang sudah lunas
             </p>
         </div>
     </div>
 
     {{-- Tabel Rincian Transaksi Terverifikasi --}}
-    <div class="glass-surface rounded-2xl overflow-hidden">
+    <div class="glass-surface rounded-xl overflow-hidden">
         <div class="px-5 py-4 border-b border-white/10 flex items-center justify-between">
-            <h2 class="text-sm font-semibold text-zinc-100">Rincian Transaksi Terverifikasi (Paid)</h2>
+            <h2 class="text-sm font-semibold text-white">Rincian Transaksi Terverifikasi (Paid)</h2>
         </div>
 
         @if ($items->count() > 0)
             <div class="w-full overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="border-b border-white/10 bg-white/[0.03] text-xs font-medium text-zinc-400">
+                        <tr class="border-b border-white/10 bg-white/[0.03] text-xs font-medium text-white/55">
                             <th class="py-3.5 px-4 sm:px-6">Nomor Pesanan</th>
                             <th class="py-3.5 px-4">Tanggal</th>
                             <th class="py-3.5 px-4">Pembeli</th>
@@ -146,15 +146,15 @@
                                 $statusLabel = $rawStatus instanceof \BackedEnum ? $rawStatus->value : (string) $rawStatus;
                             @endphp
                             <tr class="hover:bg-black/60 transition">
-                                <td class="py-3.5 px-4 sm:px-6 whitespace-nowrap font-mono text-xs text-zinc-100">
+                                <td class="py-3.5 px-4 sm:px-6 whitespace-nowrap font-mono text-xs text-white">
                                     {{ $orderCode }}
                                 </td>
 
-                                <td class="py-3.5 px-4 whitespace-nowrap text-xs text-zinc-300">
+                                <td class="py-3.5 px-4 whitespace-nowrap text-xs text-white/75">
                                     {{ $txDate ? \Illuminate\Support\Carbon::parse($txDate)->format('d M Y H:i') : '-' }}
                                 </td>
 
-                                <td class="py-3.5 px-4 whitespace-nowrap text-zinc-200">
+                                <td class="py-3.5 px-4 whitespace-nowrap text-white/85">
                                     {{ $buyerName }}
                                 </td>
 
@@ -164,7 +164,7 @@
                                     </span>
                                 </td>
 
-                                <td class="py-3.5 px-4 sm:px-6 whitespace-nowrap text-right font-medium text-zinc-100">
+                                <td class="py-3.5 px-4 sm:px-6 whitespace-nowrap text-right font-medium text-white">
                                     Rp {{ number_format((float) $amount, 0, ',', '.') }}
                                 </td>
                             </tr>
@@ -180,8 +180,8 @@
             @endif
         @else
             <div class="px-4 py-14 text-center">
-                <p class="text-sm font-medium text-zinc-200">Belum ada transaksi Paid pada periode ini</p>
-                <p class="mt-1 text-xs text-zinc-400">
+                <p class="text-sm font-medium text-white/85">Belum ada transaksi Paid pada periode ini</p>
+                <p class="mt-1 text-xs text-white/55">
                     Ubah rentang tanggal filter di atas untuk melihat data penjualan terverifikasi lainnya.
                 </p>
             </div>

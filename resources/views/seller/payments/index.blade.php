@@ -11,12 +11,12 @@
             : (Route::has('seller.payments.inquiry') ? 'seller.payments.inquiry' : null);
     @endphp
 
-    <div class="glass-surface rounded-2xl overflow-hidden">
+    <div class="glass-surface rounded-xl overflow-hidden">
         @if ($items->count() > 0)
             <div class="w-full overflow-x-auto">
                 <table class="w-full text-left border-collapse">
                     <thead>
-                        <tr class="border-b border-white/10 bg-white/[0.03] text-xs font-medium text-zinc-400">
+                        <tr class="border-b border-white/10 bg-white/[0.03] text-xs font-medium text-white/55">
                             <th class="py-3.5 px-4 sm:px-6">Referensi &amp; Pesanan</th>
                             <th class="py-3.5 px-4">Metode</th>
                             <th class="py-3.5 px-4">Nominal</th>
@@ -39,24 +39,24 @@
                             @endphp
                             <tr class="hover:bg-black/60 transition">
                                 <td class="py-3.5 px-4 sm:px-6 whitespace-nowrap">
-                                    <div class="font-mono text-xs font-medium text-zinc-100">{{ $referenceCode }}</div>
-                                    <div class="text-xs text-zinc-400 mt-0.5">Pesanan: {{ $orderRef }}</div>
+                                    <div class="font-mono text-xs font-medium text-white">{{ $referenceCode }}</div>
+                                    <div class="text-xs text-white/55 mt-0.5">Pesanan: {{ $orderRef }}</div>
                                 </td>
 
-                                <td class="py-3.5 px-4 whitespace-nowrap text-zinc-300">
+                                <td class="py-3.5 px-4 whitespace-nowrap text-white/75">
                                     {{ $payment->method ?? ($payment->payment_method ?? ($payment->channel ?? ($payment->provider ?? '-'))) }}
                                 </td>
 
-                                <td class="py-3.5 px-4 whitespace-nowrap font-medium text-zinc-100">
+                                <td class="py-3.5 px-4 whitespace-nowrap font-medium text-white">
                                     Rp {{ number_format((float) $amount, 0, ',', '.') }}
                                 </td>
 
                                 <td class="py-3.5 px-4 whitespace-nowrap">
-                                    <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium border {{ $isPaid ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' : 'bg-zinc-800 text-zinc-200 border-white/15' }}">
+                                    <span class="inline-flex items-center rounded-full px-2.5 py-0.5 text-xs font-medium border {{ $isPaid ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30' : 'bg-zinc-800 text-white/85 border-white/15' }}">
                                         {{ $statusRaw }}
                                     </span>
                                     @if (!empty($payment->updated_at))
-                                        <div class="text-[11px] text-zinc-500 mt-1">
+                                        <div class="text-[11px] text-white/45 mt-1">
                                             Update: {{ \Illuminate\Support\Carbon::parse($payment->updated_at)->format('d M Y H:i') }}
                                         </div>
                                     @endif
@@ -65,7 +65,7 @@
                                 <td class="py-3.5 px-4 sm:px-6 whitespace-nowrap text-right">
                                     <div class="inline-flex items-center justify-end gap-2">
                                         @if ($isHistorical)
-                                            <span class="inline-flex items-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-400 bg-zinc-800/70 border border-white/10">
+                                            <span class="inline-flex items-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-white/55 bg-zinc-800/70 border border-white/10">
                                                 Arsip Historis (Read-Only)
                                             </span>
                                         @elseif ($syncRouteName && ($payment->order_id ?? $payment->order?->id))
@@ -74,7 +74,7 @@
                                                 @method('PATCH')
                                                 <button
                                                     type="submit"
-                                                    class="inline-flex items-center justify-center rounded-lg px-3 py-1.5 text-xs font-medium text-zinc-200 bg-black hover:bg-white/10 border border-white/15 transition cursor-pointer"
+                                                    class="inline-flex items-center justify-center rounded-lg px-3 py-1.5 text-xs font-medium text-white/85 bg-black hover:bg-white/10 border border-white/15 transition cursor-pointer"
                                                 >
                                                     Cek Status Pembayaran
                                                 </button>
@@ -84,7 +84,7 @@
                                         @if (Route::has('seller.orders.show') && !empty($payment->order))
                                             <a
                                                 href="{{ route('seller.orders.show', $payment->order->id ?? ($payment->order_id ?? $payment->order)) }}"
-                                                class="inline-flex items-center justify-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-zinc-300 bg-black hover:bg-white/10 border border-white/15 transition"
+                                                class="inline-flex items-center justify-center rounded-lg px-2.5 py-1.5 text-xs font-medium text-white/75 bg-black hover:bg-white/10 border border-white/15 transition"
                                             >
                                                 Pesanan
                                             </a>
@@ -104,8 +104,8 @@
             @endif
         @else
             <div class="px-4 py-14 text-center">
-                <p class="text-sm font-medium text-zinc-200">Belum ada data pembayaran</p>
-                <p class="mt-1 text-xs text-zinc-400">
+                <p class="text-sm font-medium text-white/85">Belum ada data pembayaran</p>
+                <p class="mt-1 text-xs text-white/55">
                     Riwayat pembayaran dan status verifikasi transaksi akan tampil di sini.
                 </p>
             </div>
